@@ -201,6 +201,12 @@ var SUBTABS = {
     type: "tool",
     tool: "extendvideo"
   }, {
+    id: "reframe_video",
+    group: "edit",
+    label: "Reframe",
+    type: "tool",
+    tool: "reframevideo"
+  }, {
     id: "upscale_video",
     group: "edit",
     label: "Upscale Video",
@@ -218,6 +224,12 @@ var SUBTABS = {
     label: "Motion Control",
     type: "tool",
     tool: "act"
+  }, {
+    id: "language_swap",
+    group: "characters",
+    label: "Language Swap",
+    type: "tool",
+    tool: "languageswap"
   }, {
     id: "lip_sync",
     group: "characters",
@@ -330,7 +342,7 @@ function stSubmitName(e) {
   });
 }
 
-var _EXTRA_VIEWS = [ "stElementsView", "stPetLipSyncView", "stPhotoEnhanceView", "stFaceSwapPhotoView", "stInfluencerView", "stVideoEnhanceView", "stVoiceStudioView", "stActView", "stEditVideoView", "stExtendVideoView", "stRemixView" ];
+var _EXTRA_VIEWS = [ "stElementsView", "stPetLipSyncView", "stPhotoEnhanceView", "stFaceSwapPhotoView", "stInfluencerView", "stVideoEnhanceView", "stVoiceStudioView", "stActView", "stEditVideoView", "stExtendVideoView", "stReframeVideoView", "stLanguageSwapView", "stRemixView" ];
 
 function _hideExtraViews() {
   _EXTRA_VIEWS.forEach(function(id) {
@@ -347,6 +359,8 @@ var _TOOL_VIEW_ID = {
   videoenhance: "stVideoEnhanceView",
   editvideo: "stEditVideoView",
   extendvideo: "stExtendVideoView",
+  reframevideo: "stReframeVideoView",
+  languageswap: "stLanguageSwapView",
   voicestudio: "stVoiceStudioView",
   act: "stActView",
   remix: "stRemixView",
@@ -402,6 +416,10 @@ var _TOOL_TO_SUBTAB = {
     kind: "video",
     subtab: "extend_video"
   },
+  reframevideo: {
+    kind: "video",
+    subtab: "reframe_video"
+  },
   videoenhance: {
     kind: "video",
     subtab: "upscale_video"
@@ -409,6 +427,10 @@ var _TOOL_TO_SUBTAB = {
   videoupscale: {
     kind: "video",
     subtab: "upscale_video"
+  },
+  languageswap: {
+    kind: "video",
+    subtab: "language_swap"
   },
   lipsync: {
     kind: "video",
@@ -509,7 +531,12 @@ function renderSubtabRow(kind) {
   }).join("");
   Array.prototype.forEach.call(row.querySelectorAll("button"), function(el) {
     el.onclick = function() {
-      stSetSubtab(kind, SUBTABS[kind][Number(el.getAttribute("data-i"))].id);
+      var s = SUBTABS[kind][Number(el.getAttribute("data-i"))];
+      if (s.href) {
+        location.href = s.href;
+        return;
+      }
+      stSetSubtab(kind, s.id);
     };
   });
 }
@@ -1220,14 +1247,16 @@ function stUpdateDurationOptions() {
     });
     opts = fit.length ? fit : opts.slice(0, 1);
   }
+  var autoOk = !!p.auto_duration && !stHasRefVideo() && !stSeedOptState().draft;
+  var auto = autoOk && (ST.durWanted || sel.value) === "auto";
   var w = parseFloat(ST.durWanted || sel.value);
   var keep = opts.filter(function(d) {
     return d <= w;
   }).pop();
   if (keep === undefined) keep = opts[0];
   if (isNaN(w)) keep = opts.indexOf(8) !== -1 ? 8 : opts[0];
-  sel.innerHTML = opts.map(function(d) {
-    return '<option value="' + d + '"' + (d === keep ? " selected" : "") + ">" + d + "s</option>";
+  sel.innerHTML = (autoOk ? '<option value="auto"' + (auto ? " selected" : "") + ">Auto</option>" : "") + opts.map(function(d) {
+    return '<option value="' + d + '"' + (!auto && d === keep ? " selected" : "") + ">" + d + "s</option>";
   }).join("");
   if (note) {
     if (cap !== null) {
@@ -1735,6 +1764,7 @@ function stOnSeedOptChange(box) {
     stRemember("autoUpscale", box.checked);
   }
   stUpdateSeedanceOpts();
+  stUpdateDurationOptions();
   stUpdateEstimate();
 }
 
@@ -2471,7 +2501,7 @@ function stUpdateEstimate() {
   } else {
     var estDur = document.getElementById("stDuration").value;
     if (stDurationLocked() && stRefVideoSecsTotal() > 0) estDur = Math.min(30, Math.max(4, Math.ceil(stRefVideoSecsTotal())));
-    qs += "&duration_secs=" + encodeURIComponent(estDur) + "&resolution=" + encodeURIComponent(document.getElementById("stResolution").value);
+    qs += "&duration_secs=" + encodeURIComponent(estDur === "auto" ? -1 : estDur) + "&resolution=" + encodeURIComponent(document.getElementById("stResolution").value);
     if (stAudioSupported() && !stAudioIsOn(document.getElementById("stAudio"))) qs += "&generate_audio=false";
     var so = stSeedOptState();
     if (so.task !== "auto") qs += "&task_type=" + so.task;
@@ -2497,9 +2527,10 @@ function stUpdateEstimate() {
       var resEl = document.getElementById("stImgRes");
       if (resEl) resEl.title = "Resolution" + (osEl.textContent && !(d && d.size_error) ? ": " + osEl.textContent : "");
     }
-    el.textContent = d && d.available ? "Est. {price}".replace("{price}", stFmtUsd(d.total * cnt)) : "";
+    var upTo = ST.kind === "video" && document.getElementById("stDuration").value === "auto" ? "≤ " : "";
+    el.textContent = d && d.available ? "Est. {price}".replace("{price}", upTo + stFmtUsd(d.total * cnt)) : "";
     var gp = document.getElementById("stGenPrice");
-    if (gp) gp.textContent = d && d.available ? stFmtUsd(d.total * cnt) : "";
+    if (gp) gp.textContent = d && d.available ? upTo + stFmtUsd(d.total * cnt) : "";
     if (d && d.available && d.max_total && d.max_total > d.total * 1.25) {
       el.textContent += " (up to {price} if fallback)".replace("{price}", stFmtUsd(d.max_total * cnt));
       el.title = "If the cheapest host is unavailable your job may run on a pricier one (up to {price}); your balance must cover that.".replace("{price}", stFmtUsd(d.max_total * cnt));
@@ -2725,7 +2756,7 @@ function stApplyReuse(p) {
     setSel("stImgBg", p.background);
     stSyncAlphaFormat();
   } else {
-    setSel("stDuration", p.duration_secs);
+    setSel("stDuration", String(p.duration_secs) === "-1" ? "auto" : p.duration_secs);
     setSel("stResolution", p.resolution);
   }
   if (ST.mode === "image_to_video") {
@@ -2816,7 +2847,7 @@ function stGenerate() {
       model: ST.provider.slug,
       prompt: prompt,
       aspect_ratio: aspect,
-      duration_secs: parseFloat(document.getElementById("stDuration").value),
+      duration_secs: document.getElementById("stDuration").value === "auto" ? "auto" : parseFloat(document.getElementById("stDuration").value),
       resolution: document.getElementById("stResolution").value
     };
     var so = stSeedOptState();
@@ -3003,6 +3034,7 @@ var ST_TOOL_GALLERY = {
   stActView: [ "actGallery", "motion_control" ],
   stEditVideoView: [ "evGallery", "edit_video" ],
   stExtendVideoView: [ "xvGallery", "extend_video" ],
+  stReframeVideoView: [ "rfGallery", "reframe_video" ],
   stVideoEnhanceView: [ "vdeGallery", "upscale_video" ],
   stPhotoEnhanceView: [ "pheGallery", "upscale_image" ],
   stPetLipSyncView: [ "plsGallery", "lip_sync" ],
@@ -3160,6 +3192,7 @@ function stSetView(v) {
 var ST_EDIT_VIEW = {
   edit_video: "stEditVideoView",
   extend_video: "stExtendVideoView",
+  reframe_video: "stReframeVideoView",
   upscale_video: "stVideoEnhanceView"
 };
 
@@ -3173,6 +3206,11 @@ var ST_EDIT_TOOLS = [ {
   label: "Extend Video",
   desc: "Keep the clip going",
   ico: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/>'
+}, {
+  id: "reframe_video",
+  label: "Reframe",
+  desc: "Resize and reposition for any format",
+  ico: '<path d="M5 9V6a1 1 0 0 1 1-1h5M19 15v3a1 1 0 0 1-1 1h-7M5 15v3a1 1 0 0 0 1 1h1"/><path d="M17 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>'
 }, {
   id: "upscale_video",
   label: "Upscale Video",

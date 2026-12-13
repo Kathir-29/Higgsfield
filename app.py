@@ -228,6 +228,9 @@ async def estimate(request: Request):
 
 # ── generating ───────────────────────────────────────────────────────────────────────────
 TOOL_ONLY = ("input_video_url", "input_audio_url", "scale_factor", "character_orientation")
+# The upscalers the Image page's Upscale tab offers (they list under "Upscale Image" in history).
+UPSCALE_IMAGE_MODELS = ("fal/seedvr2-upscale-image", "fal/topaz-upscale-image-precision",
+                        "fal/topaz-upscale-image-generative", "fal/clarity-upscaler")
 
 
 def reuse_params(mode: str, body: dict) -> Optional[dict]:
@@ -272,7 +275,7 @@ def tool_of(provider: Provider, mode: str, body: dict) -> str:
     if mode == "images":
         if body.get("studio_tool") in portrait.TOOLS.values():
             return body["studio_tool"]
-        return "upscale_image" if model == "fal/clarity-upscaler" else ""
+        return "upscale_image" if model in UPSCALE_IMAGE_MODELS else ""
 
     def listed(tool: str) -> bool:
         return any(row.get("slug") == model for row in provider.tool_models(tool))
@@ -283,6 +286,8 @@ def tool_of(provider: Provider, mode: str, body: dict) -> str:
         return "edit_video"
     if is_remix(body):
         return "remix"
+    if listed("reframe"):
+        return "reframe_video"
     if listed("upscale"):
         return "upscale_video"
     if body.get("task_type") == "extend" or (listed("extend") and body.get("input_video_url")):
@@ -451,6 +456,23 @@ async def generate_lipsync(request: Request):
     if not body.get("model"):
         return error(400, "Pick a model.")
     return await start_tool_job(provider, key, provider.lipsync, "lip_sync", body, str(body.get("prompt") or ""))
+
+
+# ── language swap (dubbing) ──────────────────────────────────────────────────────────────
+DUBBING_MODEL = "atlascloud/seed-audio-1.5-dubbing"
+DUBBING_LANGUAGES = ("ko en zh ja de fr pt-BR th id vi ms fil it ru nl pl tr sv es-ES es-MX ar pt-PT fi da no cs hu el ro hi").split()
+
+
+@app.post("/studio/api/language-swap")
+async def language_swap(request: Request):
+    provider, key = need_key(request)
+    body = await json_body(request)
+    if body.get("consent") is not True or body.get("language") not in DUBBING_LANGUAGES or not body.get("video_url"):
+        return error(400, "Select a target language and confirm speaker permission.")
+    call = await publish_local(provider, key, {"model": DUBBING_MODEL, "video_url": body["video_url"],
+                                               "language": body["language"], "enable_video_output": True,
+                                               "enable_subtitles": True}, {})
+    return {"data": await provider.dub(key, call)}
 
 
 @app.get("/studio/api/face-swap/examples")

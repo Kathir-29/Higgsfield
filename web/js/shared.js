@@ -438,6 +438,7 @@ function stStartTimer(box, item) {
   var timer = setInterval(tick, 1e3);
   tick();
   var secs = item.params && item.params.duration_secs;
+  if (!(secs > 0)) secs = null;
   if (item.mode === "video" && item.model) {
     stEta(item.model, secs).then(function(eta) {
       if (eta) {

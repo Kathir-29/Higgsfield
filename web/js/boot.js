@@ -10,6 +10,8 @@ var _TOOL_SLUG_TO_KIND = {
   "voice-studio": "voicestudio",
   "edit-video": "editvideo",
   "extend-video": "extendvideo",
+  "reframe-video": "reframevideo",
+  "language-swap": "languageswap",
   "lip-sync": "lipsync"
 };
 
@@ -60,8 +62,10 @@ function stWantModel(modelKey, tab) {
 window.stWantModel = stWantModel;
 
 var ST_TOOL_SELECT = {
+  upscale_image: "pheModel",
   edit_video: "evModel",
   extend_video: "xvModel",
+  reframe_video: "rfModel",
   upscale_video: "vdeModel",
   motion_control: "actModel",
   lip_sync: "plsModel"
