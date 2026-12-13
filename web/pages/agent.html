@@ -1026,18 +1026,18 @@ var MP_CATS = {
 };
 
 var MP_CAT_LABELS = {
-  all: "@@js:studio_core.mp_all@@",
-  characters: "@@js:studio_core.mp_characters@@",
-  locations: "@@js:studio_core.mp_locations@@",
-  props: "@@js:studio_core.mp_props@@"
+  all: "All",
+  characters: "Characters",
+  locations: "Locations",
+  props: "Props"
 };
 
 var MP_TYPE_LABELS = {
-  characters: "@@js:studio_core.mp_character@@",
-  animals: "@@js:studio_core.mp_character@@",
-  scenes: "@@js:studio_core.mp_location@@",
-  items: "@@js:studio_core.mp_prop@@",
-  costumes: "@@js:studio_core.mp_prop@@"
+  characters: "Character",
+  animals: "Character",
+  scenes: "Location",
+  items: "Prop",
+  costumes: "Prop"
 };
 
 function mpSvg(d, size) {
@@ -1114,11 +1114,11 @@ function mpRenderBar() {
   mpCloseMenu();
   if (MP.tab === "uploads" || MP.tab === "generations") {
     html = [ "recent", "all" ].map(function(s) {
-      return '<button type="button" class="mp-sub' + (MP.sub === s ? " on" : "") + '" onclick="mpSetSub(\'' + s + "')\">" + (s === "recent" ? "@@js:studio_core.mp_recent@@" : "@@js:studio_core.mp_all@@") + "</button>";
+      return '<button type="button" class="mp-sub' + (MP.sub === s ? " on" : "") + '" onclick="mpSetSub(\'' + s + "')\">" + (s === "recent" ? "Recent" : "All") + "</button>";
     }).join("") + '<span class="mp-sp"></span>';
-    if (MP.tab === "uploads") html += '<button type="button" class="mp-act" onclick="mpSortMenu(this)">' + mpSvg(MP_ICONS.sliders) + "@@js:studio_core.mp_sort_by@@</button>";
+    if (MP.tab === "uploads") html += '<button type="button" class="mp-act" onclick="mpSortMenu(this)">' + mpSvg(MP_ICONS.sliders) + "Sort by</button>";
   } else if (MP.tab === "elements") {
-    html = '<button type="button" class="mp-act mp-title" onclick="mpSourceMenu(this)"><span class="mp-ic">' + mpSvg(MP_ICONS.all, 14) + "</span>@@js:studio_core.mp_my_elements@@" + mpSvg(MP_ICONS.down, 14) + '</button><span class="mp-sp"></span>' + '<button type="button" class="mp-act" onclick="mpFilterMenu(this)">' + mpSvg(MP_ICONS.sliders) + (MP.tag ? escapeHtml(EL_TAG_LABELS[MP.tag]) : "@@js:studio_core.mp_filter@@") + "</button>" + (MP.searching ? '<input class="mp-search" id="mpSearch" placeholder="@@js:studio_core.mp_search@@" oninput="MP.q=this.value;mpRenderGrid()"/>' : "") + '<button type="button" class="mp-act" onclick="mpToggleSearch()" aria-label="@@js:studio_core.mp_search@@">' + mpSvg(MP_ICONS.search) + "</button>";
+    html = '<button type="button" class="mp-act mp-title" onclick="mpSourceMenu(this)"><span class="mp-ic">' + mpSvg(MP_ICONS.all, 14) + "</span>My elements" + mpSvg(MP_ICONS.down, 14) + '</button><span class="mp-sp"></span>' + '<button type="button" class="mp-act" onclick="mpFilterMenu(this)">' + mpSvg(MP_ICONS.sliders) + (MP.tag ? escapeHtml(EL_TAG_LABELS[MP.tag]) : "Filter") + "</button>" + (MP.searching ? '<input class="mp-search" id="mpSearch" placeholder="Search" oninput="MP.q=this.value;mpRenderGrid()"/>' : "") + '<button type="button" class="mp-act" onclick="mpToggleSearch()" aria-label="Search">' + mpSvg(MP_ICONS.search) + "</button>";
   }
   bar.innerHTML = html;
   if (MP.searching && mpEl("mpSearch")) {
@@ -1191,7 +1191,7 @@ function mpMenu(btn, rows) {
 }
 
 function mpSortMenu(btn) {
-  mpMenu(btn, [ [ "newest", "@@js:studio_core.mp_newest@@" ], [ "oldest", "@@js:studio_core.mp_oldest@@" ], [ "name", "@@js:studio_core.mp_name@@" ] ].map(function(s) {
+  mpMenu(btn, [ [ "newest", "Newest" ], [ "oldest", "Oldest" ], [ "name", "Name" ] ].map(function(s) {
     return {
       label: s[1],
       on: MP.sort === s[0],
@@ -1205,11 +1205,11 @@ function mpSortMenu(btn) {
 
 function mpSourceMenu(btn) {
   mpMenu(btn, [ {
-    label: "@@js:studio_core.mp_my_elements@@",
+    label: "My elements",
     on: true,
     run: function() {}
   }, {
-    label: "@@js:studio_core.mp_manage@@",
+    label: "Manage in Assets",
     href: "/studio/assets"
   } ]);
 }
@@ -1217,7 +1217,7 @@ function mpSourceMenu(btn) {
 function mpFilterMenu(btn) {
   mpMenu(btn, [ "" ].concat(ELEMENT_TAGS).map(function(t) {
     return {
-      label: t ? EL_TAG_LABELS[t] : "@@js:studio_core.mp_all_types@@",
+      label: t ? EL_TAG_LABELS[t] : "All types",
       on: MP.tag === t,
       run: function() {
         MP.tag = t;
@@ -1398,12 +1398,12 @@ function mpRenderGrid() {
   grid.classList.toggle("els", MP.tab === "elements");
   if (MP.tab === "elements") mpRenderElements(grid); else {
     if (MP.tab === "uploads") {
-      grid.appendChild(mpNewTile("upload", "@@js:studio_core.mp_upload_media@@", function() {
+      grid.appendChild(mpNewTile("upload", "Upload media", function() {
         mpEl("stFile").click();
       }));
       for (var i = 0; i < MP.uploading; i++) grid.appendChild(mpSpinner());
     }
-    if (MP.tab === "influencer") grid.appendChild(mpNewTile("plus", "@@js:studio_core.mp_new_influencer@@", function() {
+    if (MP.tab === "influencer") grid.appendChild(mpNewTile("plus", "Create influencer", function() {
       mpClose();
       stSetSubtab("image", "ai_influencer");
     }));
@@ -1418,13 +1418,13 @@ function mpRenderGrid() {
       b.setAttribute("aria-pressed", on);
       grid.appendChild(b);
     });
-    if (MP.loading) grid.appendChild(mpSpinner()); else if (MP.failed) grid.appendChild(mpNote("@@js:studio_core.mp_load_failed@@")); else if (!shown.length && MP.tab === "generations") grid.appendChild(mpNote("@@js:studio_core.mp_no_generations@@")); else if (!shown.length && MP.tab === "influencer") grid.appendChild(mpNote("@@js:studio_core.mp_no_influencers@@"));
+    if (MP.loading) grid.appendChild(mpSpinner()); else if (MP.failed) grid.appendChild(mpNote("Couldn't load. Please reopen to try again.")); else if (!shown.length && MP.tab === "generations") grid.appendChild(mpNote("No generations yet.")); else if (!shown.length && MP.tab === "influencer") grid.appendChild(mpNote("No AI influencers yet."));
   }
   mpPlace();
 }
 
 function mpRenderElements(grid) {
-  grid.appendChild(mpNewTile("plus", "@@js:studio_core.mp_new_element@@", function() {
+  grid.appendChild(mpNewTile("plus", "New element", function() {
     var cat = MP.cat;
     elOpenModal(null);
     if (MP_CATS[cat] && mpEl("elTag")) mpEl("elTag").value = MP_CATS[cat][0];
@@ -1449,7 +1449,7 @@ function mpRenderElements(grid) {
     }) : "", function() {
       mpPickElement(el);
     });
-    var edit = mpButton("mp-edit", "@@js:filter_elements.el.edit_element@@", mpSvg(MP_ICONS.edit, 13), function() {
+    var edit = mpButton("mp-edit", "Edit Element", mpSvg(MP_ICONS.edit, 13), function() {
       elOpenModal(el);
     });
     var cap = document.createElement("div");
@@ -1467,7 +1467,7 @@ function mpRenderElements(grid) {
     box.appendChild(name);
     grid.appendChild(box);
   });
-  if (!shown.length && (q || tags)) grid.appendChild(mpNote("@@js:studio_core.mp_no_matches@@"));
+  if (!shown.length && (q || tags)) grid.appendChild(mpNote("No matching elements."));
 }
 
 function mpElementsChanged() {
