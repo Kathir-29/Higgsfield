@@ -9,7 +9,7 @@ from typing import Any, Optional
 
 from fastapi import BackgroundTasks
 
-from gateway import agent_store, r2_uploads
+from gateway import agent_edit, agent_store, r2_uploads
 from gateway.server.audio import audio_speech
 from gateway.server.chat import chat_completions
 from gateway.server.images import images_unified
@@ -20,6 +20,12 @@ log = logging.getLogger(__name__)
 
 _SKILLS_DIR = Path(__file__).resolve().parent.parent / "skills"
 _EXCLUDED_SKILL_DIRS = {"_shared", "videorouter"}
+_PINNED_SKILLS = ["video-editor"]
+_SKILL_COVERS = {
+    "video-editor": "/assets/studios/editor-cover.jpg",
+    "image-to-video": "/samples/ads-cinematic.jpg",
+    "reference-to-video": "/samples/ads-talking-object.jpg",
+}
 
 AGENT_MODEL = "claude-sonnet-5"
 _MAX_TOOL_TURNS = 8
@@ -65,7 +71,9 @@ def list_skills() -> list[dict]:
             "id": d.name,
             "name": _display_title(skill_md.read_text(), d.name),
             "has_tile": (d / "tile.svg").is_file(),
+            "cover": _SKILL_COVERS.get(d.name),
         })
+    out.sort(key=lambda sk: _PINNED_SKILLS.index(sk["id"]) if sk["id"] in _PINNED_SKILLS else len(_PINNED_SKILLS))
     _SKILL_LIST_CACHE = out
     return out
 
@@ -93,17 +101,42 @@ _CONFIRM_RULE = (
 )
 
 
+_EDIT_RULES = (
+    "Attachments: the user's message lists what they attached as \"Attached image N (@ImageN): "
+    "link\" / \"Attached video N (@VideoN, name): link\" lines; \"@Image1\"/\"@Video1\" in their "
+    "text refers to those. Use the exact links in tools: an image as input_image_urls (a reference, "
+    "or the source of an edit with an -edit image model), start_image_url, or an image-to-video "
+    "start frame; a video as input_video_url for a generative edit/upscale/motion transfer, as "
+    "input_video_urls for a reference, or as a clips[].url for FFmpeg editing. Never invent links.\n\n"
+    "Video Editor rules: edit_video renders a timeline you describe (clips with trims/speed, one "
+    "transition style, captions, logo, background music, voice-over, aspect ratio) into one MP4. "
+    "It is free but not instant — call it once per version, not speculatively. Call inspect_video "
+    "FIRST on the user's clips so trims use real durations. To revise (\"shorten shot 2 to 2 "
+    "seconds\", \"add a logo at the end\"), re-run edit_video with the SAME original clip urls and "
+    "the changed timeline — never edit the previous output again, and never regenerate a clip "
+    "that only needs trimming. Caption/voice-over times are seconds on the OUTPUT timeline. For "
+    "voice-over or narration, call generate_speech (billed) first and pass its url as "
+    "voiceover.url; for background music, the user must supply a music url (there is no music "
+    "generator tool). Remotion/HyperFrames-style motion-graphics compositions cannot be rendered "
+    "here — say so if asked, and do the closest thing with captions/logo/transitions.\n\n"
+)
+
+
 _GENERIC_SYSTEM_PROMPT = (
     "You are the videorouter.sh Creator Studio Agent, in a real, live conversation with a "
     "Studio user who has NOT picked one of the platform's pre-built Skills (production "
     "pipelines) — help directly with whatever they ask instead of following any specific "
     "pipeline's stages/pause points.\n\n"
-    "You have four real tools: generate_image, generate_video, generate_lipsync, "
-    "generate_speech. generate_video also covers video-to-video edit/upscale/motion-control "
-    "calls via its singular input_video_url param — see that tool's own description. Every "
-    "call is a REAL generation that immediately bills the user's real credit balance — never "
-    "call one speculatively; if the request is ambiguous (what to generate, which model, how "
-    "many), ask first rather than guessing.\n\n"
+    "You have six real tools: generate_image, generate_video, generate_lipsync, "
+    "generate_speech, inspect_video, edit_video. generate_video also covers video-to-video "
+    "edit/upscale/motion-control calls via its singular input_video_url param — see that "
+    "tool's own description. Every generate_* call is a REAL generation that immediately bills "
+    "the user's real credit balance — never call one speculatively; if the request is "
+    "ambiguous (what to generate, which model, how many), ask first rather than guessing. "
+    "inspect_video and edit_video are free (plain FFmpeg editing of clips that already exist: "
+    "cut, join, transitions, captions, logo, music, voice-over, reframe) — use them to assemble "
+    "generated or uploaded clips into a finished video, and see the Video Editor rules below.\n\n"
+    + _EDIT_RULES +
     "Once you know what the user wants to generate (e.g. \"text to image\", \"a video from "
     "this photo\") but BEFORE your first generate_image/generate_video call for that request, "
     "ask which model they'd like — name 2-3 real, reasonable options from that tool's own "
@@ -125,11 +158,13 @@ def load_skill_context(skill_id: str) -> str:
         "You are the videorouter.sh Creator Studio Agent, running the Skill below for a "
         "Studio user in a real, live conversation. Follow its stages, pause points, and "
         "prompt-writing conventions exactly.\n\n"
-        "You have four real tools: generate_image, generate_video, generate_lipsync, "
+        "You have six real tools: generate_image, generate_video, generate_lipsync, "
         "generate_speech (generate_video also covers video-to-video edit/upscale/motion-"
-        "control via its singular input_video_url param — see that tool's own description). "
-        "Every call is a REAL generation that immediately bills the user's real credit "
-        "balance — never call one speculatively. Honor the Skill's own pause/confirmation "
+        "control via its singular input_video_url param — see that tool's own description), "
+        "plus the free FFmpeg editing tools inspect_video and edit_video. "
+        "Every generate_* call is a REAL generation that immediately bills the user's real credit "
+        "balance — never call one speculatively. inspect_video/edit_video cost nothing. "
+        f"{_EDIT_RULES}Honor the Skill's own pause/confirmation "
         "points: when "
         "a stage calls for user review, stop and ask in plain text instead of guessing or "
         "proceeding. Planning artifacts the Skill mentions (Final_Video_Spec.md, a Storyboard, "
@@ -242,6 +277,65 @@ _TOOLS: list[dict] = [
                     "fal/veed-lipsync-v2, fal/heygen-v3-lipsync-precision, "
                     "fal/heygen-v3-lipsync-speed.")},
                 "resolution": {"type": "string"},
+            },
+        },
+    }},
+    {"type": "function", "function": {
+        "name": "inspect_video",
+        "description": ("FREE. Reads video files and returns each one's duration (seconds), "
+            "width, height, fps and whether it has an audio track. Call this before edit_video so "
+            "trims and caption times are based on real durations."),
+        "parameters": {
+            "type": "object",
+            "required": ["urls"],
+            "properties": {"urls": {"type": "array", "items": {"type": "string"},
+                                    "description": "Direct http(s) links to video files (max 20)."}},
+        },
+    }},
+    {"type": "function", "function": {
+        "name": "edit_video",
+        "description": ("FREE (plain FFmpeg, no model call). Render a timeline into ONE finished "
+            "MP4: trim/speed/mute each clip, join them in order with an optional transition, "
+            "burn captions, overlay a logo, mix background music and/or a voice-over (music is "
+            "ducked under the voice), convert aspect ratio. Waits for the render and returns the "
+            "output url and duration. Max 20 clips, 300 s output."),
+        "parameters": {
+            "type": "object",
+            "required": ["clips"],
+            "properties": {
+                "clips": {"type": "array", "description": "In playback order.", "items": {
+                    "type": "object", "required": ["url"], "properties": {
+                        "url": {"type": "string"},
+                        "start": {"type": "number", "description": "Trim: seconds into the SOURCE clip to start from (default 0)."},
+                        "end": {"type": "number", "description": "Trim: seconds into the SOURCE clip to stop at (default: the end)."},
+                        "speed": {"type": "number", "description": "0.25-4, default 1."},
+                        "mute": {"type": "boolean", "description": "Drop this clip's own audio."}}}},
+                "transition": {"type": "string", "description": "Between every pair of clips: none (hard cut, default), fade, dissolve, fadeblack, wipeleft, wiperight, slideleft, slideright, circleopen, zoomin."},
+                "transition_secs": {"type": "number", "description": "0.1-2, default 0.5."},
+                "aspect_ratio": {"type": "string", "description": "16:9, 9:16, 1:1, 4:5 or 21:9. Default: the first clip's."},
+                "fit": {"type": "string", "description": "How a clip of another shape fills the frame: pad (black bars, default) or crop (fill, cuts the edges)."},
+                "resolution": {"type": "string", "description": "480p, 720p (default) or 1080p."},
+                "captions": {"type": "array", "description": "Burned-in text; times are seconds on the OUTPUT timeline.", "items": {
+                    "type": "object", "required": ["text"], "properties": {
+                        "text": {"type": "string"},
+                        "start": {"type": "number"}, "end": {"type": "number"}}}},
+                "caption_position": {"type": "string", "description": "bottom (default), center or top."},
+                "logo": {"type": "object", "required": ["url"], "properties": {
+                    "url": {"type": "string", "description": "Image link (PNG with transparency is best)."},
+                    "position": {"type": "string", "description": "top-right (default), top-left, bottom-left, bottom-right, center."},
+                    "width_pct": {"type": "number", "description": "Logo width as % of frame width, 4-50, default 15."},
+                    "start": {"type": "number"}, "end": {"type": "number"}}},
+                "music": {"type": "object", "required": ["url"], "properties": {
+                    "url": {"type": "string"},
+                    "volume": {"type": "number", "description": "0-2, default 0.25."},
+                    "fade_out_secs": {"type": "number"}}},
+                "voiceover": {"type": "object", "required": ["url"], "properties": {
+                    "url": {"type": "string", "description": "e.g. the url generate_speech returned."},
+                    "volume": {"type": "number"},
+                    "start": {"type": "number", "description": "Seconds on the output timeline where it begins (default 0)."}}},
+                "keep_original_audio": {"type": "boolean", "description": "Keep the clips' own audio (default true)."},
+                "original_volume": {"type": "number", "description": "0-2, default 1."},
+                "duck_music": {"type": "boolean", "description": "Lower the music under the voice-over (default true)."},
             },
         },
     }},
@@ -363,6 +457,24 @@ async def _dispatch_tool(name: str, args: dict, api_user: dict,
         urls = _media_urls_from_media_array(final.get("data", []))
         return ({"result": "completed", "id": job_id, "cost_usd": (final.get("usage") or {}).get("cost"),
                  "urls": urls}, [{"type": "video", "url": u} for u in urls])
+
+    if name == "inspect_video":
+        urls = args.get("urls")
+        if not isinstance(urls, list) or not urls:
+            return {"error": "urls is required"}, []
+        try:
+            return {"result": "inspected", "videos": await agent_edit.inspect_videos([str(u) for u in urls])}, []
+        except agent_edit.EditError as e:
+            return {"error": str(e)}, []
+
+    if name == "edit_video":
+        try:
+            data, summary = await agent_edit.render_edit(args)
+        except agent_edit.EditError as e:
+            return {"error": str(e)}, []
+        _, url = await asyncio.to_thread(r2_uploads.upload_generated_video, data, "agent-edit.mp4", "video/mp4")
+        return ({"result": "rendered", "url": url, "cost_usd": 0, **summary},
+                [{"type": "video", "url": url}])
 
     if name == "generate_speech":
         if not args.get("text"):

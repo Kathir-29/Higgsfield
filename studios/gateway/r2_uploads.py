@@ -28,6 +28,9 @@ def upload_generated_media(content: bytes, filename: str, content_type: str) -> 
     return key, presigned_url_for_key(key)
 
 
+upload_generated_video = upload_generated_media
+
+
 def upload_bytes(content: bytes, filename: str, content_type: str, stable: bool = False) -> str:
     return _save(content, filename, content_type)
 
