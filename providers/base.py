@@ -89,6 +89,10 @@ class Provider:
         """Speech to text. Returns {"text", "duration", "segments": [{"start", "end", "text"}]}."""
         raise ProviderError("This provider has no speech to text.", 400)
 
+    async def dub(self, key: str, body: dict) -> list[dict]:
+        """Dub a video into another language: [{"type": "video" | "mixed" | "subtitle", "url", "name"}]."""
+        raise ProviderError("This provider has no video dubbing.", 400)
+
     async def music(self, key: str, body: dict) -> tuple[Output, Optional[float]]:
         """The track and what it cost in USD, if known."""
         raise ProviderError("This provider has no music generation.", 400)

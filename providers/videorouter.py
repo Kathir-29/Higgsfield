@@ -56,6 +56,8 @@ def _quote_body(query: dict) -> dict:
     model = query.get("model")
     if yes("lipsync"):
         body = {"type": "lipsync", "model": model, "audio_secs": number("audio_secs"), "resolution": query.get("resolution")}
+    elif query.get("kind") == "audio":   # per-second audio rows (Language Swap's dubbing)
+        body = {"type": "speech", "model": model, "duration": number("audio_secs")}
     elif query.get("kind") == "image":
         body = {"type": "image", "model": model, "n": number("n"), "aspect_ratio": query.get("aspect_ratio"),
                 "resolution": query.get("img_resolution"), "quality": query.get("img_quality"),
@@ -65,7 +67,8 @@ def _quote_body(query: dict) -> dict:
                 "input_height": number("in_h"), "input_fps": number("in_fps")}
     elif yes("motion"):
         body = {"type": "video", "model": model, "input_video_url": "https://example.com/clip.mp4",
-                "input_video_secs": number("in_secs"), "resolution": query.get("resolution")}
+                "input_video_secs": number("in_secs"), "resolution": query.get("resolution"),
+                "aspect_ratio": query.get("aspect_ratio")}   # a reframe is quoted per ratio
     else:
         body = {"type": "video", "model": model, "aspect_ratio": query.get("aspect_ratio"),
                 "duration_secs": number("duration_secs"), "resolution": query.get("resolution"),
@@ -192,6 +195,23 @@ class VideoRouter(Provider):
     async def speech(self, key: str, model: str, voice: str, text: str) -> Output:
         output, _ = await self._audio_reply(key, "/v1/audio/speech", json={"model": model, "voice": voice, "input": text})
         return output
+
+    async def dub(self, key: str, body: dict) -> list[dict]:
+        """One call that answers when the dub is done (a few minutes for a long clip)."""
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(1800.0, connect=15.0)) as client:
+                response = await client.post(BASE + "/v1/audio/speech", headers={"Authorization": f"Bearer {key}"},
+                                             json=body)
+        except httpx.HTTPError as exc:
+            raise ProviderError("Could not reach VideoRouter") from exc
+        try:
+            data = response.json()
+        except ValueError:
+            data = {}
+        if response.status_code >= 400:
+            raise ProviderError(_message(data, response.status_code), response.status_code)
+        return [{"type": f.get("type"), "url": _absolute(f["url"]), "name": f.get("name"),
+                 "content_type": f.get("content_type")} for f in data.get("data", []) if f.get("url")]
 
     async def transcribe(self, key: str, model: str, audio: bytes, filename: str) -> dict:
         return await self._ok(key, "POST", "/v1/audio/transcriptions", files={"file": (filename, audio, "audio/mpeg")},
