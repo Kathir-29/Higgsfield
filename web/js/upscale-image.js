@@ -50,11 +50,26 @@ function pheSync() {
   var scale = pheEl("pheScale"), keep = scale.value || "1", options = m === "fal/seedvr2-upscale-image" ? [1, 2, 4, 8] : [1, 2, 4];
   scale.innerHTML = options.map(function(v) { return '<option value="' + v + '">x' + v + "</option>"; }).join("");
   scale.value = options.indexOf(+keep) >= 0 ? keep : "4";
+  pheQuote();
 }
 document.addEventListener("change", function(e) {
   if (e.target && e.target.id === "phePreset") pheEl("phePresetDesc").textContent = PHE_PRESETS[e.target.value] || "";
+  if (e.target && e.target.id === "pheScale") pheQuote();
 });
-function pheQuote() {}
+var pheQuoteSeq = 0;
+function pheQuote() {
+  var seq = ++pheQuoteSeq, est = pheEl("phePrice"), model = pheEl("pheModel").value;
+  est.textContent = "";
+  if (!model || !(PHE.w > 0 && PHE.h > 0)) return;
+  var qs = "kind=image&upscale=1&model=" + encodeURIComponent(model) + "&in_w=" + PHE.w + "&in_h=" + PHE.h + "&scale=" + pheEl("pheScale").value;
+  fetch("/studio/api/estimate?" + qs).then(function(r) {
+    return r.json();
+  }).then(function(d) {
+    if (seq !== pheQuoteSeq) return;
+    var price = d && d.available ? stFmtUsd(d.total) : "";
+    est.textContent = price ? "Est. {price}".replace("{price}", price) : "";
+  }).catch(function() {});
+}
 function pheBody() {
   var m = pheEl("pheModel").value, b = {model: m, scale_factor: +pheEl("pheScale").value,
     input_references: [{image_url: {url: PHE.url}}]};
