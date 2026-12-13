@@ -21,6 +21,7 @@ import audio_routes
 import clipping
 import vibe
 import hosted
+import layers
 import library
 import localgen
 import portrait
@@ -365,6 +366,54 @@ async def face_swap_photo_price(request: Request, model: str = ""):
         return {"available": False}
 
 
+@app.post("/studio/api/layers/ai")
+async def layers_ai(request: Request):
+    provider, key = current(request)
+    sent = await json_body(request)
+    built = layers.ai_request(sent if isinstance(sent, dict) else {})
+    return portrait_error(provider, key, built) or await make_image(provider, key, built)
+
+
+@app.post("/studio/api/layers/detect-text")
+async def layers_detect_text(request: Request):
+    provider, key = current(request)
+    sent = await json_body(request)
+    url = sent.get("image_url") if isinstance(sent, dict) else None
+    if not key:
+        return key_required()
+    if not portrait.link_ok(url):
+        return error(400, "Add a picture first.")
+    try:
+        body = layers.detect_request(await publish_local(provider, key, url, {}))
+        status, data = await provider.chat(key, body)
+        if status >= 400:
+            raise ProviderError("", status)
+        return {"items": layers.parse_texts(data["choices"][0]["message"].get("content") or "")}
+    except (ProviderError, KeyError, IndexError, TypeError):
+        return error(502, "Couldn't read the text. Try again.")
+
+
+@app.post("/studio/api/generate/background-remove")
+async def generate_background_remove(request: Request):
+    provider, key = current(request)
+    sent = await json_body(request)
+    url = sent.get("image_url") if isinstance(sent, dict) else None
+    if not key:
+        return key_required()
+    if not portrait.link_ok(url):
+        return error(400, "image_url is required")
+    return await make_image(provider, key, {"model": layers.BACKGROUND_REMOVE_MODEL, "input_references": [{"image_url": {"url": url}}]})
+
+
+@app.post("/studio/api/media-download")
+async def media_download(url: str = Form(), filename: str = Form()):
+    """The editor reads its own pictures back as files, so only this app's own /files/ links are served."""
+    path = library.file_path(url.rsplit("/", 1)[-1]) if url.startswith("/files/") else None
+    if not path or not re.fullmatch(r"(?:open-higgsfield|llmrouter)-(?:image|video|audio)-[0-9]+\.[a-zA-Z0-9]{2,5}", filename):
+        return error(400, "Invalid media download.")
+    return FileResponse(path, media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+
+
 @app.get("/studio/api/video-eta")
 async def video_eta():
     return {"seconds": None}
@@ -673,6 +722,12 @@ async def studio(tool: str = ""):
 @app.get("/studio/agent/{session_id}")
 async def agent_page(session_id: str = ""):
     return page("pages/agent.html")
+
+
+@app.get("/layers")
+@app.get("/studio/layers")
+async def layers_page():
+    return page("pages/layers.html")
 
 
 @app.get("/ads-studio")

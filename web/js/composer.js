@@ -243,6 +243,11 @@ var SUBTABS = {
     type: "create",
     modes: [ "text_to_image" ]
   }, {
+    id: "layers",
+    label: "Layers",
+    type: "page",
+    href: "/studio/layers"
+  }, {
     id: "ai_influencer",
     label: "AI Influencer",
     type: "tool",
