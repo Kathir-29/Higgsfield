@@ -23,4 +23,4 @@ if sys.platform == "darwin":
     app = BUNDLE(coll, name="Open Higgsfield.app", bundle_identifier="sh.videorouter.open-higgsfield",
                  codesign_identity=identity, entitlements_file=entitlements,
                  info_plist={"NSMicrophoneUsageDescription": "Open Higgsfield uses the microphone for the live voice changer.",
-                             "CFBundleShortVersionString": "0.1.0"})
+                             "CFBundleShortVersionString": "0.1.1"})
