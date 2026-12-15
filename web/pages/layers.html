@@ -1,0 +1,4032 @@
+<!DOCTYPE html><html lang="en" data-theme="dark" data-mode="creator"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Open Higgsfield · Layers</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><script>(function() {
+  try {
+    var t = localStorage.getItem("llmr-theme");
+    if (t !== "light" && t !== "dark") t = "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+})();
+</script><script src="/js/i18n.js"></script><style>:root{
+  --bg:#0a0a0c; --bg-grad:#0d0d12;
+  --surface:#141417; --surface-2:#1a1a1f; --surface-3:#212127;
+  --border:#26262c; --border-2:#303038; --border-subtle:#1c1c21;
+  --text:#f4f4f5; --text-muted:#a1a1aa; --text-faint:#71717a;
+  --accent:#8b7cff; --accent-2:#6d5efc; --accent-fg:#ffffff; --accent-soft:rgba(124,108,255,.14);
+  --success:#34d399; --success-soft:rgba(52,211,153,.13);
+  --warning:#fbbf24; --warning-soft:rgba(251,191,36,.13);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.13);
+  --link:#a5b4fc;
+  --chart-1:#3987e5; --chart-2:#d95926; --chart-3:#199e70; --chart-4:#c98500;
+  --chart-5:#d55181; --chart-6:#008300; --chart-7:#9085e9;
+  --code-bg:#1a1a1f; --code-border:#2a2a31;
+  --contrast-bg:#fafafa; --contrast-fg:#111114; --contrast-hover:#e6e6e8;
+  --radius:14px; --radius-sm:9px; --radius-lg:18px;
+  --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 16px 48px -12px rgba(0,0,0,.6);
+  --ring:0 0 0 3px rgba(124,108,255,.28);
+  --sb-w:68px; --set-w:208px;
+}
+html[data-theme="light"]{
+  --bg:#f7f7f8; --bg-grad:#f2f2f4;
+  --surface:#ffffff; --surface-2:#f6f6f7; --surface-3:#efeff1;
+  --border:#e6e6e9; --border-2:#dcdce0; --border-subtle:#efeff1;
+  --text:#18181b; --text-muted:#52525b; --text-faint:#9ca3af;
+  --accent:#6d5efc; --accent-2:#5b4df0; --accent-fg:#ffffff; --accent-soft:rgba(109,94,252,.10);
+  --success:#059669; --success-soft:rgba(5,150,105,.10);
+  --warning:#b45309; --warning-soft:rgba(180,83,9,.10);
+  --danger:#dc2626; --danger-soft:rgba(220,38,38,.09);
+  --link:#4f46e5;
+  --chart-1:#2a78d6; --chart-2:#eb6834; --chart-3:#1baf7a; --chart-4:#eda100;
+  --chart-5:#e87ba4; --chart-6:#008300; --chart-7:#4a3aa7;
+  --code-bg:#f4f4f5; --code-border:#e4e4e7;
+  --contrast-bg:#111114; --contrast-fg:#ffffff; --contrast-hover:#26262c;
+  --shadow:0 1px 3px rgba(15,23,42,.06); --shadow-lg:0 18px 40px -12px rgba(15,23,42,.14);
+  --ring:0 0 0 3px rgba(109,94,252,.18);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);
+  font:400 14px/1.6 'Inter',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;display:flex;letter-spacing:-.01em;}
+a{color:var(--link);text-decoration:none}a:hover{color:var(--text)}
+::selection{background:var(--accent-soft)}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+.mono,code,.code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+aside{width:var(--sb-w);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:40;overflow-y:auto;}
+#sb{align-items:center;padding:12px 0 14px;overflow:visible;background:var(--bg);border-right:1px solid var(--border-subtle);z-index:50}
+.rail-logo{width:36px;height:36px;display:grid;place-items:center;border-radius:10px}
+.rail-logo img{width:100%;height:100%;object-fit:contain}
+.rail-spacer{flex:1}
+.rail-btn{width:60px;height:54px;margin-top:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  border-radius:12px;color:var(--text-muted);font-size:10.5px;font-weight:500;line-height:1.2;transition:background .13s,color .13s}
+.rail-btn:hover{background:var(--surface-3);color:var(--text)}
+.rail-btn.active{background:var(--surface-3);color:var(--accent)}
+.rail-btn svg{width:20px;height:20px}
+#nav-studio-assets{margin-top:80px}   
+.rail-btn span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail-avatar{all:unset;box-sizing:border-box;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface-2);color:var(--text-muted);overflow:hidden;
+  border:2px solid var(--accent);transition:box-shadow .13s}
+.rail-avatar svg{width:18px;height:18px}
+.rail-avatar img,.um-av img{width:100%;height:100%;object-fit:cover;display:block}
+.rail-avatar:hover,.rail-avatar[aria-expanded="true"]{box-shadow:var(--ring)}
+.umenu{position:fixed;left:calc(var(--sb-w) + 8px);bottom:10px;width:312px;max-height:calc(100vh - 20px);overflow-y:auto;z-index:70;
+  background:var(--surface);border:1px solid var(--border-2);border-radius:18px;padding:10px;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .14s,transform .14s}
+.umenu.open{opacity:1;pointer-events:auto;transform:none}
+.um-card{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;background:var(--surface-2);color:var(--text);margin-bottom:8px}
+.um-card .um-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--surface-3);
+  color:var(--text-muted);overflow:hidden}
+.um-card .um-av svg{width:18px;height:18px}
+.um-card .um-name{font-weight:600;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-card .um-sub{font-size:12px;color:var(--text-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-card .um-txt{min-width:0;flex:1}
+.um-credits{display:block;padding:12px;border-radius:13px;background:var(--surface-2);margin-bottom:6px;color:var(--text)}
+.um-credits:hover{color:var(--text)}
+.um-credits .um-row{display:flex;align-items:center;gap:10px}
+.um-credits .um-row+.um-row{margin-top:10px}
+.um-credits .um-k{font-size:14px;font-weight:600;flex:1}
+.um-credits .um-v{font-size:13px;color:var(--text-muted)}
+.um-credits .um-get{background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:13px;padding:5px 16px;border-radius:9999px}
+.um-item{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:10px;
+  font-size:14px;font-weight:500;color:var(--text);transition:background .13s}
+.um-item:hover{background:var(--surface-2);color:var(--text)}
+.um-item svg{width:18px;height:18px;flex-shrink:0;color:var(--text-muted)}
+.um-sep{height:1px;background:var(--border);margin:6px 4px}
+.um-item.um-danger:hover{color:var(--danger)}
+.um-ov{position:fixed;inset:0;z-index:65;display:none}
+.um-ov.open{display:block}
+#setNav,#devNav{--sn-bg:#101014;--sn-soft:rgba(139,124,255,.12);--sn-strong-fg:#c3baff;
+  --sn-label:#8b93b5;--sn-icon:#b4b9c9;--sn-tint:rgba(139,124,255,.05);--sn-line:rgba(139,124,255,.22);
+  position:fixed;top:0;bottom:0;left:var(--sb-w);width:var(--set-w);display:flex;flex-direction:column;
+  padding:16px 10px 14px;background:var(--sn-bg);border-right:1px solid var(--border);z-index:35}
+html[data-theme="light"] #setNav,html[data-theme="light"] #devNav{--sn-bg:#fcfbfe;--sn-soft:#f1eefd;
+  --sn-strong-fg:#3310b8;--sn-label:#56608a;--sn-icon:#333a52;--sn-tint:#f6f5fd;--sn-line:#e3e0f8}
+.set-brand,.set-back{display:flex;align-items:center;flex-shrink:0}
+.set-brand{gap:8px;padding:0 4px;margin-bottom:16px;white-space:nowrap;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--text)}
+.set-brand a{display:flex}
+.set-brand img{width:30px;height:30px;object-fit:contain}
+.set-back{gap:9px;height:40px;padding:0 10px;border:1px solid var(--sn-line);border-radius:12px;background:var(--sn-tint);
+  font-size:14.5px;font-weight:600;white-space:nowrap;color:var(--text);transition:border-color .13s,background .13s}
+.set-back:hover{color:var(--text);background:var(--sn-soft)}
+.set-back svg{flex-shrink:0;width:18px;height:18px;color:var(--sn-icon)}
+.set-back span{overflow:hidden;text-overflow:ellipsis}
+.sb-nav{padding:0;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}   
+.sb-group{margin-top:10px;}
+.sb-group-label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sn-label);padding:4px 12px 6px;}
+#sbAdmin,#sbAdminDev{border-top:1px solid var(--border);padding-top:10px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:5px 12px;border-radius:10px;cursor:pointer;
+  font:inherit;font-size:14.5px;font-weight:500;line-height:1.6;letter-spacing:inherit;color:var(--text);border:none;background:none;width:100%;text-align:left;
+  text-decoration:none;-webkit-appearance:none;appearance:none;transition:background .13s,color .13s;margin-bottom:1px;}
+.nav-item:hover{background:var(--sn-soft);color:var(--text);}
+.nav-item.active{background:var(--sn-soft);color:var(--sn-strong-fg);font-weight:600;}
+.nav-item svg{flex-shrink:0;width:18px;height:18px;color:var(--sn-icon)}
+.nav-item.active svg{color:var(--sn-strong-fg)}
+html[data-shell="creator"] #setNav,html[data-shell="creator"] #devNav,html[data-shell="developer"] #setNav,html[data-shell="settings"] #devNav{display:none}
+html[data-shell="settings"],html[data-shell="developer"]{--sb-w:0px}
+html[data-shell="settings"] #sb,html[data-shell="developer"] #sb{display:none}
+.set-avatar{margin-top:8px;flex-shrink:0;align-self:flex-start}
+html[data-shell="settings"] .umenu,html[data-shell="developer"] .umenu{left:8px;bottom:62px;max-height:calc(100vh - 74px)}
+html[data-shell="settings"] main,html[data-shell="developer"] main{margin-left:calc(var(--sb-w) + var(--set-w))}
+html[data-shell="settings"] .topbar{display:none}
+html[data-shell="developer"] .vn-c,html[data-shell="developer"] .vn-brand{display:none}   
+.page-head{display:none;padding:26px 30px 0;max-width:1180px;width:100%;margin:0 auto}
+html[data-shell="settings"] .page-head,html[data-shell="developer"] .page-head{display:flex;align-items:flex-start;gap:12px}
+.page-head h1{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.page-head p{margin:3px 0 0;font-size:13.5px;color:var(--text-muted)}
+html[data-shell="settings"] .content,html[data-shell="developer"] .content{padding-top:18px}
+html[data-shell="settings"] .content,html[data-shell="developer"] .content{margin-left:auto;margin-right:auto}   
+html[data-shell="settings"] .page-head,html[data-shell="developer"] .page-head{margin-left:auto;margin-right:auto}
+main:has(.content.wide) .page-head{max-width:none}   
+#refModal h3 svg{width:18px;height:18px;flex-shrink:0}
+.ref-poster{display:block;width:100%;max-width:260px;margin:6px auto 0;border-radius:16px;box-shadow:var(--shadow-lg)}
+.ref-code-row{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;font-size:12.5px;color:var(--text-muted)}
+.ref-code-row code{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;color:var(--text);letter-spacing:.12em}
+.ref-actions{display:flex;gap:10px;align-items:center;margin-top:16px;width:100%}
+.ref-actions .btn{flex:1;justify-content:center}
+.ref-actions .icon-btn{border:1px solid var(--border-2);flex-shrink:0}
+.ref-toast{margin-top:10px;font-size:12.5px;color:var(--success);opacity:0;transition:opacity .2s;min-height:16px}
+main{margin-left:var(--sb-w);flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--border);
+  padding:0 20px;height:60px;display:flex;align-items:center;gap:12px;}
+.topbar-title,.topbar-sub{display:none}  
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.vn-brand{display:flex;align-items:center;font-size:19px;font-weight:700;letter-spacing:-.03em;color:var(--text);flex-shrink:0;margin-right:4px}
+.vn-brand:hover{color:var(--text)}
+.vnav{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.vnav::-webkit-scrollbar{display:none}
+.vn-item{all:unset;box-sizing:border-box;cursor:pointer;flex-shrink:0;white-space:nowrap;padding:6px 11px;border-radius:9px;
+  font-size:14px;font-weight:500;color:var(--text-muted);transition:color .13s,background .13s}
+.vn-item:hover{color:var(--text);background:var(--surface-2)}
+.vn-item.active,.vn-item.open{color:var(--accent)}
+.vn-item.km-open{color:var(--text);background:var(--surface-2)}
+.vn-assets{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--border);font-size:13.5px;font-weight:500;color:var(--text)}
+.vn-assets:hover{background:var(--surface-3);color:var(--text)}
+.vn-assets.active{border-color:var(--accent);color:var(--accent)}
+.vn-assets svg{width:15px;height:15px}
+.mode-switch{display:flex;align-items:center;gap:2px;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:9999px;padding:3px;}
+.mode-switch button{display:flex;align-items:center;gap:6px;border:none;background:transparent;
+  color:var(--text-muted);font-size:13px;font-weight:600;padding:7px 14px;border-radius:9999px;
+  cursor:pointer;transition:background .13s,color .13s;white-space:nowrap;}
+.mode-switch button svg{width:15px;height:15px}
+.mode-switch button:hover{color:var(--text)}
+html[data-mode="creator"] .mode-switch button[data-mode="creator"],
+html[data-mode="developer"] .mode-switch button[data-mode="developer"]{
+  background:var(--accent);color:var(--accent-fg);box-shadow:0 4px 12px -4px var(--accent);}
+html[data-mode="developer"] [data-modegroup="creator"]{display:none}
+html[data-mode="creator"] [data-modegroup="developer"]{display:none}
+.top-link{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:var(--radius-sm);
+  color:var(--text-muted);font-size:13px;font-weight:500;transition:background .13s,color .13s}
+.top-link:hover{background:var(--surface-2);color:var(--text)}
+.icon-btn{display:grid;place-items:center;width:34px;height:34px;border-radius:var(--radius-sm);cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text-muted);transition:.13s;}
+.icon-btn:hover{color:var(--text);border-color:var(--border-2);background:var(--surface-2)}
+.icon-btn svg{width:16px;height:16px}
+html[data-theme="dark"] .sun{display:none} html[data-theme="light"] .moon{display:none}
+.content{padding:26px 30px 72px;max-width:1180px;width:100%;margin:0 auto;flex:1;}
+.content.wide{max-width:none}
+.tabs{display:flex;gap:2px;align-items:center;border-bottom:1px solid var(--border);
+  margin:-6px 0 24px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:11px 14px;font-size:13.5px;font-weight:500;color:var(--text-muted);border-bottom:2px solid transparent;
+  margin-bottom:-1px;white-space:nowrap;transition:color .13s;cursor:pointer;}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--accent);font-weight:600;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin-bottom:18px;box-shadow:var(--shadow);}
+.card.tight{padding:0;overflow:hidden}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-title{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-.02em}
+.card-sub{font-size:13px;color:var(--text-muted);margin-top:3px;line-height:1.55}
+.section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-faint);margin:0 0 12px}
+.grid{display:grid;gap:16px}
+.cols-2{grid-template-columns:repeat(2,1fr)} .cols-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.cols-2,.cols-3{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px;box-shadow:var(--shadow)}
+.stat .label{color:var(--text-faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;display:flex;align-items:center;gap:6px}
+.stat .val{font-size:27px;font-weight:600;color:var(--text);margin-top:7px;letter-spacing:-.03em;line-height:1.05}
+.stat .val.ok{color:var(--success)}.stat .val.err{color:var(--danger)}
+.stat .sub{color:var(--text-muted);font-size:12.5px;margin-top:4px}
+.stats.compact{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:16px}
+.stats.compact .stat{background:none;border:none;box-shadow:none;padding:0;border-radius:0}
+.stats.compact .stat .label{font-size:10.5px}
+.stats.compact .stat .val{font-size:19px;margin-top:3px}
+.stats.compact .stat .sub{font-size:11.5px;margin-top:2px}
+.good{color:var(--success)!important}.warn{color:var(--warning)!important}.bad{color:var(--danger)!important}
+.spend-total{font-size:28px;font-weight:600;color:var(--text);letter-spacing:-.03em}
+.spend-avg{color:var(--accent);font-size:13px;font-weight:600;margin-top:2px;margin-bottom:16px}
+.spend-chart{position:relative;display:flex;align-items:flex-end;gap:6px;height:200px}
+.spend-bar-wrap{flex:1;position:relative;display:flex;align-items:flex-end;height:100%}
+.spend-bar{width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
+.spend-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface-2);color:var(--text);font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .1s;box-shadow:var(--shadow);border:1px solid var(--border);z-index:5}
+.spend-bar-wrap:hover .spend-tip{opacity:1}
+.spend-avgline{position:absolute;left:0;right:0;border-top:1px dashed var(--accent)}
+.spend-labels{display:flex;justify-content:space-between;color:var(--text-muted);font-size:12px;margin-top:6px}
+.linechart{position:relative;width:100%}
+.linechart svg{display:block;width:100%;height:auto;overflow:visible}
+.linechart .lc-grid{stroke:var(--border);stroke-width:1}
+.linechart .lc-ytick{fill:var(--text-muted);font-size:10.5px;font-family:inherit}
+.linechart .lc-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.linechart .lc-crosshair{stroke:var(--text-faint);stroke-width:1;opacity:0;pointer-events:none}
+.linechart .lc-dot{fill:var(--surface);stroke-width:2;opacity:0;pointer-events:none}
+.linechart .lc-hit{fill:transparent}
+.linechart .bc-bar{shape-rendering:crispEdges}
+.linechart .bc-hover{fill:var(--surface-2)}
+.lc-tooltip{position:absolute;pointer-events:none;background:var(--surface-2);color:var(--text);
+  font-size:11.5px;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;
+  transition:opacity .08s;box-shadow:var(--shadow);border:1px solid var(--border);z-index:6;
+  transform:translateY(-50%);line-height:1.6}
+.lc-tooltip .lc-day{color:var(--text-muted);font-weight:600;margin-bottom:3px}
+.lc-tooltip .lc-row{display:flex;align-items:center;gap:6px}
+.lc-tooltip .lc-key{width:8px;height:2px;border-radius:1px;flex:none}
+.lc-tooltip .lc-val{font-weight:700;margin-left:auto;padding-left:10px}
+.lc-xaxis{display:flex;justify-content:space-between;color:var(--text-muted);font-size:11.5px;margin-top:6px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 18px}
+.chart-legend .item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)}
+.chart-legend .sw{width:10px;height:10px;border-radius:2px;flex:none}
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--surface-2);text-align:left;padding:11px 16px;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--text-faint);border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody td{padding:13px 16px;font-size:13px;color:var(--text);border-bottom:1px solid var(--border-subtle);vertical-align:middle}
+.tbl-compact tbody td{padding:8px 16px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--surface-2)}
+td.muted,.muted{color:var(--text-muted)}
+.tbl-empty{padding:44px 16px;text-align:center;color:var(--text-faint);font-size:13.5px}
+.card table{margin-top:2px}
+.card thead th{background:transparent;padding:8px 8px;border-bottom:1px solid var(--border)}
+.card tbody td{padding:11px 8px}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 10px;padding:4px 18px 16px}
+.src-grid .src{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;border-radius:8px;background:var(--surface-3);font-size:12px;min-width:0}
+.src-grid .src .n{font-weight:600;color:var(--text);flex:none}
+.src-grid .src .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)}
+code{background:var(--code-bg);border:1px solid var(--code-border);border-radius:6px;padding:2.5px 7px;font-size:12px;color:var(--text)}
+.copyable{cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.copyable svg{width:13px;height:13px;color:var(--text-faint);transition:color .13s}
+.copyable:hover svg{color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:9999px;font-size:11.5px;font-weight:600;line-height:1.4;white-space:nowrap}
+.pill.ok,.pill.success{background:var(--success-soft);color:var(--success)}
+.pill.err,.pill.bad{background:var(--danger-soft);color:var(--danger)}
+.pill.fb,.pill.warn{background:var(--warning-soft);color:var(--warning)}
+.pill.neutral{background:var(--surface-3);color:var(--text-muted)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+label.field{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+input,select,textarea{background:var(--surface-2);color:var(--text);border:1px solid var(--border-2);
+  border-radius:var(--radius-sm);padding:9px 12px;font:inherit;font-size:13.5px;transition:border-color .15s,box-shadow .15s;}
+input::placeholder,textarea::placeholder{color:var(--text-faint)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring);background-color:var(--surface)}
+select{cursor:pointer;-webkit-appearance:none;appearance:none;padding-right:30px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%238a8f98' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:12px}
+select:hover{border-color:var(--text-faint)}
+select[multiple],select[size]:not([size="1"]){background-image:none;padding-right:12px}
+textarea{resize:vertical;line-height:1.55}
+input[type=checkbox],input[type=radio]{width:auto;padding:0;accent-color:var(--accent)}
+.btn{cursor:pointer;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text);
+  padding:9px 15px;border-radius:var(--radius-sm);font:inherit;font-weight:600;font-size:13.5px;
+  display:inline-flex;align-items:center;gap:7px;transition:.14s;white-space:nowrap}
+.btn:hover{border-color:var(--text-faint);background:var(--surface-3)}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--contrast-bg);color:var(--contrast-fg);border-color:transparent;}
+.btn-primary:hover{background:var(--contrast-hover);border-color:transparent}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;
+  box-shadow:0 6px 18px -6px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn-accent:hover{background:linear-gradient(135deg,var(--accent),var(--accent-2));filter:brightness(1.06);border-color:transparent}
+.btn-ghost{background:transparent;border-color:var(--border)}
+.btn-danger{color:var(--danger);border-color:var(--danger-soft);background:var(--danger-soft)}
+.btn-danger:hover{border-color:var(--danger);background:var(--danger-soft)}
+.btn-sm{padding:6px 11px;font-size:12.5px}
+.btn:disabled{opacity:.6;cursor:default}
+.reveal{background:var(--success-soft);border:1px solid var(--success);color:var(--text);border-radius:var(--radius);
+  padding:15px 16px;margin-top:16px;font-size:13px}
+.reveal .k{font-weight:600;color:var(--success);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.reveal code{background:var(--surface);border-color:var(--border-2);word-break:break-all;display:block;padding:10px 12px;margin:6px 0}
+.infobar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:20px;padding:13px 18px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--text-muted);box-shadow:var(--shadow)}
+.infobar b{color:var(--text);font-weight:600}
+.infobar .sep{color:var(--border-2)}
+.empty{text-align:center;padding:52px 20px;color:var(--text-muted)}
+.empty .ico{width:46px;height:46px;border-radius:13px;background:var(--surface-2);border:1px solid var(--border);
+  display:grid;place-items:center;margin:0 auto 14px;color:var(--text-faint)}
+.empty h3{font-size:15px;color:var(--text);font-weight:600;margin-bottom:6px}
+.empty p{font-size:13.5px;max-width:400px;margin:0 auto 16px;line-height:1.6}
+.balance-card{position:relative;overflow:hidden;background:
+  radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 55%),var(--surface)}
+.balance-amt{font-size:42px;font-weight:700;letter-spacing:-.04em;line-height:1;margin:4px 0 14px}
+.balance-split{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);margin-bottom:18px}
+.balance-split b{color:var(--text);font-weight:600}
+.balance-split .div{width:1px;background:var(--border-2)}
+.kv{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:18px}
+.kv .k{font-size:12px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.kv .v{font-size:16px;color:var(--text);font-weight:600;margin-top:3px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}}
+.tile{display:flex;align-items:flex-start;gap:13px;padding:16px 17px;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface);transition:.15s;box-shadow:var(--shadow)}
+.tile:hover{border-color:var(--border-2);background:var(--surface-2);transform:translateY(-1px)}
+.tile .t-ico{width:38px;height:38px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);
+  display:grid;place-items:center;flex-shrink:0;color:var(--accent)}
+.tile .t-ico svg{width:18px;height:18px}
+.tile h4{font-size:14px;font-weight:600;color:var(--text);margin:1px 0 2px}
+.tile p{font-size:12.5px;color:var(--text-muted);margin:0;line-height:1.45}
+.barrow{display:flex;align-items:center;gap:10px;margin:5px 0}
+.barrow .d{width:74px;color:var(--text-muted);font-size:12px;flex-shrink:0}
+.barrow .track{flex:1;background:var(--surface-2);border-radius:6px;height:18px;position:relative;overflow:hidden}
+.barrow .base{position:absolute;left:0;top:0;bottom:0;background:var(--surface-3)}
+.barrow .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.barrow .v{width:92px;text-align:right;color:var(--text);font-size:12px;flex-shrink:0}
+@media(max-width:760px){.barrow .d{width:56px}.barrow .v{width:auto;max-width:45%;min-width:0;flex-shrink:1}}
+.code-block{position:relative;background:var(--code-bg);border:1px solid var(--code-border);border-radius:var(--radius-sm);padding:14px 15px;overflow-x:auto}
+.code-block pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.75;color:var(--text);white-space:pre}
+.code-block .tok-flag{color:var(--accent)} .code-block .tok-str{color:var(--success)}
+.copy-btn{position:absolute;top:9px;right:9px;padding:4px 10px;font-size:11.5px;font-weight:600;border-radius:6px;
+  border:1px solid var(--border-2);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:.13s}
+.copy-btn:hover{color:var(--text);border-color:var(--text-faint)}
+.icon-act{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;cursor:pointer;
+  border:1px solid transparent;background:none;color:var(--text-faint);transition:.13s}
+.icon-act:hover{color:var(--text);background:var(--surface-2);border-color:var(--border)}
+.icon-act.danger:hover{color:var(--danger)}
+.icon-act svg{width:15px;height:15px}
+.rowmenu{position:relative;display:inline-block}
+.rowmenu .dd{position:absolute;right:0;top:36px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);min-width:152px;z-index:40;display:none;overflow:hidden;padding:5px}
+.rowmenu .dd.open{display:block}
+.rowmenu .dd button{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:none;background:none;
+  font-size:13px;color:var(--text);border-radius:6px;cursor:pointer;text-align:left}
+.rowmenu .dd button:hover{background:var(--surface-2)}
+.rowmenu .dd button.danger{color:var(--danger)}
+.rowmenu .dd button svg{width:14px;height:14px;flex-shrink:0;color:var(--text-faint)}
+.usage-cell{display:flex;flex-direction:column;gap:4px;min-width:84px}
+.usage-cell .amt{font-weight:600;color:var(--text)}
+.usage-cell .mini-track{width:84px;height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.usage-cell .mini-fill{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.usage-cell .cap-label{font-size:11px;color:var(--text-faint)}
+.detail{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px;margin:6px 0;
+  white-space:pre-wrap;font:12px/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text-muted);overflow-x:auto}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px;font-size:13px;color:var(--text-muted)}
+.avatar{width:20px;height:20px;border-radius:5px;display:inline-grid;place-items:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.cellico{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.cellico code{background:none;border:none;padding:0;font-size:12.5px}
+tbody tr.sel{background:var(--accent-soft)}
+.activity{display:flex;align-items:flex-end;gap:3px;height:44px}
+.activity .abar{flex:1;min-width:2px;background:linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:2px 2px 0 0;opacity:.8;transition:opacity .12s}
+.activity .abar:hover{opacity:1}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:55}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;left:auto;bottom:0;width:508px;max-width:94vw;background:var(--surface);border-left:1px solid var(--border);
+  box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .22s ease;z-index:60;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);padding:15px 20px;display:flex;align-items:center;gap:10px;z-index:1}
+.drawer-body{padding:18px 20px 44px;overflow-y:auto;flex:1}
+.drawer-body .section-title{margin:22px 0 8px}
+.drawer-body .stats{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+.drawer-body .stat{padding:12px 13px}.drawer-body .stat .val{font-size:18px;margin-top:4px}.drawer-body .stat .label{font-size:10.5px}
+.chipset{display:flex;gap:7px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+#balChip.low{color:var(--danger);border-color:var(--danger)}
+.bal-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 20px;font-size:13px;line-height:1.5;
+  color:var(--text);background:rgba(245,158,11,.12);border-bottom:1px solid rgba(245,158,11,.35)}
+.bal-banner.empty{background:rgba(220,38,38,.10);border-bottom-color:rgba(220,38,38,.35)}
+.bal-banner span{flex:1;min-width:220px}
+.bal-banner .bal-x{all:unset;cursor:pointer;font-size:18px;line-height:1;padding:0 4px;color:var(--text-muted)}
+@media(max-width:760px){.bal-banner{flex-wrap:nowrap;gap:8px;padding:6px 10px;font-size:11.5px;line-height:1.35}
+  .bal-banner span{min-width:0} .bal-banner .btn{flex-shrink:0;white-space:nowrap;font-size:11.5px;padding:6px 10px}
+  html body .stc-banner{flex-wrap:nowrap;gap:8px;padding:6px 10px;font-size:11.5px;line-height:1.35}
+  html body .stc-banner span{flex:1;min-width:0} html body .stc-banner .btn{flex-shrink:0;white-space:nowrap;font-size:11.5px;padding:6px 10px}}
+.mchip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:9999px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text)}
+.kvlist{margin:0}
+.kv-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;font-size:13px;border-bottom:1px solid var(--border-subtle)}
+.kv-row:last-child{border-bottom:none}
+.kv-row .k{color:var(--text-muted);white-space:nowrap}
+.kv-row .v{color:var(--text);text-align:right;word-break:break-all}
+.kv-row .v code{font-size:12px}
+.fb-chain{border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden}
+.fb-attempt{padding:10px 12px;border-bottom:1px solid var(--border-subtle)}
+.fb-attempt:last-child{border-bottom:none}
+.fb-attempt.click{cursor:pointer}
+.fb-attempt.click:hover{background:var(--surface-2)}
+.fb-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.fb-time{color:var(--text-muted);min-width:110px}
+.fb-err{margin-top:5px;font-size:12px;color:var(--text-muted);word-break:break-word}
+.fb-settings-list{list-style:none;margin:6px 0 0;padding:0;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:10px;font-size:13px;line-height:1.6;color:var(--text-muted)}
+.fb-settings-list li{padding:8px 14px;border-bottom:1px solid var(--border-subtle)}
+.fb-settings-list li:last-child{border-bottom:none}
+.wf{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.wf-row{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:10px;font-size:12px}
+.wf-row .lbl{color:var(--text-muted);display:flex;align-items:center;gap:6px;min-width:0}
+.wf-track{height:16px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.wf-fill{height:100%;border-radius:4px;min-width:3px;display:flex;align-items:center;padding:0 7px;font-size:10px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.wf-row .ms{text-align:right;color:var(--text-muted)}
+.drawer-body details{border-top:1px solid var(--border-subtle);padding:12px 0 0}
+.drawer-body summary,.modal-body summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--text);list-style:none;display:flex;align-items:center;gap:8px}
+.drawer-body summary::-webkit-details-marker,.modal-body summary::-webkit-details-marker{display:none}
+.drawer-body summary::before,.modal-body summary::before{content:'›';color:var(--text-faint);font-size:16px;transition:transform .15s}
+.drawer-body details[open] summary::before,.modal-body details[open] summary::before{transform:rotate(90deg)}
+.prompt-open{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  cursor:pointer;font-size:13px;font-weight:600;color:var(--text);transition:.13s;margin-top:6px}
+.prompt-open:hover{border-color:var(--accent);background:var(--surface-2)}
+.prompt-open .tok{margin-left:auto;color:var(--text-muted);font-weight:500;font-size:12.5px}
+.prompt-open svg{width:15px;height:15px;color:var(--text-faint)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .18s;display:flex}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal-overlay.center{align-items:center;justify-content:center}
+.modal{margin:22px;flex:1;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg);max-height:calc(100vh - 44px)}
+.modal.modal-sm{flex:none;width:440px;max-width:calc(100vw - 44px);margin:0}
+.modal.modal-sm .modal-body{flex-direction:column;padding:18px 20px 20px}
+.warn-note{background:var(--warning-soft);border:1px solid var(--warning);color:var(--warning);
+  border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.key-box{background:var(--surface);border-color:var(--border-2);word-break:break-all;display:block;padding:10px 12px}
+.modal-head{padding:13px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.modal-head h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:9px}
+.modal-head .sub{color:var(--text-muted);font-weight:400;font-size:13px}
+.modal-top{padding:14px 20px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 300px;gap:24px;flex-shrink:0}
+.tpm{display:flex;align-items:flex-end;gap:2px;height:54px;margin-top:8px}
+.tpm .b{flex:1;min-width:2px;border-radius:2px 2px 0 0;opacity:.9;min-height:2px}
+.roletable{font-size:12.5px}
+.roletable .rt-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:3px 0}
+.roletable .rt-row .pct{color:var(--text-muted);text-align:right} .roletable .rt-row .cnt{color:var(--text-faint);text-align:right;min-width:28px}
+.role-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:5px;text-transform:capitalize}
+.modal-body{flex:1;display:flex;min-height:0}
+.msg-list{width:42%;border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+.msg-list .lhead{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-shrink:0}
+.msg-list .lhead input{flex:1}
+.msg-rows{overflow-y:auto;flex:1}
+.msg-row{display:grid;grid-template-columns:30px 74px 1fr;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-subtle);
+  cursor:pointer;font-size:12.5px;align-items:center}
+.msg-row:hover{background:var(--surface-2)}
+.msg-row.sel{background:var(--accent-soft)}
+.msg-row .num{color:var(--text-faint)}
+.msg-row .prev{color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.msg-view{flex:1;display:flex;flex-direction:column;min-height:0}
+.msg-view .vhead{padding:11px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.msg-view .vbody{overflow:auto;flex:1;padding:16px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;
+  line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+@media(max-width:720px){.modal-top{grid-template-columns:1fr}.msg-list{width:100%}.modal-body{flex-direction:column}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+@media(max-width:760px){
+  :root{--sb-w:46px}
+  #sb{padding:8px 0 10px} .rail-logo{width:30px;height:30px}
+  .rail-btn{width:36px;height:36px} .rail-btn span{display:none}   
+  #nav-studio-assets{margin-top:14px}
+  #setNav,#devNav{transform:translateX(calc(-100% - var(--sb-w)));transition:transform .2s;box-shadow:var(--shadow-lg)} #setNav.open,#devNav.open{transform:none}
+  html[data-shell="settings"] main,html[data-shell="developer"] main{margin-left:0}
+  .topbar{padding:0 10px;gap:6px} .vn-brand{display:none} .vn-assets span{display:none} .content{padding:20px 16px 60px}
+  .page-head{padding:20px 16px 0} html[data-shell="settings"] .menu-btn,html[data-shell="developer"] .menu-btn{display:grid!important}
+  .umenu{width:min(312px,calc(100vw - var(--sb-w) - 16px))}
+}
+.menu-btn{display:none}
+@media(max-width:1100px){
+  .topbar{height:auto;min-height:52px;flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}
+  .vn-brand{display:flex}
+  .vnav{order:3;flex-basis:100%;flex-wrap:wrap;overflow:visible}
+  .vn-item{padding:8px 11px}
+  .mode-switch button{padding:7px 11px} .mode-switch button span{display:none}
+}
+@media(max-width:760px){
+  .vnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:4px}
+  .vn-item{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;
+    padding:7px 2px;font-size:13px;line-height:1.25}
+  html[data-shell="developer"] .vnav{display:none}
+}
+@media(hover:none){
+  .studio-item .thumb .dl,.ag-thread .media-dl,.fl-card .del,.dr-scene-shot-actions,.vc-fav{opacity:1!important}
+  .ads-style .sx,.ads-style .sd,.ads-item .del,.ads-item .pin,.mkt-gal .ads-card .del,.mkt-av .pin,.mkt-av .del{display:flex!important;align-items:center;justify-content:center}
+  .shs-card .shs-acts{display:flex!important}
+}
+@media(max-width:980px){
+  html[data-st-kind="video"] #stGenView .studio-card>.st-promptbox{order:-3}
+  html[data-st-kind="video"] #stGenView .studio-card>.st-choose{order:-2}
+  html body .ads .ads-hero,html body .ads .ads-sub,html body .ads .mkt-fan{display:none}
+  html body .vst-left,html body .tl-left,html body .act-floating,html body .rm-card,html body .fsw-panel{position:static!important}
+  html[data-st-kind="video"] #stGenView #stGenBtn,
+  html body #vstGenBtn,
+  html body #vcStartBtn,
+  html body #vcConvertBtn,
+  html body #msGenBtn,
+  html body #evGenBtn,
+  html body #xvGenBtn,
+  html body #vdeGenBtn,
+  html body #actGenBtn,
+  html body #rmGenBtn,
+  html body #plsGenBtn,
+  html body #pheGenBtn,
+  html body #fswGenBtn,
+  html body #bgrGenBtn,
+  html body #aifGenBtn,
+  html body #adsSend,
+  html body #mkGen,
+  html body #flNext,
+  html body #flGo,
+  html body .vst-two .vst-generate{position:fixed!important;left:calc(var(--sb-w) + 10px)!important;bottom:calc(8px + var(--mc-tab,env(safe-area-inset-bottom)))!important;
+    width:calc(100vw - var(--sb-w) - 20px)!important;height:50px!important;margin:0!important;z-index:25;justify-content:center;
+    transform:none!important;opacity:1!important;box-shadow:0 0 0 10px var(--bg)!important}
+  html[data-st-kind="video"] #stGenView #stGenBtn:disabled,
+  html body #vstGenBtn:disabled,
+  html body #vcStartBtn:disabled,
+  html body #vcConvertBtn:disabled,
+  html body #msGenBtn:disabled,
+  html body #evGenBtn:disabled,
+  html body #xvGenBtn:disabled,
+  html body #vdeGenBtn:disabled,
+  html body #actGenBtn:disabled,
+  html body #rmGenBtn:disabled,
+  html body #plsGenBtn:disabled,
+  html body #pheGenBtn:disabled,
+  html body #fswGenBtn:disabled,
+  html body #bgrGenBtn:disabled,
+  html body #aifGenBtn:disabled,
+  html body #adsSend:disabled,
+  html body #mkGen:disabled,
+  html body #flNext:disabled,
+  html body #flGo:disabled,
+  html body .vst-two .vst-generate:disabled{filter:saturate(.35) brightness(.8)}
+  html[data-st-kind="video"] #stGenView #stEstPrice,
+  html body #xvEstPrice,
+  html body #actEstPrice,
+  html body #vdeEstPrice,
+  html body #rmEst,
+  html body #plsEstPrice,
+  html body #adsEst,
+  html body #mkCost{position:fixed!important;left:var(--sb-w);right:0;bottom:calc(66px + var(--mc-tab,env(safe-area-inset-bottom)));margin:0!important;
+    padding:6px 12px 2px;min-height:0!important;background:var(--bg);text-align:center;font-size:12.5px;color:var(--text-muted);z-index:24}
+  html[data-st-kind="video"] #stGenView #stEstPrice:empty,
+  html body #xvEstPrice:empty,
+  html body #actEstPrice:empty,
+  html body #vdeEstPrice:empty,
+  html body #rmEst:empty,
+  html body #plsEstPrice:empty,
+  html body #adsEst:empty,
+  html body #mkCost:empty{display:none!important}
+  html[data-st-kind="video"] #stGenView #stErr:not(:empty),
+  html body #vstErr:not(:empty),
+  html body #msErr:not(:empty),
+  html body #evErr:not(:empty),
+  html body #xvErr:not(:empty),
+  html body #vdeErr:not(:empty),
+  html body #actErr:not(:empty),
+  html body #rmErr:not(:empty),
+  html body #plsErr:not(:empty),
+  html body #pheErr:not(:empty),
+  html body #fswErr:not(:empty),
+  html body #bgrErr:not(:empty),
+  html body #aifErr:not(:empty),
+  html body #adsErr:not(:empty),
+  html body #mkErr:not(:empty),
+  html body #vcErr:not(:empty),
+  html body #vcCErr:not(:empty),
+  html body #vcMErr:not(:empty){position:fixed!important;left:calc(var(--sb-w) + 10px);right:10px;bottom:calc(96px + var(--mc-tab,env(safe-area-inset-bottom)));
+    margin:0!important;padding:9px 14px;border-radius:12px;background:var(--surface-3);z-index:26;max-height:30vh;overflow-y:auto}
+  html body #flNext{font-size:0!important}
+  html body #flNext::after{content:attr(title);font-size:16px;font-weight:600}
+  html[data-st-grp="hub"] main .content{display:block}
+  html:not([data-st-kind="image"]) .content:has(#adsSend,#mkGen,#flNext,#flGo,#stGenBtn,#vstGenBtn,#vcStartBtn,#vcConvertBtn,#msGenBtn,#evGenBtn,#xvGenBtn,#vdeGenBtn,#actGenBtn,#rmGenBtn,#plsGenBtn,#pheGenBtn,#fswGenBtn,#bgrGenBtn,#aifGenBtn,.vst-generate){padding-bottom:120px}
+  html[data-shell="creator"] #stVTabs,html[data-shell="creator"] .vst-two .st-vtabs{position:fixed!important;left:0;right:0;
+    top:var(--tb-b,var(--tb-h,52px));z-index:27;margin:0!important;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--border);
+    justify-content:flex-start!important;gap:20px!important;overflow-x:auto}
+  html[data-shell="creator"] #stVTabs button,html[data-shell="creator"] .vst-two .st-vtabs button{padding:12px 0 11px!important;font-size:14px!important}
+  html[data-shell="creator"][data-st-kind="video"]:not([data-st-grp="remix"]) .topbar,
+  html[data-shell="creator"][data-st-kind="voicestudio"] .topbar{margin-bottom:46px}
+}
+@media(max-height:500px){.topbar{position:static}}
+@media(max-width:760px){.card:has(>table){overflow-x:auto}}
+@media(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
+.vsm-ov{position:fixed;inset:0;z-index:55;display:none}
+.vsm-ov.open{display:block}
+.vsm-panel{position:fixed;left:calc(var(--sb-w) + 10px);top:var(--tb-h,60px);z-index:56;width:min(680px,calc(100vw - var(--sb-w) - 30px));
+  background:var(--surface);border:1px solid var(--border-2);border-radius:20px;padding:16px 18px 14px;box-shadow:var(--shadow-lg)}
+.vsm-head{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+.vsm-head svg{width:18px;height:18px;color:var(--accent);fill:var(--accent);stroke:none}
+.vsm-head h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.vsm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 12px}
+.vsm-card{display:block;text-decoration:none;color:var(--text);text-align:center}
+.vsm-tile{position:relative;display:block;container-type:inline-size;aspect-ratio:16/9.4;border-radius:13px;overflow:hidden;border:1px solid var(--border-2);
+  background:radial-gradient(120% 90% at 50% 0%,hsl(var(--h),30%,17%),#0c0c10 75%);transition:border-color .15s,transform .15s,box-shadow .15s}
+.vsm-card:hover .vsm-tile{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--accent)}
+.vsm-card.active .vsm-tile{border-color:var(--accent);box-shadow:var(--ring)}
+.vsm-name{display:block;margin-top:6px;font-size:12.5px;font-weight:600;letter-spacing:-.005em}
+.vsm-c{position:absolute;border-radius:7px;border:1px solid rgba(255,255,255,.28);overflow:hidden;background:#1a1a22 var(--img) center/cover no-repeat;
+  box-shadow:0 6px 14px -4px rgba(0,0,0,.65)}
+.vsm-pill{position:absolute;z-index:1;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 3px 3px 9px;border-radius:99px;
+  background:rgba(18,18,24,.88);border:1px solid rgba(255,255,255,.16);color:#f4f4f5;font-size:9.5px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.vsm-pill i{width:15px;height:15px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:9px}
+.vsm-word{position:absolute;font-weight:800;letter-spacing:-.02em;line-height:.9;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff,hsl(var(--h),70%,78%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vsm-cap{position:absolute;left:0;right:0;bottom:0;padding:10px 1px 4px;text-align:center;font-size:min(8px,4.4cqw);font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@container (max-width:200px){.vsm-pill{width:max-content;max-width:calc(100% - 8px);white-space:normal;text-align:center;line-height:1.25;border-radius:11px}.vsm-pill b,.vsm-pill i{flex:none}}
+@media(max-width:760px){.vsm-panel{left:12px;right:auto;width:calc(100vw - 24px);box-sizing:border-box;top:var(--tb-h,56px);max-height:calc(100vh - var(--tb-h,56px) - 12px);overflow-y:auto}.vsm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.km-panel{position:fixed;top:60px;left:calc(var(--sb-w) + 12px);width:min(var(--w,calc(var(--n,4) * 150px + (var(--n,4) - 1) * 10px + 28px)),calc(100vw - var(--sb-w) - 24px));z-index:56;display:none;padding:14px 14px 10px;
+  background:var(--surface);border:1px solid var(--border-2);border-radius:22px;box-shadow:var(--shadow-lg)}
+.km-cards{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px}
+.km-card{display:block;text-decoration:none;color:var(--text);text-align:center}
+.km-art{position:relative;display:block;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--border-2);
+  background:radial-gradient(110% 90% at 50% 0%,#202026,#0e0e11 80%);transition:border-color .15s,transform .15s,box-shadow .15s}
+.km-card:hover .km-art{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 28px -14px var(--accent)}
+.ka{position:absolute;display:block}
+.ka-p{border-radius:7px;border:1.5px solid rgba(255,255,255,.26);background:#1a1a22 var(--img) center/cover no-repeat;box-shadow:0 5px 12px -4px rgba(0,0,0,.65)}
+.ka-pill{border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.ka-dot{border-radius:50%;background:var(--accent)}
+.ka-play{border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.ka-play::after{content:"";margin-left:2px;border-style:solid;border-width:4px 0 4px 7px;border-color:transparent transparent transparent #111}
+.ka-line{height:3px;border-radius:2px;background:rgba(255,255,255,.28)}
+.ka-line.on{background:var(--accent)}
+.ka-bar{background:rgba(255,255,255,.3);border-radius:2px;width:3px}
+.ka-bar.on{background:var(--accent)}
+.ka-chip{font-size:7.5px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.55);padding:1px 4px;border-radius:5px}
+.ka-chip.on{color:var(--accent);border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.ka-sel{border:1.5px dashed var(--accent);border-radius:5px}
+.ka-svg{color:rgba(255,255,255,.85)}
+.ka-svg svg{width:100%;height:100%;display:block}
+.km-name{display:block;margin-top:7px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.km-sep{height:1px;background:var(--border);margin:12px 0 8px}
+.km-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px}
+.km-panel[data-kind="nsfw"] .km-name-long{font-size:13px}
+.km-feat-label{font-size:13px;font-weight:500;color:var(--text-faint);margin:0 10px 6px}
+.km-feat{display:flex;flex-direction:column}
+.km-mico{width:24px;height:24px;border-radius:7px;flex-shrink:0;display:grid;place-items:center;background:var(--surface-3);
+  color:var(--text-muted);font-size:12px;font-weight:700}
+.km-msub{margin-left:auto;font-size:12px;font-weight:400;color:var(--text-faint)}
+.km-item{display:flex;align-items:center;gap:12px;padding:8px 8px;border-radius:10px;text-decoration:none;
+  font-size:14px;font-weight:500;color:var(--text);transition:background .13s}
+.km-item:hover{background:var(--surface-2);color:var(--text)}
+.km-item svg{width:19px;height:19px;flex-shrink:0;color:var(--text-muted);transition:color .13s}
+.km-item:hover svg{color:var(--accent)}
+@media(max-width:760px){.km-panel{display:none!important}}
+.mc-tabs,.mc-more,.mc-bal{display:none}
+@media(max-width:980px){
+html[data-shell="creator"]{--sb-w:0px;--mc-tab:calc(58px + env(safe-area-inset-bottom))}
+html[data-shell="creator"] #sb,html[data-shell="creator"] .vnav,html[data-shell="creator"] #balChip,
+html[data-shell="creator"] .stc-banner:not(.starter){display:none!important}
+html[data-shell="creator"] .topbar{flex-wrap:nowrap;min-height:52px}
+html[data-shell="creator"] body{padding-bottom:var(--mc-tab)}
+html[data-shell="creator"] .umenu{bottom:calc(var(--mc-tab) + 8px);max-height:calc(100dvh - var(--mc-tab) - 24px)}
+html[data-shell="creator"] .mc-bal{display:inline-flex;align-items:center;white-space:nowrap;font-size:12px;font-weight:600;padding:7px 11px;
+  border-radius:99px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--text)}
+html[data-shell="creator"] .mc-bal:empty{display:none}
+html[data-shell="creator"] .mc-bal.empty{border-color:var(--danger);color:var(--danger)}
+html[data-shell="creator"] .mc-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;
+  height:var(--mc-tab);padding-bottom:env(safe-area-inset-bottom);z-index:29;background:var(--bg);border-top:1px solid var(--border)}
+.mc-tabs a,.mc-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;
+  color:var(--text-muted);font:inherit;font-size:11px;white-space:nowrap;overflow:hidden;cursor:pointer}
+.mc-tabs svg{width:20px;height:20px}
+.mc-tabs .on{color:var(--accent)}
+html[data-shell="creator"].m-more .mc-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;left:0;right:0;
+  bottom:var(--mc-tab);z-index:46;padding:14px;background:var(--surface);border-top:1px solid var(--border-2);border-radius:22px 22px 0 0;
+  box-shadow:0 -8px 28px rgba(0,0,0,.35)}
+.mc-more a,.mc-more button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border:0;border-radius:14px;
+  background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;padding:6px;cursor:pointer}
+.mc-more .on{color:var(--accent)}
+}
+</style>
+  <script>!function(w, d) {
+  if (!w.rdt) {
+    var p = w.rdt = function() {
+      p.sendEvent ? p.sendEvent.apply(p, arguments) : p.callQueue.push(arguments);
+    };
+    p.callQueue = [];
+    var t = d.createElement("script");
+    t.src = "https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_jnwivzl2xew5", t.async = !0;
+    var s = d.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(t, s);
+  }
+}(window, document);
+rdt("init", "a2_jnwivzl2xew5");
+rdt("track", "PageVisit");
+window.__llmrRedditPixelId = "a2_jnwivzl2xew5";
+</script>
+  <script>!function(w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function() {
+    q.q.push(arguments);
+  };
+  q.q = [];
+  w.oaiq = q;
+  var j = d.createElement(s);
+  j.async = 1;
+  j.src = u;
+  var f = d.getElementsByTagName(s)[0];
+  f.parentNode.insertBefore(j, f);
+}(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", {
+  pixelId: "F9V9bFR2G3ifP2hyZMHAGd"
+});
+</script>
+  </head><body><style>html,body{height:100%;margin:0;overflow:hidden;background:#0c0c0e}
+.ly{position:fixed;inset:0;color:#f3f3f5;font-family:inherit;background:radial-gradient(circle at 50% 0%,#1d1d22 0,#0c0c0e 60%)}
+.ly *{box-sizing:border-box}
+:where(.ly) button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.ly [hidden]{display:none!important}
+.ly-back{position:absolute;left:18px;top:16px;z-index:5;font-size:13.5px;color:#9a9aa3;text-decoration:none}
+.ly-back:hover{color:#fff}
+.ly-land{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:22px 22px}
+.ly-landmain{display:flex;flex-direction:column;align-items:center}
+.ly-land.up{padding:48px 0 0}#lyLandUp{width:100%;height:100%;display:flex}.ly-land.up .uphero{min-height:0;--text:#f3f3f5;--text-muted:#8d8d96;--surface:#19191c;--border:#26262b;--border-2:#3a3a40;
+  --accent:#e6ff4f;--accent-fg:#15160a}
+.ly-badge{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:99px;border:1px solid #ffffff22;
+  background:#ffffff0f;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ly-land h1{margin:26px 0 14px;font-size:clamp(34px,6vw,60px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;font-weight:800;
+  background:linear-gradient(#fff,#8d8d96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ly-land p{margin:0 0 30px;max-width:520px;color:#8d8d96;font-size:16px;line-height:1.5}
+.ly-cta{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 40px;border-radius:18px;background:#e6ff4f;color:#15160a!important;
+  font-size:18px;font-weight:700;box-shadow:0 5px 0 #98a82f}
+.ly-cta:hover{filter:brightness(1.05)}
+.ly-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #98a82f}
+.ly-err{margin-top:16px;color:#ff8a8a;font-size:14px;min-height:20px}
+.ly-ed{position:absolute;inset:0}
+.ly-wrap{position:absolute;left:0;top:0;bottom:0;right:340px;overflow:hidden;touch-action:none;cursor:default}
+.ly-wrap.hand{cursor:grab}.ly-wrap.hand.grab{cursor:grabbing}
+.ly-stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.ly-canvas{position:absolute;left:0;top:0;overflow:visible;box-shadow:0 0 0 1px #ffffff1f,0 20px 80px #0009;
+  background:conic-gradient(#2a2a30 25%,#333339 0 50%,#2a2a30 0 75%,#333339 0) 0 0/20px 20px}
+.ly-canvas img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ly-clip{position:absolute;left:0;top:0;overflow:hidden;z-index:0}
+.ly-sel{position:absolute;pointer-events:none;outline:calc(2px*var(--inv,1)) solid #e6ff4f}
+.ly-sel i{position:absolute;width:calc(11px*var(--inv,1));height:calc(11px*var(--inv,1));background:#e6ff4f;border-radius:2px;pointer-events:auto}
+.ly-sel i.nw{left:calc(-6px*var(--inv,1));top:calc(-6px*var(--inv,1));cursor:nwse-resize}
+.ly-sel i.ne{right:calc(-6px*var(--inv,1));top:calc(-6px*var(--inv,1));cursor:nesw-resize}
+.ly-sel i.sw{left:calc(-6px*var(--inv,1));bottom:calc(-6px*var(--inv,1));cursor:nesw-resize}
+.ly-sel i.se{right:calc(-6px*var(--inv,1));bottom:calc(-6px*var(--inv,1));cursor:nwse-resize}
+.ly-bar{position:absolute;left:calc((100% - 340px)/2);bottom:92px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:16px;
+  background:#16161a;border:1px solid #ffffff17;box-shadow:0 10px 30px #0006}
+.ly-bar button{width:44px;height:40px;display:grid;place-items:center;border-radius:11px;color:#b9b9c2}
+.ly-bar button:hover{background:#ffffff12;color:#fff}.ly-bar button.on{background:#ffffff1f;color:#e6ff4f}
+.ly-bar button:disabled{opacity:.3;pointer-events:none}.ly-bar hr{width:1px;margin:6px 4px;border:0;background:#ffffff1f}
+.ly-prompt{position:absolute;left:calc((100% - 340px)/2);bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 340px - 40px));display:flex;
+  align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:20px;background:#17171b;border:1px solid #ffffff17;box-shadow:0 10px 30px #0006}
+.ly-prompt input[type=text]{flex:1;min-width:0;height:38px;border:0;outline:0;background:none;color:#fff;font:inherit;font-size:14.5px}
+.ly-prompt select,.ly select{height:34px;border-radius:10px;border:1px solid #ffffff1a;background:#222228;color:#e9e9ee;font:inherit;font-size:12.5px;padding:0 8px;max-width:150px}
+.ly-scope{height:34px;padding:0 10px;border-radius:10px;border:1px solid #ffffff1a;background:#222228;font-size:12.5px;white-space:nowrap}
+.ly-go{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:14px;background:#e6ff4f;color:#15160a!important;font-weight:700;font-size:14.5px;white-space:nowrap}
+.ly-go:disabled{opacity:.45;cursor:not-allowed}
+.ly-go small{font-weight:600;opacity:.72;font-size:12px}
+.ly-zoom{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:#16161a;border:1px solid #ffffff17;font-size:13px}
+.ly-zoom button{width:30px;height:30px;border-radius:8px;color:#b9b9c2;font-size:18px}.ly-zoom button:hover{background:#ffffff12;color:#fff}
+.ly-zoom span{min-width:46px;text-align:center}
+.ly-toast{position:absolute;left:calc((100% - 340px)/2);top:18px;transform:translateX(-50%);max-width:520px;padding:10px 16px;border-radius:12px;background:#3a1717;
+  border:1px solid #ff6b6b55;color:#ffc4c4;font-size:13.5px;z-index:9}
+.ly-busy{position:absolute;left:0;top:0;bottom:0;right:340px;display:flex;align-items:center;justify-content:center;gap:12px;background:#0c0c0ecc;z-index:8;
+  font-size:15px;backdrop-filter:blur(2px)}
+.ly-spin{width:22px;height:22px;border-radius:50%;border:3px solid #ffffff30;border-top-color:#e6ff4f;animation:lyspin .8s linear infinite}
+@keyframes lyspin{to{transform:rotate(360deg)}}
+.ly-panel{position:absolute;right:0;top:0;bottom:0;width:340px;display:flex;flex-direction:column;background:#141417;border-left:1px solid #ffffff12;padding:14px 14px 12px;overflow:hidden}
+.ly-ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ly-ph .ly-badge{height:28px;font-size:11.5px;padding:0 12px}
+.ly-x{width:36px;height:36px;border-radius:50%;background:#ffffff0f;display:grid;place-items:center;font-size:20px;line-height:1}
+.ly-x:hover{background:#ffffff1f}
+.ly-sec{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7d7d87;padding:8px 6px}
+.ly-tools{display:flex;flex-direction:column;border-radius:16px;background:#1b1b1f;padding:4px}
+.ly-tool{display:flex;align-items:center;gap:12px;height:46px;padding:0 12px;border-radius:12px;font-size:15px;text-align:left;width:100%}
+.ly-tool:hover{background:#ffffff0d}.ly-tool svg{flex:0 0 auto;opacity:.85}
+.ly-tool .chev{margin-left:auto;opacity:.4}
+.ly-tool.new b{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:99px;background:#e6ff4f26;color:#e6ff4f;font-weight:700}
+.ly-tool.new .chev{margin-left:8px}
+.ly-detail{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.ly-main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.ly-lbl{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#7d7d87;margin:0 0 6px}
+.ly-clip canvas{position:absolute;max-width:none}
+.ly-dh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:16px;font-weight:600}
+.ly-dh .ly-x{width:32px;height:32px;font-size:18px}.ly-dh .ly-x:first-child{font-size:16px}
+.ly-card{border-radius:16px;background:#1b1b1f;padding:14px;margin-bottom:10px}
+.ly-card label{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#7d7d87;margin:0 0 8px}
+.ly-card label:not(:first-child){margin-top:14px}
+.ly-card p{margin:0;color:#a5a5ae;font-size:13.5px;line-height:1.5}
+.ly-seg{display:flex;padding:3px;border-radius:12px;background:#0f0f12;border:1px solid #ffffff12}
+.ly-seg button{flex:1;height:34px;border-radius:9px;color:#8d8d96;font-size:14px}.ly-seg button.on{background:#2a2a31;color:#fff}
+.ly-num{display:flex;align-items:center;gap:12px}
+.ly-num input[type=range]{flex:1;accent-color:#e6ff4f}
+.ly-num output{min-width:28px;text-align:right;font-size:15px}
+.ly-card input[type=text]{width:100%;height:38px;border-radius:10px;border:1px solid #ffffff1a;background:#0f0f12;color:#fff;font:inherit;font-size:13.5px;padding:0 10px}
+.ly-grow{height:6px}
+.ly-target{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1px solid #ffffff17;margin-bottom:10px;font-size:14.5px}
+.ly-target img,.ly-th{width:34px;height:34px;border-radius:8px;object-fit:cover;background:conic-gradient(#2a2a30 25%,#333339 0 50%,#2a2a30 0 75%,#333339 0) 0 0/10px 10px}
+.ly-go.wide{width:100%;justify-content:center;height:50px;font-size:16px}
+.ly-layers{display:flex;flex-direction:column;min-height:150px;flex:1 1 150px;margin-top:10px;border-radius:16px;background:#1b1b1f;padding:4px 4px 6px;overflow:hidden}
+.ly-lh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 0}
+.ly-lh .ly-sec{padding-left:8px}
+.ly-list{overflow:auto;display:flex;flex-direction:column;gap:2px;padding:0 2px;min-height:60px}
+.ly-row{display:flex;align-items:center;gap:10px;height:46px;padding:0 6px;border-radius:12px;cursor:pointer;flex:0 0 auto}
+.ly-row:hover{background:#ffffff0a}.ly-row.on{background:#ffffff14;box-shadow:inset 0 0 0 1px #e6ff4f66}
+.ly-row.off .ly-th,.ly-row.off .nm{opacity:.38}
+.ly-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.ly-row .nm input{width:100%;height:28px;background:#0f0f12;border:1px solid #ffffff30;border-radius:8px;color:#fff;font:inherit;padding:0 6px}
+.ly-row .ic{width:26px;height:26px;display:none;place-items:center;border-radius:7px;color:#9a9aa3;font-size:13px}
+.ly-row:hover .ic,.ly-row .ic.eye{display:grid}.ly-row .ic:hover{background:#ffffff14;color:#fff}.ly-row.off .ic.eye{color:#6a6a73}
+.ly-foot{display:flex;gap:8px;margin-top:10px;position:relative}
+.ly-dl{flex:1;height:46px;border-radius:14px;border:1px solid #ffffff1f;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+.ly-dl:hover{background:#ffffff0d}.ly-more{width:46px;height:46px;border-radius:14px;border:1px solid #ffffff1f;font-size:18px}
+.ly-menu{position:absolute;right:0;bottom:54px;min-width:200px;padding:6px;border-radius:14px;background:#222228;border:1px solid #ffffff1f;box-shadow:0 14px 40px #000a}
+.ly-menu button{display:block;width:100%;text-align:left;height:38px;padding:0 12px;border-radius:9px;font-size:14px}.ly-menu button:hover{background:#ffffff12}
+.ly-modal{position:absolute;inset:0;z-index:20;background:#000a;display:flex;align-items:center;justify-content:center;padding:28px}
+.ly-box{width:min(980px,100%);height:min(640px,100%);display:flex;flex-direction:column;border-radius:26px;background:#1e1e22;border:1px solid #ffffff17;padding:14px}
+.ly-tabs{display:flex;align-items:center;gap:6px;padding:0 0 12px}
+.ly-tabs button.t{height:40px;padding:0 20px;border-radius:99px;font-size:15px;font-weight:600;color:#a5a5ae}.ly-tabs button.t.on{background:#fff;color:#111}
+.ly-tabs .ly-x{margin-left:auto}
+.ly-grid{flex:1;overflow:auto;border-radius:18px;background:#26262b;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start}
+.ly-grid .it{aspect-ratio:1;border-radius:14px;overflow:hidden;cursor:pointer;background:#1a1a1e;position:relative}
+.ly-grid .it img{width:100%;height:100%;object-fit:cover;display:block}.ly-grid .it:hover{outline:2px solid #e6ff4f}
+.ly-grid .up{border:2px dashed #ffffff2a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#c9c9d1;font-size:14px;background:#2d2d33}
+.ly-empty{grid-column:1/-1;text-align:center;color:#8d8d96;padding:40px 0;font-size:14px}
+@media (max-width:820px){.ly-panel{width:100%;top:auto;height:46%}.ly-wrap,.ly-busy{right:0;bottom:46%}.ly-bar,.ly-prompt,.ly-toast{display:none}}
+.ly-wrap.paint{cursor:crosshair}
+.ly-strip{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:8px;max-height:70%;overflow:auto}
+.ly-sth{width:46px;height:46px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#1a1a1e;flex:0 0 auto;padding:0}
+.ly-sth.on{border-color:#e6ff4f}.ly-sth img{width:100%;height:100%;object-fit:cover;display:block}
+.ly-sth.add{border:1px dashed #ffffff33;color:#9a9aa3;display:grid;place-items:center}
+.ly-mask,.ly-mask2{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.ly-mask{opacity:.55;z-index:1}.ly-mask2{z-index:2}
+.ly-hl{position:absolute;left:0;top:0;pointer-events:none}
+.ly-hl i{position:absolute;border:calc(2px*var(--inv,1)) solid #e6ff4f;border-radius:3px;background:#e6ff4f1f}
+.ly-frame{position:absolute;box-shadow:0 0 0 9999px #000a;outline:calc(2px*var(--inv,1)) solid #fff;cursor:move;touch-action:none}
+.ly-frame i{position:absolute;width:calc(14px*var(--inv,1));height:calc(14px*var(--inv,1));background:#fff;border-radius:3px}
+.ly-frame i[data-fh=nw]{left:calc(-7px*var(--inv,1));top:calc(-7px*var(--inv,1));cursor:nwse-resize}
+.ly-frame i[data-fh=ne]{right:calc(-7px*var(--inv,1));top:calc(-7px*var(--inv,1));cursor:nesw-resize}
+.ly-frame i[data-fh=sw]{left:calc(-7px*var(--inv,1));bottom:calc(-7px*var(--inv,1));cursor:nesw-resize}
+.ly-frame i[data-fh=se]{right:calc(-7px*var(--inv,1));bottom:calc(-7px*var(--inv,1));cursor:nwse-resize}
+.ly-frame i[data-fh=n]{left:50%;top:calc(-7px*var(--inv,1));margin-left:calc(-14px*var(--inv,1));width:calc(28px*var(--inv,1));cursor:ns-resize}
+.ly-frame i[data-fh=s]{left:50%;bottom:calc(-7px*var(--inv,1));margin-left:calc(-14px*var(--inv,1));width:calc(28px*var(--inv,1));cursor:ns-resize}
+.ly-frame i[data-fh=w]{top:50%;left:calc(-7px*var(--inv,1));margin-top:calc(-14px*var(--inv,1));height:calc(28px*var(--inv,1));cursor:ew-resize}
+.ly-frame i[data-fh=e]{top:50%;right:calc(-7px*var(--inv,1));margin-top:calc(-14px*var(--inv,1));height:calc(28px*var(--inv,1));cursor:ew-resize}
+.ly-brushbar{position:absolute;left:calc((100% - 340px)/2);bottom:150px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;
+  background:#16161a;border:1px solid #ffffff17;font-size:13px;color:#b9b9c2}
+.ly-brushbar input{width:140px;accent-color:#e6ff4f}.ly-brushbar button{height:28px;padding:0 10px;border-radius:8px;background:#ffffff12}
+.ly-refs{display:flex;gap:6px;align-items:center}
+.ly-ref{position:relative;width:34px;height:34px;border-radius:8px;overflow:hidden;flex:0 0 auto}
+.ly-ref img{width:100%;height:100%;object-fit:cover}
+.ly-ref b{position:absolute;right:0;top:0;width:16px;height:16px;background:#000b;color:#fff;font-size:11px;display:grid;place-items:center;cursor:pointer;border-radius:0 0 0 6px}
+.ly-attach{width:34px;height:34px;border-radius:50%;background:#ffffff12;display:grid;place-items:center;flex:0 0 auto;color:#c9c9d1}
+.ly-attach:hover{background:#ffffff22}
+.ly-plus{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#9a9aa3}.ly-plus:hover{background:#ffffff14;color:#fff}
+.ly-dh .ic{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;flex:0 0 auto}
+.ly-dscroll{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.ly-how{border-radius:16px;background:#1b1b1f;padding:12px;margin-bottom:10px}
+.ly-how h4{margin:0 0 10px 4px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#9a9aa3}
+.ly-how p{margin:0;padding:12px;border-radius:12px;background:#26262b;color:#d6d6dc;font-size:14px;line-height:1.55}
+.ly-card h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.ly-row2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ly-sw{position:relative;width:46px;height:26px;border-radius:99px;background:#46464f;flex:0 0 auto;transition:background .15s;padding:0}
+.ly-sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.ly-sw.on{background:#3fbf3f}.ly-sw.on::after{left:23px}
+.ly-sl{position:relative;height:44px;border-radius:12px;background:#222227;overflow:hidden;margin-bottom:6px;--f:0%}
+.ly-sl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f);background:#4a4a52}
+.ly-sl::after{content:"";position:absolute;top:8px;bottom:8px;left:var(--f);width:2px;margin-left:-3px;background:#fff;border-radius:2px}
+.ly-sl .n,.ly-sl b{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;z-index:1;font-weight:500}
+.ly-sl .n{left:14px;color:#c4c4cc}.ly-sl b{right:14px}
+.ly-sl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2}
+.ly-ssec{border-radius:16px;background:#1b1b1f;margin-bottom:8px;padding:10px 10px 6px}
+.ly-ssec>.hd{display:flex;align-items:center;gap:8px;height:34px;padding:0 4px;cursor:pointer;font-size:15.5px}
+.ly-ssec>.hd .chev{transition:transform .15s;opacity:.7}.ly-ssec.open>.hd .chev{transform:rotate(90deg)}
+.ly-ssec>.hd .ly-sw{margin-left:auto}
+.ly-ssec>.bd{display:none;padding-top:8px}.ly-ssec.open>.bd{display:block}
+.ly-mini{display:flex;align-items:center;gap:8px;padding:2px 2px 6px;font-size:13px;color:#9a9aa3}
+.ly-mini .ly-seg{flex:1}.ly-mini .ly-seg button{height:30px;font-size:13px}
+.ly-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 8px}
+.ly-pre{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#d6d6dc}
+.ly-pre .th{position:relative;width:100%;aspect-ratio:1.4;border-radius:12px;overflow:hidden;background:#26262b;border:2px solid transparent;display:grid;place-items:center}
+.ly-pre canvas{width:100%;height:100%;object-fit:cover;display:block}
+.ly-pre.on .th{border-color:#e6ff4f}
+.ly-pre .ck{position:absolute;left:50%;top:50%;margin:-11px 0 0 -11px;width:22px;height:22px;border-radius:50%;background:#e6ff4f;color:#111;display:none;place-items:center}
+.ly-pre.on .ck{display:grid}
+.ly-refbtn{width:100%;height:48px;border-radius:12px;background:#26262b;color:#a5a5ae;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px}
+.ly-refbtn img{height:34px;width:34px;border-radius:8px;object-fit:cover}
+.ly-gbar{display:flex;gap:8px;margin-top:10px}
+.ly-gbar .ic{width:48px;height:48px;border-radius:14px;border:1px solid #ffffff1f;display:grid;place-items:center;flex:0 0 auto}
+.ly-gbar .dl{flex:1;height:48px;border-radius:14px;background:#26262b;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.ly-enh{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ly-enh .t{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid transparent;background:#26262b;cursor:pointer}
+.ly-enh .t img{width:100%;height:100%;object-fit:cover;display:block}
+.ly-enh .t span{position:absolute;left:12px;bottom:10px;font-size:15px;font-weight:600;text-shadow:0 1px 6px #000}
+.ly-enh .t i{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#e6ff4f;color:#111;display:none;place-items:center}
+.ly-enh .t.on{border-color:#e6ff4f}.ly-enh .t.on i{display:grid}
+.ly-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ly-quick button{height:46px;border-radius:12px;background:#26262b;border:1px solid #ffffff12;font-size:15px}
+.ly-quick button.on{border-color:#e6ff4f99;background:#2e2e33}
+.ly-pad{position:relative;height:300px;border-radius:20px;background:#26262b;margin:10px 0;touch-action:none;cursor:grab;overflow:hidden;user-select:none}
+.ly-pad .hint{position:absolute;top:14px;left:0;right:0;text-align:center;color:#8d8d96;font-size:13.5px;line-height:1.4;pointer-events:none}
+.ly-pad .ar{position:absolute;color:#8d8d96;pointer-events:none;display:grid;place-items:center}
+.ly-pad .ar.u{left:50%;top:80px;margin-left:-8px}.ly-pad .ar.d{left:50%;bottom:30px;margin-left:-8px}
+.ly-pad .ar.l{left:22px;top:50%;margin-top:-8px}.ly-pad .ar.r{right:22px;top:50%;margin-top:-8px}
+.ly-pad .subj{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:12px;overflow:hidden;pointer-events:none}
+.ly-pad .subj img{width:100%;height:100%;object-fit:cover;display:block}
+.ly-pad .lamp{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff33,0 0 30px 10px #ffffff55;pointer-events:none}
+.ly-pad.ang{height:340px}
+.ly-pad.ang svg.sph{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-130px 0 0 -150px;opacity:.5;pointer-events:none}
+.ly-pad.ang .subj{transition:transform .08s}
+.ly-colr{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 14px;border-radius:12px;border:1px solid #ffffff1a;margin-top:8px;color:#a5a5ae;font-size:14px}
+.ly-colr label{display:flex;align-items:center;gap:10px;margin:0;color:#e9e9ee;font-size:14px;text-transform:none;letter-spacing:0;cursor:pointer}
+.ly-colr input{width:22px;height:22px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}
+.ly-ti{margin-bottom:10px}.ly-ti textarea{width:100%;min-height:42px;resize:vertical;border-radius:10px;border:1px solid #ffffff1a;background:#0f0f12;color:#fff;font:inherit;font-size:14px;padding:8px 10px}
+.ly-ti textarea:focus{border-color:#e6ff4f88;outline:0}
+.ly-ratios{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ly-ratios button{height:30px;padding:0 11px;border-radius:99px;background:#26262b;font-size:12.5px;color:#c4c4cc}.ly-ratios button:hover{background:#34343a}
+.ly-aimodel{margin-bottom:10px}.ly-aimodel select{width:100%;max-width:none}
+.ly-pick{margin-bottom:14px}.ly-lbl{margin-top:2px}
+.ly-opt{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border-radius:14px;background:#222227;text-align:left;border:2px solid transparent}
+.ly-opt .ico{width:46px;height:46px;border-radius:10px;background:#34343a;display:grid;place-items:center;flex:0 0 auto}
+.ly-opt .tx{flex:1;min-width:0}.ly-opt b{display:block;font-size:14.5px;font-weight:600}
+.ly-opt b em{font-style:normal;font-size:11px;margin-left:4px;padding:1px 7px;border-radius:7px;background:#e6ff4f26;color:#e6ff4f}
+.ly-opt small{display:block;font-size:12.5px;color:#9a9aa3;line-height:1.35}
+.ly-opt.cur small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly-opt i{font-style:normal;margin-right:4px}
+.ly-list{display:none;margin-top:6px;padding:6px;border-radius:16px;background:#1b1b1f}.ly-pick.open .ly-list{display:block}
+.ly-list .ly-opt{background:none}.ly-list .ly-opt:hover{background:#ffffff0d}
+.ly-list .ly-opt.on{background:#26262b;border-color:#8ab4f8}.ly-list .ly-opt.on .ico,.ly-list .ly-opt.on i{color:#e6ff4f}
+.ly-scale{margin-bottom:12px}.ly-seg.ly-scale button.on{background:#fff;color:#111;font-weight:700}
+.ly-advh{display:flex;justify-content:space-between;width:100%;padding:8px 0;font-size:15.5px;font-weight:600}
+.ly-advb{display:none;padding-top:4px}#lyUpAdv.open .ly-advb{display:block}.ly-advb .ly-sl{margin-bottom:12px}
+.ly-face{padding:6px 0;font-size:15px;font-weight:600}
+.ly-dacts{margin-left:auto;display:flex;gap:14px}.ly-dh .ly-dacts .ly-reset{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap;border:0;padding:0;height:auto;background:none}
+.ly-upover{position:absolute;left:0;top:0;bottom:0;right:340px;display:flex;align-items:center;justify-content:center;background:#0006;z-index:4}
+.ly-upover button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:14px;background:#ffffffd9;color:#111;font-size:15px;font-weight:600}
+.ly.focus .ly-bar,.ly.focus .ly-prompt,.ly.focus .ly-brushbar,.ly.focus .ly-zoom,.ly.focus .ly-target,.ly.focus .ly-dh .ly-x,.ly.focus .ly-sel{display:none!important}
+.ly.focus #lyBack{display:block!important}
+@media (max-width:820px){.ly-upover{right:0;bottom:46%}}
+.ly-mdl{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:#26262b}
+.ly-mdl .ico{width:44px;height:44px;border-radius:10px;background:#34343a;display:grid;place-items:center;color:#e6ff4f;flex:0 0 auto}
+.ly-mdl select{flex:1;max-width:none;height:44px;background:none;border:0;font-size:15px}
+.ly-reset{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:10px;border:1px solid #ffffff2a;font-size:14px}
+.content:has(#stPhotoEnhanceView:not([style*="none"])){width:100%;max-width:none;padding-left:0;padding-right:0;padding-top:0}
+#stPhotoEnhanceView>.section-title,#stPhotoEnhanceView>.studio-gallery,#stPhotoEnhanceView>.studio-err{margin-left:20px;margin-right:20px}
+.uphero{position:relative;display:flex;justify-content:center;width:100%;min-height:calc(100vh - 215px);padding:16px 100px;box-sizing:border-box;
+  color:var(--text,#f3f3f5)}
+.uphero-box{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:660px;padding:28px 20px;
+  box-sizing:border-box;text-align:center;border:1.5px dashed var(--border-2,#3a3a40);border-radius:14px}
+.uphero-box.over{border-color:var(--accent,#e6ff4f)}
+.uphero-add{position:absolute;left:max(20px,4%);top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:16px;
+  border:1px solid var(--border,#26262b);background:var(--surface,#19191c);color:var(--text,#fff);font-size:22px;line-height:1;cursor:pointer}
+.uphero-add:hover{border-color:var(--accent,#e6ff4f)}
+.uphero-cmp{position:relative;width:min(280px,100%);flex-shrink:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;--x:50%}
+.uphero-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.uphero-cmp img.low{filter:blur(2px);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.uphero-cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}
+.uphero-cmp .knob{position:absolute;top:50%;left:var(--x);transform:translate(-50%,-50%);padding:8px 11px;border-radius:10px;
+  background:#fff;color:#111;font:700 18px/.7 sans-serif;white-space:nowrap}
+.uphero-cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.uphero h2{margin:24px 0 10px;font-size:30px;font-weight:800;text-transform:uppercase;color:inherit}
+.uphero p{max-width:280px;margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--text-muted,#85858d)}
+.uphero .uphero-cta{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--accent,#e6ff4f);
+  color:var(--accent-fg,#15160a);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.uphero .uphero-cta:hover{filter:brightness(1.07)}
+@media(max-width:640px){.uphero{padding:12px}.uphero-add{display:none}.uphero h2{font-size:26px}}
+</style>
+<div class="ly" id="ly">
+  <a class="ly-back" href="/studio" id="lyBack">← Studio</a>
+  <section class="ly-land" id="lyLand">
+    <div id="lyLandUp" hidden><div class="uphero">
+  <button type="button" class="uphero-add" onclick="lyOpenPicker('open')" aria-label="Upload Media">+</button>
+  <div class="uphero-box" id="lyUpDrop" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')"
+       ondrop="event.preventDefault();this.classList.remove('over');var f=event.dataTransfer.files[0];if(f&amp;&amp;/^image/.test(f.type)){lyFileChosen({files:[f]})}">
+    <div class="uphero-cmp">
+      <img src="/assets/studios/hero-ugc.jpg" alt=""/><img class="low" src="/assets/studios/hero-ugc.jpg" alt=""/>
+      <span class="line"></span><span class="knob">&#8249; &#8250;</span>
+      <input type="range" min="0" max="100" value="50" aria-label="compare" oninput="this.parentNode.style.setProperty('--x',this.value+'&#37;')"/>
+    </div>
+    <h2>Upscale</h2>
+    <p>Upload your images to enhance their resolution and quality.</p>
+    <button type="button" class="uphero-cta" onclick="lyOpenPicker('open')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg> Upload Media</button>
+  </div>
+</div></div>
+    <div class="ly-landmain" id="lyLandMain">
+    <span class="ly-badge">Layers</span>
+    <h1>Turn flat images<br/>into editable layers.</h1>
+    <p>Separate, edit and rebuild any image. Every element, now yours to edit.</p>
+    <button class="ly-cta" onclick="lyOpenPicker('open')">+ Upload Media</button>
+    </div>
+    <div class="ly-err" id="lyLandErr"></div>
+  </section>
+  <section class="ly-ed" id="lyEd" hidden>
+    <div class="ly-strip" id="lyStrip"></div>
+    <div class="ly-wrap" id="lyWrap">
+      <div class="ly-stage" id="lyStage"><div class="ly-canvas" id="lyCanvas"><div class="ly-clip" id="lyClip"><canvas class="ly-prevcv" id="lyPrevCv" hidden></canvas></div>
+        <canvas class="ly-mask" id="lyMask"></canvas><canvas class="ly-mask2" id="lyMask2"></canvas></div>
+        <div class="ly-hl" id="lyHl"></div>
+        <div class="ly-sel" id="lySel" hidden><i class="nw" data-h="nw"></i><i class="ne" data-h="ne"></i><i class="sw" data-h="sw"></i><i class="se" data-h="se"></i></div>
+        <div class="ly-frame" id="lyFrame" hidden><i data-fh="nw"></i><i data-fh="ne"></i><i data-fh="sw"></i><i data-fh="se"></i><i data-fh="n"></i><i data-fh="s"></i><i data-fh="w"></i><i data-fh="e"></i></div></div>
+    </div>
+    <div class="ly-upover" id="lyUpOver" hidden><button onclick="lyRunTool()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg> Upscale</button></div>
+    <div class="ly-toast" id="lyToast" hidden></div>
+    <div class="ly-busy" id="lyBusy" hidden><div class="ly-spin"></div><span id="lyBusyTxt"></span></div>
+    <div class="ly-brushbar" id="lyBrushBar" hidden><span>Brush size</span><input type="range" min="8" max="240" value="40" oninput="lyBrushSize(this.value)"/><output id="lyBrushOut">40</output>
+      <button id="lyMaskClear" hidden onclick="lyMaskClear()">Clear</button></div>
+    <div class="ly-bar">
+      <button id="lyBSel" class="on" title="Select (V)" onclick="lySetTool('select')"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 8-6 1.6L10.5 19z"/></svg></button>
+      <button id="lyBHand" title="Hand (H)" onclick="lySetTool('hand')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5m0-6a1.5 1.5 0 0 1 3 0v6m0-5a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3a1.5 1.5 0 0 1 2.4-1.7L8 14"/></svg></button>
+      <hr/>
+      <button id="lyBCrop" title="Expand &amp; Crop" onclick="lyOpenTool(L.open === 'expand' ? null : 'expand')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v13a3 3 0 0 0 3 3h10M2 6h13a3 3 0 0 1 3 3v6"/><path d="M19 17l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg></button>
+      <button id="lyBLasso" title="Lasso (L)" onclick="lySetTool('lasso')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="6" stroke-dasharray="3 3"/><path d="M9 15.5c-1.5 1.5-1 4.5 2 4.5"/></svg></button>
+      <hr/>
+      <button id="lyBBrush" title="Brush (B)" onclick="lySetTool('brush')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-10 10H5v-5z"/><path d="m13 6 5 5"/></svg></button>
+      <button id="lyBEraser" title="Eraser (E)" onclick="lySetTool('eraser')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 20-4.5-4.5 10-10L20 11.5 12 20z"/><path d="M12 20h8"/><path d="m9 8 7 7"/></svg></button>
+      <button id="lyBAdd" title="Add an image as a layer" onclick="lyOpenPicker('layer')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><circle cx="8" cy="11" r="1.4"/><path d="m4 19 5-5 4 4M19 2v6M16 5h6"/></svg></button>
+      <hr/>
+      <button id="lyBUndo" title="Undo (Ctrl/Cmd+Z)" onclick="lyUndo()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button id="lyBRedo" title="Redo (Shift+Ctrl/Cmd+Z)" onclick="lyRedo()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    </div>
+    <div class="ly-prompt">
+      <button class="ly-attach" title="Add reference images" onclick="lyOpenPicker('attach')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="ly-refs" id="lyRefs"></div>
+      <input type="text" id="lyPrompt" placeholder="Describe how to edit image..." maxlength="2000" onkeydown="if(event.key==='Enter')lyEdit()"/>
+      <button class="ly-scope" id="lyScope" onclick="lyToggleScope()"></button>
+      <select id="lyEditModel" onchange="lyQuoteEdit()"><option value="gemini-nano-banana-3">Nano Banana 3</option><option value="gemini-3-pro-image-preview">Nano Banana Pro</option><option value="flux-kontext-pro">FLUX Kontext Pro</option><option value="gpt-image-2.6-flare">GPT Image 2.6</option><option value="atlascloud/qwen-image-edit">Qwen Image Edit</option></select>
+      <button class="ly-go" id="lyEditGo" onclick="lyEdit()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg> <small id="lyEditPrice"></small></button>
+    </div>
+    <div class="ly-zoom"><button onclick="lyZoomBy(1/1.25)">−</button><span id="lyZoomTxt">100%</span><button onclick="lyZoomBy(1.25)">+</button></div>
+    <div class="ly-panel">
+      <div id="lyMain" class="ly-main">
+        <div class="ly-ph"><span class="ly-badge">Layers</span><button class="ly-x" onclick="lyClose()" title="Close">×</button></div>
+        <div class="ly-sec">Edit image</div>
+        <div class="ly-tools" id="lyToolList"></div>
+        <div class="ly-layers">
+          <div class="ly-lh"><div class="ly-sec">Layers</div><button class="ly-plus" title="Add an image as a layer" onclick="lyOpenPicker('layer')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div class="ly-list" id="lyList"></div>
+        </div>
+        <div class="ly-foot">
+          <button class="ly-dl" onclick="lyDownload('png')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Download</button>
+          <button class="ly-more" onclick="lyToggleMenu(event)">⋯</button>
+          <div class="ly-menu" id="lyDlMenu" hidden>
+            <button onclick="lyDownload('png')">Download image (PNG)</button>
+            <button onclick="lyDownload('zip')">Download all layers (ZIP)</button>
+          </div>
+        </div>
+      </div>
+      <div class="ly-detail" id="lyDetail" hidden>
+        <div class="ly-dh"><button class="ly-x" onclick="lyOpenTool(null)">‹</button><span class="ic" id="lyDIcon"></span><span id="lyDTitle"></span><span class="ly-dacts"><button class="ly-reset" id="lyDReset" hidden onclick="lyUpReset()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button><button class="ly-reset" id="lyDDl" hidden onclick="lyDownload('png')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Download</button></span><button class="ly-x" onclick="lyOpenTool(null)">×</button></div>
+        <div class="ly-dscroll">
+<div id="lyT_decomp" hidden>
+  <div class="ly-card">
+    <h4>Settings</h4>
+    <label>Resolution</label>
+    <div class="ly-seg" id="lyRes"><button data-v="1k" class="on">1K</button><button data-v="1.5k">1.5K</button><button data-v="2k">2K</button></div>
+    <label>Mode</label>
+    <div class="ly-seg" id="lyMode"><button data-v="std" class="on">Standard</button><button data-v="fast">Fast</button></div>
+    <label>Layers</label>
+    <div class="ly-sl" id="lyCountSl" data-p="dc.count" data-min="2" data-max="30" data-step="1" data-val="8" data-fmt="int" data-label=""></div>
+  </div>
+</div>
+<div id="lyT_text" hidden>
+  <div class="ly-how"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg> How it works</h4><p>Edit text finds the text on your image and lists it here. Change any line, then generate a new image with your wording in the original design.</p></div>
+  <div class="ly-card" id="lyTextList" hidden></div>
+</div>
+<div id="lyT_expand" hidden>
+  <div class="ly-how"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg> How it works</h4><p>Drag the edges or corners. Crop keeps pixels on layers. Expand adds empty canvas, or turn on Fill with AI to generate it.</p></div>
+  <div class="ly-card">
+    <div class="ly-ratios" id="lyRatios"></div>
+    <div class="ly-row2" style="margin-top:10px"><span>Fill with AI</span><button class="ly-sw" id="lyFillSw" onclick="lyFillToggle()"></button></div>
+  </div>
+</div>
+<div id="lyT_upscale" hidden>
+  <label class="ly-lbl">Model</label>
+  <div class="ly-pick" id="lyUpPick"></div>
+  <select id="lyUpModel" hidden><option value="fal/seedvr2-upscale-image">ByteDance Upscale</option><option value="fal/topaz-upscale-image-precision">Topaz</option><option value="fal/topaz-upscale-image-generative">Topaz Generative</option><option value="fal/clarity-upscaler">Clarity</option></select>
+  <label class="ly-lbl">Scale factor</label>
+  <div class="ly-seg ly-scale" id="lyScale"><button data-v="1" class="on">x1</button><button data-v="2">x2</button><button data-v="4">x4</button><button data-v="8">x8</button></div>
+  <div id="lyUpAdv">
+    <button class="ly-advh" onclick="this.parentNode.classList.toggle('open')">Advanced settings <span>&#8964;</span></button>
+    <div class="ly-advb">
+      <div id="lyUpTopaz">
+        <label class="ly-lbl">Preset</label>
+        <div class="ly-pick" id="lyPresetPick"></div>
+        <label class="ly-lbl" title="How much edges are sharpened.">Sharpness &#9432;</label>
+        <div class="ly-sl" data-p="up.sharpen" data-min="0" data-max="100" data-step="1" data-val="30" data-fmt="int" data-label=""></div>
+        <label class="ly-lbl" title="How much noise and grain are removed.">Denoise &#9432;</label>
+        <div class="ly-sl" data-p="up.denoise" data-min="0" data-max="100" data-step="1" data-val="20" data-fmt="int" data-label=""></div>
+      </div>
+      <div class="ly-row2 ly-face"><span>Face enhancement</span><button class="ly-sw" id="lyFaceSw" onclick="lyFaceToggle()"></button></div>
+    </div>
+  </div>
+</div>
+<div id="lyT_cutout" hidden>
+  <div class="ly-how"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg> How it works</h4><p>Remove background finds the main subject of the selected layer and cuts everything else away, giving you the subject on a transparent background.</p></div>
+</div>
+<div id="lyT_grade" hidden>
+  <div class="ly-card" style="padding:10px 12px">
+    <label style="margin:0 0 8px">Match reference</label>
+    <button class="ly-refbtn" id="lyGRef" onclick="lyGradePickRef()">Choose a reference image</button>
+  </div>
+  <div class="ly-card" style="padding:12px">
+    <label style="margin:0 0 10px">Presets</label>
+    <div class="ly-presets" id="lyGPresets"></div>
+  </div>
+  <div id="lyGSecs"></div>
+</div>
+<div id="lyT_enhance" hidden>
+  <div class="ly-card"><label style="margin:0 0 10px">Select enhance type:</label><div class="ly-enh" id="lyEnh"></div></div>
+</div>
+<div id="lyT_relight" hidden>
+  <div class="ly-card">
+    <label style="margin:0 0 8px">Quick select</label>
+    <div class="ly-quick" id="lyRlQuick">
+      <button data-q="top">Top</button><button data-q="front" class="on">Front</button><button data-q="right">Right</button>
+      <button data-q="left">Left</button><button data-q="back">Back</button><button data-q="bottom">Bottom</button>
+    </div>
+    <div class="ly-pad" id="lyRlPad"><div class="hint">Hold and drag to change light direction</div>
+      <span class="ar u"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span><span class="ar d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="ar l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></span><span class="ar r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      <div class="subj"><img id="lyRlImg" alt=""/></div><div class="lamp" id="lyRlLamp"></div></div>
+    <label>Light settings</label>
+    <div class="ly-seg" id="lyRlQ"><button data-v="soft" class="on">Soft</button><button data-v="hard">Hard</button></div>
+    <div style="height:8px"></div>
+    <div class="ly-sl" data-p="rl.bright" data-min="0" data-max="100" data-step="1" data-val="50" data-fmt="pct" data-label="Brightness"></div>
+    <div class="ly-colr"><span>Color</span><label><input type="color" id="lyRlColor" value="#ffffff" oninput="lyRlColor(this.value)"/><span id="lyRlHex">#FFFFFF</span></label></div>
+  </div>
+</div>
+<div id="lyT_angles" hidden>
+  <div class="ly-card">
+    <div class="ly-pad ang" id="lyAngPad"><div class="hint">Hold and drag to change camera angle</div>
+      <svg class="sph" viewBox="0 0 300 300" fill="none" stroke="#fff" stroke-width="1"><circle cx="150" cy="150" r="148"/><ellipse cx="150" cy="150" rx="100" ry="148"/><ellipse cx="150" cy="150" rx="50" ry="148"/><ellipse cx="150" cy="150" rx="148" ry="100"/><ellipse cx="150" cy="150" rx="148" ry="50"/></svg>
+      <span class="ar u"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span><span class="ar d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="ar l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></span><span class="ar r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      <div class="subj" id="lyAngSubj"><img id="lyAngImg" alt=""/></div></div>
+    <div class="ly-sl" data-p="ang.rotation" data-min="-90" data-max="90" data-step="1" data-val="0" data-fmt="deg" data-label="Rotation"></div>
+    <div class="ly-sl" data-p="ang.tilt" data-min="-45" data-max="45" data-step="1" data-val="0" data-fmt="deg" data-label="Tilt"></div>
+    <div class="ly-sl" data-p="ang.zoom" data-min="-10" data-max="10" data-step="1" data-val="0" data-fmt="int" data-label="Zoom"></div>
+  </div>
+</div>
+        </div>
+        <div class="ly-aimodel" id="lyAiModelRow" hidden><label class="ly-lbl">Model</label><select id="lyAiModel" style="width:100%;max-width:none" onchange="lyQuoteTool()"><option value="gemini-3-pro-image-preview">Nano Banana Pro</option><option value="gemini-nano-banana-3">Nano Banana 3</option><option value="gemini-nano-banana-2.1">Nano Banana 2.1</option><option value="gpt-image-2.6-flare">GPT Image 2.6 Flare</option><option value="gpt-image-2.6-sunburst">GPT Image 2.6 Sunburst</option></select></div>
+        <div class="ly-target" id="lyTarget"></div>
+        <div id="lyFoot1"><button class="ly-go wide" id="lyToolGo" onclick="lyRunTool()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg> <span id="lyToolGoTxt"></span> <small id="lyToolPrice"></small></button></div>
+        <div class="ly-gbar" id="lyGBar" hidden>
+          <button class="ic" title="Reset" onclick="lyGradeReset()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="dl" onclick="lyGradeDownload()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Download</button>
+          <button class="ly-go" onclick="lyGradeApply()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg> Apply</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="ly-modal" id="lyModal" hidden onclick="if(event.target===this)lyClosePicker()">
+    <div class="ly-box">
+      <div class="ly-tabs">
+        <button class="t on" data-tab="uploads" onclick="lyPickerTab('uploads')">Uploads</button>
+        <button class="t" data-tab="gens" onclick="lyPickerTab('gens')">Image Generations</button>
+        <button class="ly-x" onclick="lyClosePicker()">×</button>
+      </div>
+      <div class="ly-grid" id="lyGrid"></div>
+    </div>
+  </div>
+  <input type="file" id="lyFile" accept="image/*" hidden onchange="lyFileChosen(this)"/>
+</div>
+<script>var LY_ICONS = {
+  layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>',
+  upscale: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+  cutout: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 20 20 4M4 14l10-10M10 20 20 10"/></svg>',
+  chev: '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>',
+  spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg>',
+  pointer: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 8-6 1.6L10.5 19z"/></svg>',
+  hand: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5m0-6a1.5 1.5 0 0 1 3 0v6m0-5a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3a1.5 1.5 0 0 1 2.4-1.7L8 14"/></svg>',
+  undo: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+  redo: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>',
+  dl: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
+  cloud: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18H7Z"/><path d="M12 16v-5m0 0-2 2m2-2 2 2"/></svg>',
+  text: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8.5 9h7M12 9v6.5"/></svg>',
+  crop: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg>',
+  cropai: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v13a3 3 0 0 0 3 3h10M2 6h13a3 3 0 0 1 3 3v6"/><path d="M19 17l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg>',
+  grade: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><circle cx="8" cy="15" r="4.2"/><circle cx="16" cy="15" r="4.2"/></svg>',
+  enhance: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 10-10"/><path d="M15 3l.9 2.1L18 6l-2.1.9L15 9l-.9-2.1L12 6l2.1-.9zM19.5 11l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg>',
+  relight: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14l-2-7H7z"/><path d="M12 3v4M6 6l2.5 2.5M18 6l-2.5 2.5M3.5 11.5H6M18 11.5h2.5"/></svg>',
+  angles: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-8 4.5v9L12 21l8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
+  lasso: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="6" stroke-dasharray="3 3"/><path d="M9 15.5c-1.5 1.5-1 4.5 2 4.5"/></svg>',
+  brush: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-10 10H5v-5z"/><path d="m13 6 5 5"/></svg>',
+  eraser: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 20-4.5-4.5 10-10L20 11.5 12 20z"/><path d="M12 20h8"/><path d="m9 8 7 7"/></svg>',
+  addimg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><circle cx="8" cy="11" r="1.4"/><path d="m4 19 5-5 4 4M19 2v6M16 5h6"/></svg>',
+  plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+  info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>',
+  reset: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>',
+  chevd: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  chevr: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  dir_up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>',
+  dir_down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  dir_left: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  dir_right: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>'
+};
+var L = {
+  w: 0,
+  h: 0,
+  layers: [],
+  sel: null,
+  z: 1,
+  px: 0,
+  py: 0,
+  moved: false,
+  tool: "select",
+  hist: [],
+  redo: [],
+  busy: false,
+  scope: "layer",
+  open: null,
+  seq: 0,
+  refs: [],
+  strip: [],
+  cur: null,
+  brush: 40,
+  pick: "open",
+  prev: null,
+  frame: null
+};
+var LY_PREF_EDIT = "Selected layer", LY_PREF_ALL = "Whole image";
+var $ = function(id) {
+  return document.getElementById(id);
+};
+var _blobCache = {}, _alphaCache = {};
+function lyErr(msg) {
+  var t = $("lyToast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(lyErr._t);
+  lyErr._t = setTimeout(function() {
+    t.hidden = true;
+  }, 9e3);
+}
+function lyMsg(d, r) {
+  if (r && r.status === 401) {
+    location.href = "/login";
+    return "";
+  }
+  if (r && r.status === 402) return "Not enough credits. Top up on the Billing page, then try again.";
+  return d && d.error && d.error.message || "Something went wrong. Try again.";
+}
+function lyPost(url, body) {
+  return fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  }).then(function(r) {
+    return r.json().catch(function() {
+      return {};
+    }).then(function(d) {
+      return {
+        r: r,
+        d: d
+      };
+    });
+  });
+}
+function lyUploadBlob(blob, name) {
+  var fd = new FormData;
+  fd.append("file", blob, name || "layer.png");
+  fd.append("drive", "0");
+  return fetch("/studio/api/uploads", {
+    method: "POST",
+    body: fd
+  }).then(function(r) {
+    return r.json().then(function(d) {
+      if (!r.ok) throw new Error(lyMsg(d, r));
+      return d.url;
+    });
+  });
+}
+function lyBlobOf(url) {
+  if (/^(blob|data):/.test(url)) return Promise.resolve(url);
+  if (_blobCache[url]) return _blobCache[url];
+  var fd = new FormData;
+  fd.append("url", url);
+  fd.append("filename", "open-higgsfield-image-1.png");
+  return _blobCache[url] = fetch("/studio/api/media-download", {
+    method: "POST",
+    body: fd
+  }).then(function(r) {
+    if (!r.ok) throw new Error("Could not load this picture.");
+    return r.blob();
+  }).then(function(b) {
+    return URL.createObjectURL(b);
+  }).catch(function(e) {
+    delete _blobCache[url];
+    throw e;
+  });
+}
+function lyImgSize(src) {
+  return new Promise(function(res, rej) {
+    var im = new Image;
+    im.onload = function() {
+      res({
+        w: im.naturalWidth,
+        h: im.naturalHeight
+      });
+    };
+    im.onerror = function() {
+      rej(new Error("Could not load this picture."));
+    };
+    im.src = src;
+  });
+}
+function lyLoad(url) {
+  return lyBlobOf(url).then(function(b) {
+    return lyImgSize(b).then(function(s) {
+      return {
+        blob: b,
+        nw: s.w,
+        nh: s.h
+      };
+    });
+  });
+}
+function lySnap() {
+  return JSON.stringify({
+    w: L.w,
+    h: L.h,
+    sel: L.sel,
+    layers: L.layers
+  });
+}
+function lyCommit() {
+  L.hist.push(lySnap());
+  if (L.hist.length > 60) L.hist.shift();
+  L.redo = [];
+  lyRender();
+}
+function lyRestore(s) {
+  var o = JSON.parse(s);
+  L.w = o.w;
+  L.h = o.h;
+  L.layers = o.layers;
+  L.sel = o.sel;
+  L.frame = null;
+  lyMaskClear();
+  lyRender();
+  lyFit();
+  lyOnSelect();
+}
+function lyUndo() {
+  if (L.hist.length < 2 || L.busy) return;
+  L.redo.push(L.hist.pop());
+  lyRestore(L.hist[L.hist.length - 1]);
+}
+function lyRedo() {
+  if (!L.redo.length || L.busy) return;
+  var s = L.redo.pop();
+  L.hist.push(s);
+  lyRestore(s);
+}
+function lySelLayer() {
+  return L.layers.filter(function(l) {
+    return l.id === L.sel;
+  })[0] || null;
+}
+function lyNewLayer(o) {
+  L.seq++;
+  return Object.assign({
+    id: "l" + Date.now().toString(36) + L.seq,
+    name: "Layer",
+    vis: true,
+    remote: null
+  }, o);
+}
+function lyBusy(on, txt) {
+  L.busy = on;
+  $("lyBusy").hidden = !on;
+  $("lyBusyTxt").textContent = txt || "";
+}
+function lySaveEntry() {
+  var e = L.strip.filter(function(x) {
+    return x.id === L.cur;
+  })[0];
+  if (!e) return;
+  e.snap = lySnap();
+  e.hist = L.hist;
+  e.redo = L.redo;
+  e.thumb = L.layers[0] ? L.layers[0].blob : e.thumb;
+}
+function lySwitch(id) {
+  if (id === L.cur || L.busy) return;
+  var e = L.strip.filter(function(x) {
+    return x.id === id;
+  })[0];
+  if (!e) return;
+  lySaveEntry();
+  L.cur = id;
+  L.hist = e.hist;
+  L.redo = e.redo;
+  lyOpenTool(null);
+  lyRestore(e.snap);
+}
+function lyRenderStrip() {
+  var h = L.strip.map(function(e) {
+    var t = e.id === L.cur && L.layers[0] ? L.layers[0].blob : e.thumb;
+    return '<button class="ly-sth' + (e.id === L.cur ? " on" : "") + '" data-id="' + e.id + '"><img src="' + t + '"/></button>';
+  }).join("");
+  var s = $("lyStrip");
+  s.innerHTML = h + '<button class="ly-sth add" onclick="lyOpenPicker(\'open\')">+</button>';
+  s.querySelectorAll("[data-id]").forEach(function(b) {
+    b.onclick = function() {
+      lySwitch(b.dataset.id);
+    };
+  });
+}
+function lyEnter(blob, nw, nh, remote, name) {
+  lySaveEntry();
+  L.w = nw;
+  L.h = nh;
+  L.hist = [];
+  L.redo = [];
+  L.frame = null;
+  lyMaskClear();
+  var base = lyNewLayer({
+    name: name || "Base",
+    blob: blob,
+    nw: nw,
+    nh: nh,
+    x: 0,
+    y: 0,
+    w: nw,
+    h: nh,
+    remote: remote
+  });
+  L.layers = [ base ];
+  L.sel = base.id;
+  var e = {
+    id: "s" + ++L.seq,
+    thumb: blob
+  };
+  L.strip.push(e);
+  L.cur = e.id;
+  $("lyLand").hidden = true;
+  $("lyEd").hidden = false;
+  $("lyBack").hidden = true;
+  L.upDone = false;
+  lyOpenTool(null);
+  lyCommit();
+  lyFit();
+  lyQuoteEdit();
+  if (L.inpaint) lySetTool("brush");
+  if (L.startTool) lyOpenTool(L.startTool);
+}
+function lyFromRemote(url, name) {
+  lyClosePicker();
+  $("lyLandErr").textContent = "";
+  lyBusyLand(true);
+  lyLoad(url).then(function(o) {
+    lyBusyLand(false);
+    lyEnter(o.blob, o.nw, o.nh, url, name);
+  }).catch(function(e) {
+    lyBusyLand(false);
+    lyErr(e.message);
+    $("lyLandErr").textContent = e.message;
+  });
+}
+function lyBusyLand(on) {
+  $("lyLandErr").textContent = on ? "Opening…" : "";
+}
+function lyFileChosen(inp) {
+  var f = inp.files[0];
+  if (!f) return;
+  inp.value = "";
+  var mode = L.pick;
+  lyClosePicker();
+  var blob = URL.createObjectURL(f), name = (f.name || "").replace(/\.[^.]+$/, "") || null;
+  if (mode === "gref") return lyGradeSetRef(blob);
+  if (mode === "attach") return lyUploadBlob(f, f.name).then(lyAttachAdd).catch(function(e) {
+    lyErr(e.message);
+  });
+  if (mode === "layer") return lyImgSize(blob).then(function(s) {
+    lyAddLayer(blob, s.w, s.h, null, name);
+  }).catch(function(e) {
+    lyErr(e.message);
+  });
+  lyBusyLand(true);
+  lyImgSize(blob).then(function(s) {
+    lyBusyLand(false);
+    lyEnter(blob, s.w, s.h, null, name);
+    lyEnsureRemote(lySelLayer()).catch(function() {});
+  }).catch(function(e) {
+    lyBusyLand(false);
+    $("lyLandErr").textContent = e.message;
+  });
+}
+function lyEnsureRemote(l) {
+  if (l.remote) return Promise.resolve(l.remote);
+  if (l._up) return l._up;
+  return l._up = fetch(l.blob).then(function(r) {
+    return r.blob();
+  }).then(function(b) {
+    return lyUploadBlob(b, "layer.png");
+  }).then(function(u) {
+    l.remote = u;
+    l._up = null;
+    return u;
+  }, function(e) {
+    l._up = null;
+    throw e;
+  });
+}
+function lyClose() {
+  L.layers = [];
+  L.strip = [];
+  L.cur = null;
+  $("lyEd").hidden = true;
+  $("lyLand").hidden = false;
+  $("lyBack").hidden = false;
+}
+function lyAddLayer(blob, nw, nh, remote, name) {
+  var k = Math.min(1, L.w * .6 / nw, L.h * .6 / nh), w = Math.max(1, Math.round(nw * k)), h = Math.max(1, Math.round(nh * k));
+  var l = lyNewLayer({
+    name: name || "Layer",
+    blob: blob,
+    nw: nw,
+    nh: nh,
+    x: Math.round((L.w - w) / 2),
+    y: Math.round((L.h - h) / 2),
+    w: w,
+    h: h,
+    remote: remote
+  });
+  L.layers.push(l);
+  L.sel = l.id;
+  lyCommit();
+  lyOnSelect();
+}
+function lyAttachAdd(url) {
+  if (L.refs.length >= 3) return lyErr("You can add up to 3 reference images.");
+  return lyBlobOf(url).then(function(b) {
+    L.refs.push({
+      url: url,
+      blob: b
+    });
+    lyRenderRefs();
+  }).catch(function(e) {
+    lyErr(e.message);
+  });
+}
+function lyRenderRefs() {
+  var box = $("lyRefs");
+  box.innerHTML = L.refs.map(function(r, i) {
+    return '<div class="ly-ref"><img src="' + r.blob + '"/><b data-i="' + i + '">×</b></div>';
+  }).join("");
+  box.querySelectorAll("b").forEach(function(b) {
+    b.onclick = function() {
+      L.refs.splice(+b.dataset.i, 1);
+      lyRenderRefs();
+    };
+  });
+}
+var _pkTab = "uploads";
+function lyOpenPicker(mode) {
+  L.pick = mode || "open";
+  $("lyModal").hidden = false;
+  lyPickerTab(_pkTab);
+}
+function lyClosePicker() {
+  $("lyModal").hidden = true;
+}
+function lyPickImage(url) {
+  var mode = L.pick;
+  lyClosePicker();
+  if (mode === "attach") return lyAttachAdd(url);
+  if (mode === "gref") return lyGradeSetRef(url);
+  if (mode === "layer") return lyLoad(url).then(function(o) {
+    lyAddLayer(o.blob, o.nw, o.nh, url);
+  }).catch(function(e) {
+    lyErr(e.message);
+  });
+  lyFromRemote(url);
+}
+function lyPickerTab(tab) {
+  _pkTab = tab;
+  document.querySelectorAll(".ly-tabs .t").forEach(function(b) {
+    b.classList.toggle("on", b.dataset.tab === tab);
+  });
+  var g = $("lyGrid");
+  var up = '<div class="it up" onclick="$(\'lyFile\').click()"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18H7Z"/><path d="M12 16v-5m0 0-2 2m2-2 2 2"/></svg><span>Upload file</span></div>';
+  g.innerHTML = up + '<div class="ly-empty">…</div>';
+  var url = tab === "uploads" ? "/studio/api/uploads?limit=60&offset=0" : "/studio/api/history?kind=image&limit=60&offset=0";
+  fetch(url).then(function(r) {
+    return r.json();
+  }).then(function(d) {
+    if (_pkTab !== tab) return;
+    var urls = [];
+    if (tab === "uploads") (d.items || []).forEach(function(x) {
+      if (x.media_type === "image") urls.push(x.url);
+    }); else (d.items || []).forEach(function(x) {
+      (x.media_urls || []).forEach(function(u) {
+        if (!/\.(mp4|webm|mov)(\?|$)/i.test(u)) urls.push(u);
+      });
+    });
+    g.innerHTML = up + (urls.length ? urls.map(function(u, i) {
+      return '<div class="it" data-u="' + i + '"><img loading="lazy" src="' + u.replace(/"/g, "&quot;") + '"/></div>';
+    }).join("") : '<div class="ly-empty">Nothing here yet.</div>');
+    g.querySelectorAll(".it[data-u]").forEach(function(el) {
+      el.onclick = function() {
+        lyPickImage(urls[+el.dataset.u]);
+      };
+    });
+  }).catch(function() {
+    g.innerHTML = up;
+  });
+}
+var _els = {};
+function lyRender() {
+  var clip = $("lyClip"), cv = $("lyCanvas");
+  cv.style.width = L.w + "px";
+  cv.style.height = L.h + "px";
+  clip.style.width = L.w + "px";
+  clip.style.height = L.h + "px";
+  var keep = {};
+  L.layers.forEach(function(l, i) {
+    keep[l.id] = 1;
+    var im = _els[l.id];
+    if (!im) {
+      im = _els[l.id] = document.createElement("img");
+      im.draggable = false;
+      clip.appendChild(im);
+    }
+    if (im._src !== l.blob) {
+      im.src = l.blob;
+      im._src = l.blob;
+    }
+    im.style.left = l.x + "px";
+    im.style.top = l.y + "px";
+    im.style.width = l.w + "px";
+    im.style.height = l.h + "px";
+    im.style.zIndex = i;
+    im.style.display = l.vis && !(L.prev && L.prev.id === l.id) ? "" : "none";
+  });
+  Object.keys(_els).forEach(function(id) {
+    if (!keep[id]) {
+      _els[id].remove();
+      delete _els[id];
+    }
+  });
+  lyAfterRender();
+  lyRenderSel();
+  lyRenderList();
+  lyRenderBar();
+  lyRenderStrip();
+}
+function lyAfterRender() {
+  lyMaskSize();
+  var pc = $("lyPrevCv"), l = L.prev && L.layers.filter(function(x) {
+    return x.id === L.prev.id;
+  })[0];
+  if (l) {
+    pc.hidden = false;
+    pc.style.left = l.x + "px";
+    pc.style.top = l.y + "px";
+    pc.style.width = l.w + "px";
+    pc.style.height = l.h + "px";
+    pc.style.zIndex = L.layers.indexOf(l);
+  } else pc.hidden = true;
+  lyRenderFrame();
+  lyDrawHl();
+}
+function lyRenderSel() {
+  var s = $("lySel"), l = lySelLayer();
+  if (!l || !l.vis || lyPainting()) {
+    s.hidden = true;
+    return;
+  }
+  s.hidden = false;
+  s.style.left = l.x + "px";
+  s.style.top = l.y + "px";
+  s.style.width = l.w + "px";
+  s.style.height = l.h + "px";
+  s.style.setProperty("--inv", 1 / L.z);
+}
+function lyPainting() {
+  return L.tool === "brush" || L.tool === "eraser" || L.tool === "lasso";
+}
+function lyRenderBar() {
+  $("lyBUndo").disabled = L.hist.length < 2;
+  $("lyBRedo").disabled = !L.redo.length;
+  [ [ "lyBSel", "select" ], [ "lyBHand", "hand" ], [ "lyBLasso", "lasso" ], [ "lyBBrush", "brush" ], [ "lyBEraser", "eraser" ] ].forEach(function(p) {
+    $(p[0]).classList.toggle("on", L.tool === p[1]);
+  });
+  $("lyBCrop").classList.toggle("on", L.open === "expand");
+  $("lyWrap").classList.toggle("hand", L.tool === "hand");
+  $("lyWrap").classList.toggle("paint", lyPainting());
+  $("lyBrushBar").hidden = !lyPainting();
+  lyMaskFlag();
+  var one = L.layers.length < 2;
+  $("lyScope").hidden = one;
+  $("lyScope").textContent = L.scope === "all" || one ? LY_PREF_ALL : LY_PREF_EDIT;
+}
+function lyToggleScope() {
+  L.scope = L.scope === "all" ? "layer" : "all";
+  lyRenderBar();
+  lyQuoteEdit();
+}
+function lyEsc(s) {
+  return String(s).replace(/[&<>"]/g, function(c) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;"
+    }[c];
+  });
+}
+function lyRenderList() {
+  var box = $("lyList"), h = "";
+  for (var i = L.layers.length - 1; i >= 0; i--) {
+    var l = L.layers[i];
+    h += '<div class="ly-row' + (l.id === L.sel ? " on" : "") + (l.vis ? "" : " off") + '" data-id="' + l.id + '">' + '<img class="ly-th" src="' + l.blob + '"/><div class="nm">' + lyEsc(l.name) + "</div>" + (i < L.layers.length - 1 ? '<button class="ic" data-a="up" title="Move up">↑</button>' : "") + (i > 0 ? '<button class="ic" data-a="down" title="Move down">↓</button>' : "") + (L.layers.length > 1 ? '<button class="ic" data-a="del" title="Delete layer">✕</button>' : "") + '<button class="ic eye" data-a="eye" title="Show or hide">' + (l.vis ? "◉" : "○") + "</button></div>";
+  }
+  box.innerHTML = h;
+  box.querySelectorAll(".ly-row").forEach(function(row) {
+    var id = row.dataset.id;
+    row.onclick = function(e) {
+      var a = e.target.closest("[data-a]");
+      if (!a) {
+        if (L.sel === id) return;
+        L.sel = id;
+        box.querySelectorAll(".ly-row").forEach(function(r) {
+          r.classList.toggle("on", r.dataset.id === id);
+        });
+        lyRenderSel();
+        lyOnSelect();
+        return;
+      }
+      lyRowAction(id, a.dataset.a);
+    };
+    row.querySelector(".nm").ondblclick = function() {
+      lyRename(id, row.querySelector(".nm"));
+    };
+  });
+}
+function lyRowAction(id, a) {
+  var i = L.layers.findIndex(function(l) {
+    return l.id === id;
+  }), l = L.layers[i];
+  if (a === "eye") l.vis = !l.vis; else if (a === "del") {
+    L.layers.splice(i, 1);
+    if (L.sel === id) L.sel = (L.layers[Math.min(i, L.layers.length - 1)] || {}).id || null;
+  } else if (a === "up" && i < L.layers.length - 1) {
+    L.layers.splice(i, 1);
+    L.layers.splice(i + 1, 0, l);
+  } else if (a === "down" && i > 0) {
+    L.layers.splice(i, 1);
+    L.layers.splice(i - 1, 0, l);
+  }
+  lyCommit();
+  lyOnSelect();
+}
+function lyRename(id, el) {
+  var l = L.layers.filter(function(x) {
+    return x.id === id;
+  })[0];
+  el.innerHTML = '<input value="' + lyEsc(l.name) + '"/>';
+  var inp = el.firstChild;
+  inp.focus();
+  inp.select();
+  inp.onclick = function(e) {
+    e.stopPropagation();
+  };
+  function done(save) {
+    if (save && inp.value.trim()) {
+      l.name = inp.value.trim().slice(0, 60);
+      lyCommit();
+    } else lyRender();
+  }
+  inp.onkeydown = function(e) {
+    if (e.key === "Enter") done(true);
+    if (e.key === "Escape") done(false);
+  };
+  inp.onblur = function() {
+    done(true);
+  };
+}
+function lyApplyView() {
+  $("lyStage").style.transform = "translate(" + L.px + "px," + L.py + "px) scale(" + L.z + ")";
+  $("lyZoomTxt").textContent = Math.round(L.z * 100) + "%";
+  lyRenderSel();
+  lyRenderFrame();
+  lyDrawHl();
+}
+function lyFit() {
+  var wrap = $("lyWrap"), W = wrap.clientWidth, H = wrap.clientHeight;
+  if (!W || !H || !L.w) return;
+  var z = Math.min((W - 120) / L.w, (H - 200) / L.h, 1);
+  if (!(z > 0)) z = 1;
+  L.z = z;
+  L.px = (W - L.w * z) / 2;
+  L.py = Math.max(24, (H - 150 - L.h * z) / 2);
+  L.moved = false;
+  lyApplyView();
+}
+function lyZoomAt(f, cx, cy) {
+  var nz = Math.max(.05, Math.min(8, L.z * f));
+  f = nz / L.z;
+  L.px = cx - (cx - L.px) * f;
+  L.py = cy - (cy - L.py) * f;
+  L.z = nz;
+  L.moved = true;
+  lyApplyView();
+}
+function lyZoomBy(f) {
+  var w = $("lyWrap");
+  lyZoomAt(f, w.clientWidth / 2, w.clientHeight / 2);
+}
+function lySetTool(t) {
+  if (L.focus && t !== "select" && t !== "hand") return;
+  L.tool = t;
+  if (t !== "brush" && t !== "eraser" && t !== "lasso") $("lyMask2").getContext("2d").clearRect(0, 0, 99999, 99999);
+  lyRenderBar();
+  lyRenderSel();
+}
+function lyToCanvas(e) {
+  var r = $("lyWrap").getBoundingClientRect();
+  return {
+    x: (e.clientX - r.left - L.px) / L.z,
+    y: (e.clientY - r.top - L.py) / L.z
+  };
+}
+function lyAlphaAt(l, u, v) {
+  var c = _alphaCache[l.blob];
+  if (c === undefined) {
+    var im = _els[l.id];
+    try {
+      var k = Math.min(1, 256 / Math.max(l.nw, l.nh)), cw = Math.max(1, Math.round(l.nw * k)), ch = Math.max(1, Math.round(l.nh * k));
+      var cv = document.createElement("canvas");
+      cv.width = cw;
+      cv.height = ch;
+      var cx = cv.getContext("2d", {
+        willReadFrequently: true
+      });
+      cx.drawImage(im, 0, 0, cw, ch);
+      c = {
+        w: cw,
+        h: ch,
+        d: cx.getImageData(0, 0, cw, ch).data
+      };
+    } catch (err) {
+      c = null;
+    }
+    _alphaCache[l.blob] = c;
+  }
+  if (!c) return true;
+  var px = Math.min(c.w - 1, Math.max(0, Math.floor(u * c.w))), py = Math.min(c.h - 1, Math.max(0, Math.floor(v * c.h)));
+  return c.d[(py * c.w + px) * 4 + 3] > 12;
+}
+function lyHit(p) {
+  for (var i = L.layers.length - 1; i >= 0; i--) {
+    var l = L.layers[i];
+    if (!l.vis || p.x < l.x || p.y < l.y || p.x > l.x + l.w || p.y > l.y + l.h) continue;
+    if (lyAlphaAt(l, (p.x - l.x) / l.w, (p.y - l.y) / l.h)) return l;
+  }
+  return null;
+}
+(function() {
+  var wrap = $("lyWrap"), drag = null;
+  wrap.addEventListener("pointerdown", function(e) {
+    if (L.busy || e.button === 2) return;
+    wrap.setPointerCapture(e.pointerId);
+    var h = e.target.dataset && e.target.dataset.h, fh = e.target.dataset && e.target.dataset.fh;
+    if (L.tool === "hand" || e.button === 1) {
+      drag = {
+        k: "pan",
+        sx: e.clientX,
+        sy: e.clientY,
+        px: L.px,
+        py: L.py
+      };
+      wrap.classList.add("grab");
+      return;
+    }
+    if (L.open === "expand" && L.frame && (fh || e.target.closest && e.target.closest("#lyFrame"))) {
+      var q = lyToCanvas(e);
+      drag = {
+        k: fh ? "fresize" : "fmove",
+        h: fh,
+        o: {
+          x: L.frame.x,
+          y: L.frame.y,
+          w: L.frame.w,
+          h: L.frame.h
+        },
+        sx: q.x,
+        sy: q.y
+      };
+      return;
+    }
+    if (lyPainting()) {
+      var pp = lyToCanvas(e);
+      drag = {
+        k: "paint"
+      };
+      lyPaintStart(pp);
+      return;
+    }
+    var l = lySelLayer();
+    if (h && l) {
+      drag = {
+        k: "resize",
+        h: h,
+        l: l,
+        o: {
+          x: l.x,
+          y: l.y,
+          w: l.w,
+          h: l.h
+        }
+      };
+      return;
+    }
+    var p = lyToCanvas(e), hit = lyHit(p);
+    if (!hit) {
+      L.sel = null;
+      lyRender();
+      lyOnSelect();
+      drag = {
+        k: "pan",
+        sx: e.clientX,
+        sy: e.clientY,
+        px: L.px,
+        py: L.py,
+        deselect: true
+      };
+      return;
+    }
+    if (L.sel !== hit.id) {
+      L.sel = hit.id;
+      lyRender();
+      lyOnSelect();
+    }
+    drag = {
+      k: "move",
+      l: hit,
+      sx: p.x,
+      sy: p.y,
+      ox: hit.x,
+      oy: hit.y,
+      moved: false
+    };
+  });
+  wrap.addEventListener("pointermove", function(e) {
+    if (!drag) return;
+    if (drag.k === "pan") {
+      L.px = drag.px + e.clientX - drag.sx;
+      L.py = drag.py + e.clientY - drag.sy;
+      L.moved = true;
+      lyApplyView();
+      return;
+    }
+    var p = lyToCanvas(e);
+    if (drag.k === "paint") {
+      lyPaintMove(p);
+      return;
+    }
+    if (drag.k === "fresize" || drag.k === "fmove") {
+      lyFrameDrag(drag, p);
+      return;
+    }
+    if (drag.k === "move") {
+      drag.l.x = Math.round(drag.ox + p.x - drag.sx);
+      drag.l.y = Math.round(drag.oy + p.y - drag.sy);
+      drag.moved = true;
+    } else {
+      var o = drag.o, ar = o.w / o.h, l = drag.l, fx = drag.h.indexOf("w") >= 0 ? o.x + o.w : o.x, fy = drag.h.indexOf("n") >= 0 ? o.y + o.h : o.y;
+      var nw = Math.max(8, Math.abs(p.x - fx)), nh = Math.max(8, Math.abs(p.y - fy));
+      if (nw / nh > ar) nw = nh * ar; else nh = nw / ar;
+      l.w = Math.round(nw);
+      l.h = Math.round(nh);
+      l.x = Math.round(drag.h.indexOf("w") >= 0 ? fx - l.w : fx);
+      l.y = Math.round(drag.h.indexOf("n") >= 0 ? fy - l.h : fy);
+      drag.moved = true;
+    }
+    lyRender();
+  });
+  function end() {
+    if (!drag) return;
+    wrap.classList.remove("grab");
+    var d = drag;
+    drag = null;
+    if (d.k === "paint") lyPaintEnd(); else if (d.moved) lyCommit();
+  }
+  wrap.addEventListener("pointerup", end);
+  wrap.addEventListener("pointercancel", end);
+  wrap.addEventListener("wheel", function(e) {
+    e.preventDefault();
+    var r = wrap.getBoundingClientRect();
+    if (e.ctrlKey || e.metaKey) lyZoomAt(Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top); else {
+      L.px -= e.deltaX;
+      L.py -= e.deltaY;
+      L.moved = true;
+      lyApplyView();
+    }
+  }, {
+    passive: false
+  });
+  document.addEventListener("keydown", function(e) {
+    if ($("lyEd").hidden || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target || {}).tagName || "")) return;
+    var mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+    if (mod && k === "z") {
+      e.preventDefault();
+      e.shiftKey ? lyRedo() : lyUndo();
+    } else if (mod) return; else if (k === "v") lySetTool("select"); else if (k === "h") lySetTool("hand"); else if (k === "b") lySetTool("brush"); else if (k === "e") lySetTool("eraser"); else if (k === "l") lySetTool("lasso"); else if ((k === "delete" || k === "backspace") && L.sel && L.layers.length > 1) {
+      e.preventDefault();
+      lyRowAction(L.sel, "del");
+    }
+  });
+  if (window.ResizeObserver) new ResizeObserver(function() {
+    if (!$("lyEd").hidden && !L.moved) lyFit();
+  }).observe(wrap); else window.addEventListener("resize", function() {
+    if (!$("lyEd").hidden && !L.moved) lyFit();
+  });
+  document.addEventListener("click", function() {
+    $("lyDlMenu").hidden = true;
+  });
+})();
+function lyRun(label, work) {
+  if (L.busy) return;
+  lyBusy(true, label);
+  return Promise.resolve().then(work).then(function() {
+    lyBusy(false);
+    lyRenderTarget();
+  }, function(e) {
+    lyBusy(false);
+    lyRenderTarget();
+    lyErr(e.message || "Something went wrong. Try again.");
+  });
+}
+function lyGen(body, url) {
+  return lyPost(url || "/studio/api/generate/image", body).then(function(x) {
+    if (!x.r.ok) throw new Error(lyMsg(x.d, x.r));
+    var items = (x.d.data || []).filter(function(i) {
+      return i.url;
+    });
+    if (!items.length) throw new Error("No image came back. Try again.");
+    return items;
+  });
+}
+function lySwapImage(l, url) {
+  return lyLoad(url).then(function(o) {
+    var r = o.nw / o.nh, cx = l.x + l.w / 2, cy = l.y + l.h / 2;
+    if (Math.abs(r - l.w / l.h) > .01) {
+      l.h = Math.round(l.w / r);
+      l.y = Math.round(cy - l.h / 2);
+      l.x = Math.round(cx - l.w / 2);
+    }
+    l.blob = o.blob;
+    l.nw = o.nw;
+    l.nh = o.nh;
+    l.remote = url;
+  });
+}
+function lyEdit() {
+  var prompt = $("lyPrompt").value.trim(), l = lySelLayer();
+  if (!prompt) return lyErr("Describe how to edit the image first.");
+  if (!l || L.busy) return;
+  var whole = L.layers.length > 1 && L.scope === "all", masked = lyMaskHas();
+  lyRun("Editing…", function() {
+    var refP = masked ? lyMaskedSource(whole ? null : l).then(function(b) {
+      return lyUploadBlob(b, "image.png");
+    }) : whole ? lyFlattenBlob().then(function(b) {
+      return lyUploadBlob(b, "image.png");
+    }) : lyEnsureRemote(l);
+    return refP.then(function(u) {
+      var text = (L.refs.length ? "The first image is the picture to edit; the other images are references. " : "") + prompt + (masked ? " Change only the area highlighted in red. Remove the red highlight from the result and keep everything else unchanged." : "");
+      var refs = [ {
+        image_url: {
+          url: u
+        }
+      } ].concat(L.refs.map(function(r) {
+        return {
+          image_url: {
+            url: r.url
+          }
+        };
+      }));
+      return lyGen({
+        model: $("lyEditModel").value,
+        prompt: text,
+        input_references: refs,
+        n: 1
+      });
+    }).then(function(items) {
+      if (!whole) return lySwapImage(l, items[0].url).then(function() {
+        lyCommit();
+      });
+      return lyLoad(items[0].url).then(function(o) {
+        var base = lyNewLayer({
+          name: "Base",
+          blob: o.blob,
+          nw: o.nw,
+          nh: o.nh,
+          x: 0,
+          y: 0,
+          w: o.nw,
+          h: o.nh,
+          remote: items[0].url
+        });
+        L.w = o.nw;
+        L.h = o.nh;
+        L.layers = [ base ];
+        L.sel = base.id;
+        lyCommit();
+        lyFit();
+        lyOnSelect();
+      });
+    }).then(function() {
+      $("lyPrompt").value = "";
+      if (masked) lyMaskClear();
+    });
+  });
+}
+function lyImgOf(l) {
+  return new Promise(function(res, rej) {
+    var im = new Image;
+    im.onload = function() {
+      res(im);
+    };
+    im.onerror = rej;
+    im.src = l.blob;
+  });
+}
+function lyExportScale() {
+  var s = 1;
+  L.layers.forEach(function(l) {
+    if (l.vis) s = Math.max(s, l.nw / l.w);
+  });
+  return Math.min(s, 16384 / Math.max(L.w, L.h));
+}
+function lyFlatten(o) {
+  o = o || {};
+  var s = lyExportScale();
+  if (o.max) s = Math.min(s, o.max / Math.max(L.w, L.h));
+  var cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(L.w * s));
+  cv.height = Math.max(1, Math.round(L.h * s));
+  var cx = cv.getContext("2d");
+  cx.imageSmoothingQuality = "high";
+  if (o.bg) {
+    cx.fillStyle = o.bg;
+    cx.fillRect(0, 0, cv.width, cv.height);
+  }
+  var vis = L.layers.filter(function(l) {
+    return l.vis;
+  });
+  return Promise.all(vis.map(lyImgOf)).then(function(ims) {
+    vis.forEach(function(l, i) {
+      cx.drawImage(ims[i], l.x * s, l.y * s, l.w * s, l.h * s);
+    });
+    return cv;
+  });
+}
+function lyFlattenBlob(o) {
+  return lyFlatten(o).then(function(cv) {
+    return new Promise(function(res, rej) {
+      cv.toBlob(function(b) {
+        b ? res(b) : rej(new Error("Something went wrong. Try again."));
+      }, "image/png");
+    });
+  });
+}
+function lySave(blob, name) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() {
+    a.remove();
+    URL.revokeObjectURL(a.href);
+  }, 2e3);
+}
+function lyToggleMenu(e) {
+  e.stopPropagation();
+  $("lyDlMenu").hidden = !$("lyDlMenu").hidden;
+}
+function lyDownload(kind) {
+  $("lyDlMenu").hidden = true;
+  if (kind === "png") return lyRun("Preparing download…", function() {
+    return lyFlattenBlob().then(function(b) {
+      lySave(b, "layers.png");
+    });
+  });
+  return lyRun("Preparing download…", function() {
+    return Promise.all(L.layers.map(function(l) {
+      return fetch(l.blob).then(function(r) {
+        return r.arrayBuffer();
+      });
+    })).then(function(bufs) {
+      var files = [], used = {};
+      L.layers.forEach(function(l, i) {
+        var base = (l.name || "layer").replace(/[^\w\-. ]+/g, "_").trim() || "layer", n = base, k = 1;
+        while (used[n]) n = base + "_" + ++k;
+        used[n] = 1;
+        files.push({
+          name: String(i + 1).padStart(2, "0") + "_" + n + ".png",
+          data: new Uint8Array(bufs[i])
+        });
+      });
+      var meta = {
+        canvas: {
+          width: L.w,
+          height: L.h
+        },
+        layers: L.layers.map(function(l, i) {
+          return {
+            file: files[i].name,
+            name: l.name,
+            x: l.x,
+            y: l.y,
+            width: l.w,
+            height: l.h,
+            visible: l.vis
+          };
+        })
+      };
+      files.push({
+        name: "layers.json",
+        data: (new TextEncoder).encode(JSON.stringify(meta, null, 2))
+      });
+      lySave(lyZip(files), "layers.zip");
+    });
+  });
+}
+var _crcT = null;
+function lyCrc(u8) {
+  if (!_crcT) {
+    _crcT = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+      _crcT[n] = c >>> 0;
+    }
+  }
+  var crc = 4294967295;
+  for (var i = 0; i < u8.length; i++) crc = _crcT[(crc ^ u8[i]) & 255] ^ crc >>> 8;
+  return (crc ^ 4294967295) >>> 0;
+}
+function lyZip(files) {
+  var enc = new TextEncoder, parts = [], central = [], off = 0;
+  function u16(v) {
+    return [ v & 255, v >> 8 & 255 ];
+  }
+  function u32(v) {
+    return [ v & 255, v >>> 8 & 255, v >>> 16 & 255, v >>> 24 & 255 ];
+  }
+  files.forEach(function(f) {
+    var name = enc.encode(f.name), crc = lyCrc(f.data), size = f.data.length;
+    var head = new Uint8Array([ 80, 75, 3, 4, 20, 0, 0, 8, 0, 0, 0, 0, 33, 0 ].concat(u32(crc), u32(size), u32(size), u16(name.length), [ 0, 0 ]));
+    parts.push(head, name, f.data);
+    central.push(new Uint8Array([ 80, 75, 1, 2, 20, 0, 20, 0, 0, 8, 0, 0, 0, 0, 33, 0 ].concat(u32(crc), u32(size), u32(size), u16(name.length), [ 0, 0, 0, 0, 0, 0, 0, 0 ], u32(0), u32(off))), name);
+    off += head.length + name.length + size;
+  });
+  var csize = central.reduce(function(a, p) {
+    return a + p.length;
+  }, 0);
+  var end = new Uint8Array([ 80, 75, 5, 6, 0, 0, 0, 0 ].concat(u16(files.length), u16(files.length), u32(csize), u32(off), [ 0, 0 ]));
+  return new Blob(parts.concat(central, [ end ]), {
+    type: "application/zip"
+  });
+}
+var LY_TOOLS = [ {
+  id: "decomp",
+  icon: "layers",
+  t: "Layer Decomposition",
+  go: "Separate layers",
+  isNew: 1,
+  target: 1
+}, {
+  id: "text",
+  icon: "text",
+  t: "Edit text",
+  go: "Detect text",
+  isNew: 1,
+  target: 1,
+  ai: 1
+}, {
+  id: "expand",
+  icon: "crop",
+  t: "Expand & Crop",
+  go: "Apply",
+  isNew: 1,
+  aiIf: "fill"
+}, {
+  id: "upscale",
+  icon: "upscale",
+  t: "Upscale",
+  go: "Upscale",
+  target: 1
+}, {
+  id: "cutout",
+  icon: "cutout",
+  t: "Remove background",
+  go: "Remove background",
+  target: 1
+}, {
+  id: "grade",
+  icon: "grade",
+  t: "Color Grading",
+  bar: 1
+}, {
+  id: "enhance",
+  icon: "enhance",
+  t: "Enhancer",
+  go: "Enhance",
+  target: 1,
+  ai: 1
+}, {
+  id: "relight",
+  icon: "relight",
+  t: "Relight",
+  go: "Generate",
+  target: 1,
+  ai: 1
+}, {
+  id: "angles",
+  icon: "angles",
+  t: "Angles",
+  go: "Generate",
+  target: 1,
+  ai: 1
+} ];
+function lyTool(id) {
+  return LY_TOOLS.filter(function(t) {
+    return t.id === id;
+  })[0];
+}
+var T = {
+  dc: {
+    count: 8
+  },
+  ang: {
+    rotation: 0,
+    tilt: 0,
+    zoom: 0
+  },
+  rl: {
+    quick: "front",
+    x: 0,
+    y: 0,
+    quality: "soft",
+    bright: 50,
+    color: "#FFFFFF"
+  },
+  en: {
+    type: "soft"
+  },
+  ex: {
+    fill: false
+  },
+  tx: null,
+  up: {
+    preset: "standard",
+    sharpen: 30,
+    denoise: 20,
+    face: false
+  }
+};
+(function() {
+  $("lyToolList").innerHTML = LY_TOOLS.map(function(t) {
+    return '<button class="ly-tool' + (t.isNew ? " new" : "") + '" onclick="lyOpenTool(\'' + t.id + "')\">" + LY_ICONS[t.icon] + " " + t.t + (t.isNew ? " <b>New</b>" : "") + LY_ICONS.chev + "</button>";
+  }).join("");
+  document.querySelectorAll(".ly-sl[data-p]").forEach(lySlBuild);
+})();
+function lySlFmt(f, v) {
+  if (f === "f1") return (+v).toFixed(1);
+  if (f === "f2") return (+v).toFixed(2);
+  if (f === "f3") return (+v).toFixed(3);
+  if (f === "deg") return v + "°";
+  if (f === "pct") return v + "%";
+  return String(v);
+}
+function lySlPaint(el, v) {
+  var i = el.querySelector("input"), lo = +i.min, hi = +i.max;
+  el.style.setProperty("--f", (hi > lo ? (v - lo) / (hi - lo) * 100 : 0) + "%");
+  el.querySelector("b").textContent = lySlFmt(el.dataset.fmt, v);
+}
+function lySlBuild(el) {
+  el.innerHTML = '<span class="n">' + lyEsc(el.dataset.label || "") + '</span><b></b><input type="range" min="' + el.dataset.min + '" max="' + el.dataset.max + '" step="' + el.dataset.step + '" value="' + el.dataset.val + '"/>';
+  lySlPaint(el, +el.dataset.val);
+}
+function lySlSet(el, v, lo, hi) {
+  var i = el.querySelector("input");
+  if (lo != null) {
+    i.min = lo;
+    i.max = hi;
+  }
+  i.value = v;
+  lySlPaint(el, +i.value);
+}
+function lySlEl(path) {
+  return document.querySelector('.ly-sl[data-p="' + path + '"]');
+}
+document.addEventListener("input", function(e) {
+  var s = e.target.closest && e.target.closest(".ly-sl");
+  if (!s || e.target.type !== "range") return;
+  var v = +e.target.value;
+  lySlPaint(s, v);
+  lySlChange(s.dataset.p, v);
+});
+function lySlChange(p, v) {
+  var ns = p.split(".")[0], key = p.slice(ns.length + 1);
+  if (ns === "gr") lyGradeSet(key, v); else if (ns === "dc") {
+    T.dc.count = v;
+    lyQuoteTool();
+  } else if (ns === "ang") {
+    T.ang[key] = v;
+    lyAngDraw();
+  } else if (ns === "rl") T.rl.bright = v; else if (ns === "up") {
+    T.up[key] = v;
+    L.upDone = false;
+    lyUpOverlay();
+  }
+}
+function lyOpenTool(id) {
+  if (L.open === "grade" && id !== "grade") lyGradeLeave();
+  if (L.open === "expand" && id !== "expand") {
+    L.frame = null;
+  }
+  if (L.open === "text" && id !== "text") lyTextReset();
+  if (!id && L.focus) id = "upscale";
+  L.open = id;
+  var t = id && lyTool(id);
+  $("lyMain").hidden = !!id;
+  $("lyDetail").hidden = !id;
+  LY_TOOLS.forEach(function(x) {
+    var el = $("lyT_" + x.id);
+    if (el) el.hidden = x.id !== id;
+  });
+  if (t) {
+    $("lyDTitle").textContent = t.t;
+    $("lyDIcon").innerHTML = LY_ICONS[t.icon];
+    $("lyTarget").hidden = !t.target;
+    $("lyFoot1").hidden = !!t.bar;
+    $("lyGBar").hidden = !t.bar;
+    $("lyToolGoTxt").textContent = t.go || "";
+    $("lyAiModelRow").hidden = !(t.ai || t.aiIf && T.ex.fill);
+    if (id === "expand") lyExpandOpen();
+    if (id === "grade") lyGradeOpen();
+    if (id === "enhance") lyEnhBuild();
+    if (id === "relight" || id === "angles") lyThumbSync();
+    if (id === "decomp") lyModeSync();
+    lyRenderTarget();
+    lyQuoteTool();
+  }
+  $("lyDReset").hidden = id !== "upscale";
+  $("lyDDl").hidden = !L.focus;
+  if (id === "upscale") lyUpSync();
+  lyRenderBar();
+  lyRenderFrame();
+  lyRenderSel();
+  lyUpOverlay();
+}
+function lyThumbSync() {
+  var l = lySelLayer(), u = l ? l.blob : "";
+  [ "lyRlImg", "lyAngImg" ].forEach(function(id) {
+    if ($(id)) $(id).src = u;
+  });
+}
+function lyRenderTarget() {
+  var l = lySelLayer(), el = $("lyTarget");
+  el.innerHTML = l ? '<img src="' + l.blob + '"/><span>' + lyEsc(l.name) + "</span>" : "<span>Select a layer first</span>";
+  var t = L.open && lyTool(L.open);
+  $("lyToolGo").disabled = L.busy || t && t.target && !l || L.open === "expand" && !lyFrameChanged();
+  lyUpOverlay();
+}
+function lyOnSelect() {
+  lyRenderTarget();
+  lyQuoteTool();
+  lyQuoteEdit();
+  lyThumbSync();
+  if (L.open === "grade") lyGradeLayerChanged();
+  if (L.open === "text") lyTextReset();
+  if (L.open === "enhance") lyEnhBuild();
+}
+document.addEventListener("click", function(e) {
+  var b = e.target.closest && e.target.closest(".ly-seg button");
+  if (!b) return;
+  b.parentNode.querySelectorAll("button").forEach(function(x) {
+    x.classList.toggle("on", x === b);
+  });
+  if (b.parentNode.id === "lyMode") lyModeSync();
+  if (b.parentNode.id === "lyScale") {
+    L.upDone = false;
+    lyUpOverlay();
+  }
+  if (b.parentNode.id === "lyRlQ") T.rl.quality = b.dataset.v;
+  if (b.parentNode.id === "lyGBlend") lyGradeSet("bloom.blend", b.dataset.v);
+  if (b.parentNode.id === "lyGSize") lyGradeSet("grain.size", b.dataset.v);
+  lyQuoteTool();
+});
+function lySegVal(id) {
+  var b = document.querySelector("#" + id + " button.on");
+  return b ? b.dataset.v : null;
+}
+var _quoteSeq = 0;
+function lyQuote(q, el, upTo) {
+  var n = ++_quoteSeq;
+  el.textContent = "";
+  fetch("/studio/api/estimate?" + q).then(function(r) {
+    return r.json();
+  }).then(function(d) {
+    if (n !== _quoteSeq) return;
+    var v = d && d.total;
+    if (d && d.available !== false && typeof v === "number") el.textContent = (upTo ? "≤ " : "") + "$" + (v < .01 ? v.toFixed(4) : v.toFixed(2));
+  }).catch(function() {});
+}
+function lyQuoteAi(el) {
+  var n = ++_quoteSeq;
+  el.textContent = "";
+  fetch("/studio/api/face-swap-photo/price?model=" + encodeURIComponent($("lyAiModel").value)).then(function(r) {
+    return r.json();
+  }).then(function(d) {
+    if (n !== _quoteSeq) return;
+    if (d && d.available && typeof d.total === "number") el.textContent = "≈ $" + d.total.toFixed(2);
+  }).catch(function() {});
+}
+function lyDecompModel() {
+  return lySegVal("lyMode") === "fast" ? "runway/seedream-5.0-pro-layers" : "runway/seedream-5.5-layers";
+}
+function lyModeSync() {
+  var cap = lySegVal("lyMode") === "fast" ? 17 : 30;
+  T.dc.count = Math.min(T.dc.count, cap);
+  lySlSet(lySlEl("dc.count"), T.dc.count, 2, cap);
+}
+function lyQuoteTool() {
+  var l = lySelLayer(), el = $("lyToolPrice"), t = L.open && lyTool(L.open);
+  if (!t) return;
+  el.textContent = "";
+  if (t.target && !l) return;
+  if (L.open === "decomp") lyQuote("kind=image&model=" + lyDecompModel() + "&n=" + T.dc.count + "&img_resolution=" + lySegVal("lyRes"), el, true); else if (L.open === "upscale") lyQuote("kind=image&model=" + encodeURIComponent($("lyUpModel").value) + "&scale=" + lySegVal("lyScale") + "&in_w=" + l.nw + "&in_h=" + l.nh, el); else if (L.open === "cutout") lyQuote("kind=image&model=fal/bria-remove-background", el); else if (L.open === "text" && T.tx && T.tx.items) lyQuoteAi(el); else if (L.open === "expand" && T.ex.fill && lyFrameGrows()) lyQuoteAi(el); else if (t.ai && L.open !== "text") lyQuoteAi(el);
+}
+function lyQuoteEdit() {
+  var l = lySelLayer();
+  if (!l) return;
+  lyQuote("kind=image&model=" + encodeURIComponent($("lyEditModel").value) + "&n=1&ref_images=1", $("lyEditPrice"));
+}
+var LY_UP_ICONS = {
+  steps: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 15h6v6H3zM9 9h6v6H9zM15 3h6v6h-6z"/></svg>',
+  bars: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4l3 1v14l-3 1zM8.5 11h2.5v8H8.5zM13 9h2.5v10H13zM18 5l3-1v16l-3-1z"/></svg>',
+  spark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg>',
+  frame: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/></svg>'
+};
+var LY_UP_INFO = {
+  "fal/seedvr2-upscale-image": {
+    icon: "bars",
+    desc: "High-resolution upscaling with ByteDance SeedVR2."
+  },
+  "fal/topaz-upscale-image-precision": {
+    icon: "steps",
+    desc: "The default model for general-purpose use."
+  },
+  "fal/topaz-upscale-image-generative": {
+    icon: "steps",
+    desc: "Diffusion-based model that adds creative details on its own.",
+    badge: "Premium"
+  },
+  "fal/clarity-upscaler": {
+    icon: "spark",
+    desc: "Adds fine texture and detail."
+  }
+};
+var LY_UP_PRESETS = [ {
+  v: "standard",
+  name: "Standard",
+  desc: "The default for general-purpose use."
+}, {
+  v: "high-fidelity",
+  name: "High Fidelity",
+  desc: "Keeps detail in professional shots."
+}, {
+  v: "low-resolution",
+  name: "Low Resolution",
+  desc: "Recovers small or compressed pictures."
+}, {
+  v: "cgi",
+  name: "CGI",
+  desc: "For renders and illustrations."
+}, {
+  v: "text-refine",
+  name: "Text Refine",
+  desc: "For text and shapes."
+} ];
+function lyPick(id, items, value, choose) {
+  var box = $(id), cur = items.filter(function(i) {
+    return i.v === value;
+  })[0] || items[0];
+  function card(i, cls, extra) {
+    return '<button type="button" class="ly-opt ' + cls + '" data-v="' + i.v + '"><span class="ico">' + LY_UP_ICONS[i.icon || "frame"] + "</span>" + '<span class="tx"><b>' + lyEsc(i.name) + (i.badge ? " <em>" + lyEsc(i.badge) + "</em>" : "") + "</b><small>" + lyEsc(i.desc) + "</small></span>" + extra + "</button>";
+  }
+  box.innerHTML = card(cur, "cur", "<i>&#9662;</i>") + '<div class="ly-list">' + items.map(function(i) {
+    return card(i, i === cur ? "on" : "", i === cur ? "<i>&#10003;</i>" : "");
+  }).join("") + "</div>";
+  box.classList.remove("open");
+  box.querySelector(".cur").onclick = function(e) {
+    e.stopPropagation();
+    box.classList.toggle("open");
+  };
+  box.querySelectorAll(".ly-list .ly-opt").forEach(function(b) {
+    b.onclick = function() {
+      choose(b.dataset.v);
+    };
+  });
+}
+document.addEventListener("click", function(e) {
+  document.querySelectorAll(".ly-pick.open").forEach(function(p) {
+    if (!p.contains(e.target)) p.classList.remove("open");
+  });
+});
+function lyUpItems() {
+  return Array.prototype.map.call($("lyUpModel").options, function(o) {
+    var i = LY_UP_INFO[o.value] || {};
+    return {
+      v: o.value,
+      name: o.textContent,
+      desc: i.desc || "",
+      icon: i.icon,
+      badge: i.badge
+    };
+  });
+}
+function lyUpSync() {
+  var m = $("lyUpModel").value, precision = m === "fal/topaz-upscale-image-precision";
+  lyPick("lyUpPick", lyUpItems(), m, lyUpSet);
+  lyPick("lyPresetPick", LY_UP_PRESETS, T.up.preset, function(v) {
+    T.up.preset = v;
+    L.upDone = false;
+    lyUpSync();
+    lyUpOverlay();
+  });
+  $("lyUpAdv").hidden = !(precision || m === "fal/topaz-upscale-image-generative");
+  $("lyUpTopaz").hidden = !precision;
+  $("lyFaceSw").classList.toggle("on", T.up.face);
+  var x8 = document.querySelector('#lyScale [data-v="8"]');
+  x8.hidden = m !== "fal/seedvr2-upscale-image";
+  if (x8.hidden && x8.classList.contains("on")) {
+    x8.classList.remove("on");
+    document.querySelector('#lyScale [data-v="4"]').classList.add("on");
+  }
+}
+function lyUpSet(v) {
+  var sel = $("lyUpModel");
+  sel.value = v;
+  if (sel.selectedIndex < 0) sel.value = "fal/topaz-upscale-image-precision";
+  L.upDone = false;
+  lyUpSync();
+  lyQuoteTool();
+  lyUpOverlay();
+}
+function lyFaceToggle() {
+  T.up.face = !T.up.face;
+  $("lyFaceSw").classList.toggle("on", T.up.face);
+  L.upDone = false;
+  lyUpOverlay();
+}
+function lyUpBody() {
+  var m = $("lyUpModel").value, b = {
+    model: m,
+    scale_factor: +lySegVal("lyScale")
+  };
+  if (m === "fal/topaz-upscale-image-precision") {
+    b.upscale_preset = T.up.preset;
+    b.sharpen = T.up.sharpen / 100;
+    b.denoise = T.up.denoise / 100;
+  }
+  if (m === "fal/topaz-upscale-image-precision" || m === "fal/topaz-upscale-image-generative") b.face_enhancement = T.up.face;
+  return b;
+}
+function lyUpOverlay() {
+  $("lyUpOver").hidden = !(L.focus && L.open === "upscale" && !L.upDone && !L.busy && lySelLayer());
+}
+function lyUpReset() {
+  T.up = {
+    preset: "standard",
+    sharpen: 30,
+    denoise: 20,
+    face: false
+  };
+  [ "sharpen", "denoise" ].forEach(function(k) {
+    lySlSet(lySlEl("up." + k), T.up[k]);
+  });
+  document.querySelectorAll("#lyScale button").forEach(function(b) {
+    b.classList.toggle("on", b.dataset.v === "1");
+  });
+  $("lyUpAdv").classList.remove("open");
+  lyUpSet("fal/topaz-upscale-image-precision");
+}
+function lyRunTool() {
+  var l = lySelLayer(), id = L.open;
+  if (L.busy || !id) return;
+  if (id === "expand") return lyExpandApply();
+  if (!l) return;
+  if (id === "decomp") return lyRun("Separating layers… this takes about 30 seconds", function() {
+    return lyDecompose(l);
+  });
+  if (id === "upscale") return lyRun("Upscaling…", function() {
+    var body = lyUpBody();
+    return lyEnsureRemote(l).then(function(u) {
+      body.input_references = [ {
+        image_url: {
+          url: u
+        }
+      } ];
+      return lyGen(body);
+    }).then(function(items) {
+      if (!L.focus) return lySwapImage(l, items[0].url).then(function() {
+        lyCommit();
+      });
+      return lyLoad(items[0].url).then(function(o) {
+        lyEnter(o.blob, o.nw, o.nh, items[0].url, l.name + " x" + body.scale_factor);
+        L.upDone = true;
+      });
+    });
+  });
+  if (id === "cutout") return lyRun("Removing the background…", function() {
+    return lyEnsureRemote(l).then(function(u) {
+      return lyPost("/studio/api/generate/background-remove", {
+        image_url: u
+      });
+    }).then(function(x) {
+      if (!x.r.ok) throw new Error(lyMsg(x.d, x.r));
+      var it = (x.d.data || [])[0];
+      if (!it || !it.url) throw new Error("No image came back. Try again.");
+      return lySwapImage(l, it.url);
+    }).then(function() {
+      lyCommit();
+    });
+  });
+  if (id === "text") return T.tx && T.tx.items ? lyTextApply(l) : lyTextDetect(l);
+  if (id === "enhance") return lyAiRun(l, "enhance", {
+    type: T.en.type
+  });
+  if (id === "relight") return lyAiRun(l, "relight", {
+    quick: T.rl.quick,
+    x: T.rl.x,
+    y: T.rl.y,
+    quality: T.rl.quality,
+    brightness: T.rl.bright,
+    color: T.rl.color
+  });
+  if (id === "angles") return lyAiRun(l, "angle", T.ang);
+}
+function lyAiPost(op, extra, url, w, h) {
+  var body = Object.assign({
+    op: op,
+    model: $("lyAiModel").value,
+    image_url: url,
+    width: w,
+    height: h
+  }, extra);
+  return lyGen(body, "/studio/api/layers/ai");
+}
+function lyAiRun(l, op, extra) {
+  return lyRun("Generating…", function() {
+    return lyEnsureRemote(l).then(function(u) {
+      return lyAiPost(op, extra, u, l.nw, l.nh);
+    }).then(function(items) {
+      return lySwapImage(l, items[0].url);
+    }).then(function() {
+      lyCommit();
+    });
+  });
+}
+function lyDecompose(src) {
+  return lyEnsureRemote(src).then(function(u) {
+    return lyGen({
+      model: lyDecompModel(),
+      input_references: [ {
+        image_url: {
+          url: u
+        }
+      } ],
+      resolution: lySegVal("lyRes"),
+      max_layers: T.dc.count
+    });
+  }).then(function(items) {
+    return Promise.all(items.map(function(it) {
+      return lyLoad(it.url).then(function(o) {
+        return {
+          it: it,
+          o: o
+        };
+      });
+    })).then(function(list) {
+      var out = [];
+      list.forEach(function(x, i) {
+        var lay = x.it.layer || {}, box = lay.box, isBase = !box;
+        var nl = lyNewLayer({
+          name: isBase ? "Base" : lay.name || "Layer " + (i + 1),
+          blob: x.o.blob,
+          nw: x.o.nw,
+          nh: x.o.nh,
+          remote: x.it.url,
+          z: isBase ? 0 : lay.z_index == null ? i + 1 : lay.z_index
+        });
+        if (isBase) {
+          nl.x = src.x;
+          nl.y = src.y;
+          nl.w = src.w;
+          nl.h = src.h;
+        } else {
+          nl.x = Math.round(src.x + box[0] * src.w);
+          nl.y = Math.round(src.y + box[1] * src.h);
+          nl.w = Math.max(1, Math.round((box[2] - box[0]) * src.w));
+          nl.h = Math.max(1, Math.round((box[3] - box[1]) * src.h));
+        }
+        out.push(nl);
+      });
+      out.sort(function(a, b) {
+        return a.z - b.z;
+      });
+      var i = L.layers.findIndex(function(l) {
+        return l.id === src.id;
+      });
+      out.forEach(function(l) {
+        delete l.z;
+      });
+      L.layers.splice.apply(L.layers, [ i, 1 ].concat(out));
+      L.sel = (out[out.length - 1] || {}).id;
+      lyCommit();
+      lyOnSelect();
+    });
+  });
+}
+function lyTextReset() {
+  T.tx = null;
+  $("lyTextList").hidden = true;
+  $("lyTextList").innerHTML = "";
+  lyDrawHl();
+  if (L.open === "text") {
+    $("lyToolGoTxt").textContent = lyTool("text").go;
+    lyQuoteTool();
+  }
+}
+function lyTextDetect(l) {
+  return lyRun("Reading the text…", function() {
+    return lyEnsureRemote(l).then(function(u) {
+      return lyPost("/studio/api/layers/detect-text", {
+        image_url: u
+      });
+    }).then(function(x) {
+      if (!x.r.ok) throw new Error(lyMsg(x.d, x.r));
+      var items = (x.d.items || []).map(function(i) {
+        return {
+          text: i.text,
+          box: i.box,
+          val: i.text
+        };
+      });
+      if (!items.length) throw new Error("No text found in this picture.");
+      T.tx = {
+        layer: l.id,
+        items: items
+      };
+      lyTextRender();
+    });
+  });
+}
+function lyTextRender() {
+  var el = $("lyTextList");
+  el.hidden = false;
+  el.innerHTML = '<label style="margin:0 0 10px">Text found</label>' + T.tx.items.map(function(it, i) {
+    return '<div class="ly-ti"><textarea rows="1" data-i="' + i + '">' + lyEsc(it.val) + "</textarea></div>";
+  }).join("");
+  el.querySelectorAll("textarea").forEach(function(ta) {
+    ta.oninput = function() {
+      T.tx.items[+ta.dataset.i].val = ta.value;
+    };
+    ta.onfocus = function() {
+      lyDrawHl(+ta.dataset.i);
+    };
+    ta.onblur = function() {
+      lyDrawHl();
+    };
+  });
+  $("lyToolGoTxt").textContent = "Generate";
+  lyDrawHl();
+  lyQuoteTool();
+}
+function lyDrawHl(on) {
+  var box = $("lyHl");
+  box.innerHTML = "";
+  var l = T.tx && L.layers.filter(function(x) {
+    return x.id === T.tx.layer;
+  })[0];
+  if (!l || L.open !== "text") return;
+  box.style.setProperty("--inv", 1 / L.z);
+  T.tx.items.forEach(function(it, i) {
+    if (!it.box) return;
+    var d = document.createElement("i");
+    d.style.left = l.x + it.box[0] * l.w + "px";
+    d.style.top = l.y + it.box[1] * l.h + "px";
+    d.style.width = (it.box[2] - it.box[0]) * l.w + "px";
+    d.style.height = (it.box[3] - it.box[1]) * l.h + "px";
+    if (on != null && on !== i) d.style.opacity = .35;
+    box.appendChild(d);
+  });
+}
+function lyTextApply(l) {
+  var edits = T.tx.items.filter(function(it) {
+    return it.val !== it.text;
+  }).map(function(it) {
+    return {
+      from: it.text,
+      to: it.val
+    };
+  });
+  if (!edits.length) return lyErr("Change at least one line of text first.");
+  return lyAiRun(l, "text", {
+    edits: edits
+  }).then(function() {
+    lyTextReset();
+  });
+}
+var RATIOS = [ [ "Original", 0 ], [ "1:1", 1 ], [ "4:5", 4 / 5 ], [ "3:4", 3 / 4 ], [ "16:9", 16 / 9 ], [ "9:16", 9 / 16 ], [ "21:9", 21 / 9 ] ];
+function lyFrameChanged() {
+  var f = L.frame;
+  return !!f && (Math.round(f.x) !== 0 || Math.round(f.y) !== 0 || Math.round(f.w) !== L.w || Math.round(f.h) !== L.h);
+}
+function lyFrameGrows() {
+  var f = L.frame;
+  return !!f && (f.x < -.5 || f.y < -.5 || f.x + f.w > L.w + .5 || f.y + f.h > L.h + .5);
+}
+function lyExpandOpen() {
+  L.frame = {
+    x: 0,
+    y: 0,
+    w: L.w,
+    h: L.h
+  };
+  $("lyRatios").innerHTML = RATIOS.map(function(r, i) {
+    return '<button onclick="lyRatio(' + i + ')">' + r[0] + "</button>";
+  }).join("");
+  $("lyFillSw").classList.toggle("on", T.ex.fill);
+  lyFrameSync();
+}
+function lyRatio(i) {
+  var r = RATIOS[i][1] || L.w / L.h, w = L.w, h = L.h;
+  if (w / h < r) w = h * r; else h = w / r;
+  L.frame = {
+    x: (L.w - w) / 2,
+    y: (L.h - h) / 2,
+    w: w,
+    h: h
+  };
+  lyFrameSync();
+}
+function lyFillToggle() {
+  T.ex.fill = !T.ex.fill;
+  $("lyFillSw").classList.toggle("on", T.ex.fill);
+  $("lyAiModelRow").hidden = !T.ex.fill;
+  lyFrameSync();
+}
+function lyFrameSync() {
+  lyRenderFrame();
+  lyRenderTarget();
+  lyQuoteTool();
+}
+function lyRenderFrame() {
+  var f = $("lyFrame");
+  if (L.open !== "expand" || !L.frame) {
+    f.hidden = true;
+    return;
+  }
+  f.hidden = false;
+  var r = L.frame;
+  f.style.left = r.x + "px";
+  f.style.top = r.y + "px";
+  f.style.width = r.w + "px";
+  f.style.height = r.h + "px";
+  f.style.setProperty("--inv", 1 / L.z);
+}
+function lyFrameDrag(d, p) {
+  var o = d.o, dx = p.x - d.sx, dy = p.y - d.sy, r = {
+    x: o.x,
+    y: o.y,
+    w: o.w,
+    h: o.h
+  }, MIN = 32, MAX = 8192;
+  if (d.k === "fmove") {
+    r.x = o.x + dx;
+    r.y = o.y + dy;
+  } else {
+    if (d.h.indexOf("w") >= 0) {
+      r.x = Math.min(o.x + dx, o.x + o.w - MIN);
+      r.w = o.x + o.w - r.x;
+    }
+    if (d.h.indexOf("e") >= 0) r.w = Math.max(MIN, o.w + dx);
+    if (d.h.indexOf("n") >= 0) {
+      r.y = Math.min(o.y + dy, o.y + o.h - MIN);
+      r.h = o.y + o.h - r.y;
+    }
+    if (d.h.indexOf("s") >= 0) r.h = Math.max(MIN, o.h + dy);
+    if (r.w > MAX) {
+      if (d.h.indexOf("w") >= 0) r.x += r.w - MAX;
+      r.w = MAX;
+    }
+    if (r.h > MAX) {
+      if (d.h.indexOf("n") >= 0) r.y += r.h - MAX;
+      r.h = MAX;
+    }
+  }
+  L.frame = r;
+  lyRenderFrame();
+  lyRenderTarget();
+}
+function lyExpandApply() {
+  var f = L.frame;
+  if (!f || !lyFrameChanged()) return;
+  var fx = Math.round(f.x), fy = Math.round(f.y), nw = Math.round(f.w), nh = Math.round(f.h);
+  var fill = T.ex.fill && lyFrameGrows();
+  L.layers.forEach(function(l) {
+    l.x -= fx;
+    l.y -= fy;
+  });
+  L.w = nw;
+  L.h = nh;
+  lyMaskClear();
+  lyCommit();
+  lyFit();
+  L.frame = {
+    x: 0,
+    y: 0,
+    w: L.w,
+    h: L.h
+  };
+  lyFrameSync();
+  if (!fill) return;
+  return lyRun("Filling the new area…", function() {
+    return lyFlattenBlob({
+      bg: "#ff00ff",
+      max: 2048
+    }).then(function(b) {
+      return lyUploadBlob(b, "canvas.png");
+    }).then(function(u) {
+      return lyAiPost("expand", {}, u, L.w, L.h);
+    }).then(function(items) {
+      return lyLoad(items[0].url).then(function(o) {
+        return {
+          o: o,
+          url: items[0].url
+        };
+      });
+    }).then(function(x) {
+      var nl = lyNewLayer({
+        name: "Expanded background",
+        blob: x.o.blob,
+        nw: x.o.nw,
+        nh: x.o.nh,
+        x: 0,
+        y: 0,
+        w: L.w,
+        h: L.h,
+        remote: x.url
+      });
+      L.layers.unshift(nl);
+      L.sel = nl.id;
+      lyCommit();
+      lyOnSelect();
+    });
+  });
+}
+var EN_TYPES = [ [ "soft", "Soft skin" ], [ "realistic", "Realistic skin" ], [ "imperfect", "Imperfect skin" ] ];
+function lyEnhBuild() {
+  var l = lySelLayer(), u = l ? l.blob : "";
+  $("lyEnh").innerHTML = EN_TYPES.map(function(t) {
+    return '<div class="t' + (T.en.type === t[0] ? " on" : "") + '" data-t="' + t[0] + '"><img src="' + u + '"/><span>' + t[1] + "</span><i>" + LY_ICONS.check + "</i></div>";
+  }).join("");
+  $("lyEnh").querySelectorAll(".t").forEach(function(el) {
+    el.onclick = function() {
+      T.en.type = el.dataset.t;
+      $("lyEnh").querySelectorAll(".t").forEach(function(x) {
+        x.classList.toggle("on", x === el);
+      });
+    };
+  });
+}
+var QUICK_POS = {
+  top: [ 0, 80 ],
+  front: [ 0, 0 ],
+  right: [ 80, 0 ],
+  left: [ -80, 0 ],
+  back: [ 0, 0 ],
+  bottom: [ 0, -80 ]
+};
+function lyRlDraw() {
+  var p = $("lyRlPad");
+  var lamp = $("lyRlLamp");
+  lamp.style.left = 50 + T.rl.x / 2 + "%";
+  lamp.style.top = 50 - T.rl.y / 2 + "%";
+  lamp.style.opacity = T.rl.quick === "back" ? .45 : 1;
+  document.querySelectorAll("#lyRlQuick button").forEach(function(b) {
+    b.classList.toggle("on", b.dataset.q === T.rl.quick);
+  });
+}
+function lyRlColor(v) {
+  T.rl.color = v.toUpperCase();
+  $("lyRlHex").textContent = T.rl.color;
+}
+function lyPadDrag(pad, fn) {
+  function at(e) {
+    var r = pad.getBoundingClientRect();
+    fn(Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))), Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))));
+  }
+  pad.addEventListener("pointerdown", function(e) {
+    pad.setPointerCapture(e.pointerId);
+    pad._d = true;
+    pad.style.cursor = "grabbing";
+    at(e);
+  });
+  pad.addEventListener("pointermove", function(e) {
+    if (pad._d) at(e);
+  });
+  function up() {
+    pad._d = false;
+    pad.style.cursor = "";
+  }
+  pad.addEventListener("pointerup", up);
+  pad.addEventListener("pointercancel", up);
+}
+(function() {
+  document.querySelectorAll("#lyRlQuick button").forEach(function(b) {
+    b.onclick = function() {
+      T.rl.quick = b.dataset.q;
+      T.rl.x = QUICK_POS[b.dataset.q][0];
+      T.rl.y = QUICK_POS[b.dataset.q][1];
+      lyRlDraw();
+    };
+  });
+  lyPadDrag($("lyRlPad"), function(x, y) {
+    T.rl.quick = null;
+    T.rl.x = Math.round(x * 100);
+    T.rl.y = Math.round(-y * 100);
+    lyRlDraw();
+  });
+  lyPadDrag($("lyAngPad"), function(x, y) {
+    T.ang.rotation = Math.round(x * 90);
+    T.ang.tilt = Math.round(-y * 45);
+    lySlSet(lySlEl("ang.rotation"), T.ang.rotation);
+    lySlSet(lySlEl("ang.tilt"), T.ang.tilt);
+    lyAngDraw();
+  });
+  lyRlDraw();
+  lyAngDraw();
+})();
+function lyAngDraw() {
+  $("lyAngSubj").style.transform = "perspective(420px) rotateY(" + T.ang.rotation * .7 + "deg) rotateX(" + -T.ang.tilt * .7 + "deg) scale(" + (1 + T.ang.zoom * .05) + ")";
+}
+var _mk = {
+  k: 1,
+  w: 0,
+  h: 0
+}, _lasso = null, _last = null;
+function lyMaskSize() {
+  var cv = $("lyMask"), c2 = $("lyMask2");
+  if (_mk.w === L.w && _mk.h === L.h) return;
+  _mk.w = L.w;
+  _mk.h = L.h;
+  _mk.k = Math.min(1, 1536 / Math.max(L.w, L.h, 1));
+  cv.width = c2.width = Math.max(1, Math.round(L.w * _mk.k));
+  cv.height = c2.height = Math.max(1, Math.round(L.h * _mk.k));
+}
+function lyMaskClear() {
+  _mk.w = 0;
+  lyMaskSize();
+  lyMaskFlag();
+}
+function lyMaskHas() {
+  var cv = $("lyMask");
+  if (!cv.width) return false;
+  var s = document.createElement("canvas");
+  s.width = 48;
+  s.height = 48;
+  var x = s.getContext("2d", {
+    willReadFrequently: true
+  });
+  x.drawImage(cv, 0, 0, 48, 48);
+  var d = x.getImageData(0, 0, 48, 48).data;
+  for (var i = 3; i < d.length; i += 4) if (d[i] > 0) return true;
+  return false;
+}
+function lyMaskFlag() {
+  var b = $("lyMaskClear");
+  if (b) b.hidden = !lyMaskHas();
+}
+function lyPaintStart(p) {
+  lyMaskSize();
+  var x = $("lyMask").getContext("2d");
+  if (L.tool === "lasso") {
+    _lasso = [ p ];
+    return;
+  }
+  x.globalCompositeOperation = L.tool === "eraser" ? "destination-out" : "source-over";
+  x.fillStyle = x.strokeStyle = "#ff2d2d";
+  x.lineCap = x.lineJoin = "round";
+  x.lineWidth = L.brush * _mk.k;
+  x.beginPath();
+  x.arc(p.x * _mk.k, p.y * _mk.k, L.brush * _mk.k / 2, 0, 6.2832);
+  x.fill();
+  _last = p;
+}
+function lyPaintMove(p) {
+  if (L.tool === "lasso" && _lasso) {
+    _lasso.push(p);
+    var c = $("lyMask2").getContext("2d");
+    c.clearRect(0, 0, _mk.w * _mk.k, _mk.h * _mk.k);
+    c.strokeStyle = "#fff";
+    c.lineWidth = 2 / L.z * _mk.k;
+    c.setLineDash([ 6 / L.z * _mk.k, 5 / L.z * _mk.k ]);
+    c.beginPath();
+    _lasso.forEach(function(q, i) {
+      i ? c.lineTo(q.x * _mk.k, q.y * _mk.k) : c.moveTo(q.x * _mk.k, q.y * _mk.k);
+    });
+    c.stroke();
+    return;
+  }
+  if (!_last) return;
+  var x = $("lyMask").getContext("2d");
+  x.beginPath();
+  x.moveTo(_last.x * _mk.k, _last.y * _mk.k);
+  x.lineTo(p.x * _mk.k, p.y * _mk.k);
+  x.stroke();
+  _last = p;
+}
+function lyPaintEnd() {
+  if (L.tool === "lasso" && _lasso && _lasso.length > 2) {
+    var x = $("lyMask").getContext("2d");
+    x.globalCompositeOperation = "source-over";
+    x.fillStyle = "#ff2d2d";
+    x.beginPath();
+    _lasso.forEach(function(q, i) {
+      i ? x.lineTo(q.x * _mk.k, q.y * _mk.k) : x.moveTo(q.x * _mk.k, q.y * _mk.k);
+    });
+    x.closePath();
+    x.fill();
+    $("lyMask2").getContext("2d").clearRect(0, 0, _mk.w * _mk.k, _mk.h * _mk.k);
+  }
+  _lasso = null;
+  _last = null;
+  lyMaskFlag();
+}
+function lyMaskedSource(l) {
+  var done = function(cv, rect) {
+    var x = cv.getContext("2d"), k = _mk.k;
+    x.globalAlpha = .62;
+    x.drawImage($("lyMask"), rect.x * k, rect.y * k, rect.w * k, rect.h * k, 0, 0, cv.width, cv.height);
+    x.globalAlpha = 1;
+    return new Promise(function(res, rej) {
+      cv.toBlob(function(b) {
+        b ? res(b) : rej(new Error("Something went wrong. Try again."));
+      }, "image/png");
+    });
+  };
+  if (l) return lyImgOf(l).then(function(im) {
+    var cv = document.createElement("canvas");
+    cv.width = l.nw;
+    cv.height = l.nh;
+    cv.getContext("2d").drawImage(im, 0, 0);
+    return done(cv, {
+      x: l.x,
+      y: l.y,
+      w: l.w,
+      h: l.h
+    });
+  });
+  return lyFlatten({}).then(function(cv) {
+    return done(cv, {
+      x: 0,
+      y: 0,
+      w: L.w,
+      h: L.h
+    });
+  });
+}
+function lyBrushSize(v) {
+  L.brush = +v;
+  $("lyBrushOut").textContent = v;
+}
+var GR = null, _gSrc = null, _gTh = null, _gRef = null, _gRaf = 0, _gSeq = 0;
+function grDefault() {
+  return {
+    preset: "none",
+    ref: null,
+    cc: {
+      on: 0,
+      temp: 6500,
+      hue: 0,
+      sat: 0,
+      con: 0,
+      split: 0
+    },
+    soft: {
+      on: 0,
+      radius: 2,
+      detail: .8
+    },
+    bloom: {
+      on: 0,
+      radius: 150,
+      bright: .2,
+      fade: .7,
+      blend: "soft"
+    },
+    hal: {
+      on: 0,
+      strength: .3,
+      thr: .65,
+      radius: 120
+    },
+    lens: {
+      on: 0,
+      strength: .04,
+      radius: 2e3,
+      vig: 0,
+      dist: 0
+    },
+    exp: {
+      on: 0,
+      stops: 0
+    },
+    grain: {
+      on: 0,
+      strength: .25,
+      bias: .7,
+      size: "35"
+    }
+  };
+}
+var GR_PRESETS = [ [ "none", "None", {} ], [ "natural", "Natural", {
+  cc: {
+    on: 1,
+    sat: 6,
+    con: 6
+  },
+  exp: {
+    on: 1,
+    stops: .05
+  }
+} ], [ "bw", "B&W Film", {
+  cc: {
+    on: 1,
+    sat: -100,
+    con: 18
+  },
+  grain: {
+    on: 1,
+    strength: .3,
+    size: "35"
+  }
+} ], [ "split", "Split Tone", {
+  cc: {
+    on: 1,
+    sat: -5,
+    con: 10,
+    split: .65
+  }
+} ], [ "softskin", "Soft Skin", {
+  cc: {
+    on: 1,
+    temp: 6800,
+    sat: -8,
+    con: -8
+  },
+  soft: {
+    on: 1,
+    radius: 3,
+    detail: .7
+  },
+  bloom: {
+    on: 1,
+    radius: 100,
+    bright: .15,
+    fade: .7
+  }
+} ], [ "softnature", "Soft Nature Reel", {
+  cc: {
+    on: 1,
+    sat: -5
+  },
+  soft: {
+    on: 1
+  },
+  bloom: {
+    on: 1
+  },
+  hal: {
+    on: 1
+  },
+  lens: {
+    on: 1
+  },
+  exp: {
+    on: 1,
+    stops: -.1
+  },
+  grain: {
+    on: 1
+  }
+} ], [ "cinematic", "Cinematic", {
+  cc: {
+    on: 1,
+    temp: 6e3,
+    sat: -10,
+    con: 22,
+    split: .5
+  },
+  bloom: {
+    on: 1,
+    radius: 140,
+    bright: .15
+  },
+  hal: {
+    on: 1,
+    strength: .35
+  },
+  lens: {
+    on: 1,
+    vig: .35
+  },
+  exp: {
+    on: 1,
+    stops: -.2
+  },
+  grain: {
+    on: 1,
+    strength: .15
+  }
+} ], [ "16mm", "16mm Film", {
+  cc: {
+    on: 1,
+    temp: 6700,
+    sat: -15,
+    con: 10
+  },
+  soft: {
+    on: 1,
+    radius: 3,
+    detail: .7
+  },
+  hal: {
+    on: 1,
+    strength: .4,
+    thr: .6,
+    radius: 100
+  },
+  lens: {
+    on: 1,
+    vig: .25
+  },
+  grain: {
+    on: 1,
+    strength: .5,
+    bias: .6,
+    size: "16"
+  }
+} ], [ "oldlens", "Old Lens", {
+  cc: {
+    on: 1,
+    temp: 7e3,
+    sat: -20,
+    con: -10
+  },
+  soft: {
+    on: 1,
+    radius: 4,
+    detail: .6
+  },
+  bloom: {
+    on: 1,
+    radius: 180,
+    bright: .35,
+    fade: .8
+  },
+  hal: {
+    on: 1,
+    strength: .5,
+    thr: .55,
+    radius: 150
+  },
+  lens: {
+    on: 1,
+    strength: .08,
+    vig: .5,
+    dist: .12
+  },
+  grain: {
+    on: 1,
+    strength: .3
+  }
+} ] ];
+var GR_SECS = [ {
+  k: "cc",
+  t: "Color Correct",
+  rows: [ [ "temp", "Temp", 2e3, 12e3, 50, "int" ], [ "hue", "Hue", -180, 180, 1, "f1" ], [ "sat", "Saturation", -100, 100, 1, "int" ], [ "con", "Contrast", -100, 100, 1, "int" ], [ "split", "Split Tone", 0, 1, .01, "f1" ] ]
+}, {
+  k: "soft",
+  t: "Soften Details",
+  rows: [ [ "radius", "Radius", 0, 20, 1, "int" ], [ "detail", "Detail", 0, 1, .01, "f2" ] ]
+}, {
+  k: "bloom",
+  t: "Bloom",
+  rows: [ [ "radius", "Radius", 0, 400, 1, "int" ], [ "bright", "Bright", 0, 1, .01, "f1" ], [ "fade", "Fade", 0, 1, .01, "f2" ] ],
+  seg: [ "blend", "lyGBlend", "Blend", [ [ "screen", "Screen" ], [ "soft", "Soft Light" ] ] ]
+}, {
+  k: "hal",
+  t: "Halation",
+  rows: [ [ "strength", "Strength", 0, 1, .01, "f2" ], [ "thr", "Threshold", 0, 1, .01, "f2" ], [ "radius", "Radius", 0, 300, 1, "int" ] ]
+}, {
+  k: "lens",
+  t: "Lens Instructions",
+  rows: [ [ "strength", "Strength", 0, .2, .001, "f3" ], [ "radius", "Radius", 200, 4e3, 10, "int" ], [ "vig", "Vignette", 0, 1, .01, "f2" ], [ "dist", "Distortion", -1, 1, .01, "f2" ] ]
+}, {
+  k: "exp",
+  t: "Exposure",
+  rows: [ [ "stops", "Stops", -3, 3, .05, "f2" ] ]
+}, {
+  k: "grain",
+  t: "Film Grain",
+  rows: [ [ "strength", "Strength", 0, 1, .01, "f2" ], [ "bias", "Bias", 0, 1, .01, "f2" ] ],
+  seg: [ "size", "lyGSize", "Size", [ [ "35", "35mm" ], [ "16", "16mm" ], [ "8", "8mm" ] ] ]
+} ];
+function grApplyPreset(id) {
+  var d = grDefault(), p = (GR_PRESETS.filter(function(x) {
+    return x[0] === id;
+  })[0] || [ 0, 0, {} ])[2];
+  Object.keys(p).forEach(function(k) {
+    Object.assign(d[k], p[k]);
+  });
+  d.preset = id;
+  d.ref = GR ? GR.ref : null;
+  GR = d;
+}
+function lyGradeBuild() {
+  var h = "";
+  GR_SECS.forEach(function(s) {
+    h += '<div class="ly-ssec" data-k="' + s.k + '"><div class="hd">' + LY_ICONS.chevr.replace("<svg", '<svg class="chev"') + "<span>" + s.t + '</span><button class="ly-sw' + (GR[s.k].on ? " on" : "") + '" data-sw="' + s.k + '"></button></div><div class="bd">';
+    s.rows.forEach(function(r) {
+      h += '<div class="ly-sl" data-p="gr.' + s.k + "." + r[0] + '" data-label="' + r[1] + '" data-min="' + r[2] + '" data-max="' + r[3] + '" data-step="' + r[4] + '" data-fmt="' + r[5] + '" data-val="' + GR[s.k][r[0]] + '"></div>';
+    });
+    if (s.seg) h += '<div class="ly-mini"><span>' + s.seg[2] + '</span><div class="ly-seg" id="' + s.seg[1] + '">' + s.seg[3].map(function(o) {
+      return '<button data-v="' + o[0] + '"' + (GR[s.k][s.seg[0]] === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>";
+    }).join("") + "</div></div>";
+    h += "</div></div>";
+  });
+  var box = $("lyGSecs");
+  box.innerHTML = h;
+  box.querySelectorAll(".ly-sl").forEach(lySlBuild);
+  box.querySelectorAll(".ly-ssec").forEach(function(sec) {
+    sec.querySelector(".hd").onclick = function(e) {
+      var sw = e.target.closest(".ly-sw");
+      if (sw) {
+        GR[sec.dataset.k].on = GR[sec.dataset.k].on ? 0 : 1;
+        sw.classList.toggle("on", !!GR[sec.dataset.k].on);
+        grSchedule();
+        return;
+      }
+      sec.classList.toggle("open");
+    };
+  });
+  lyGradeRef();
+}
+function lyGradeSet(path, v) {
+  var a = path.split("."), k = a[0], f = a[1];
+  GR[k][f] = v;
+  if (!GR[k].on && f !== "on") {
+    GR[k].on = 1;
+    var sw = document.querySelector('[data-sw="' + k + '"]');
+    if (sw) sw.classList.add("on");
+  }
+  if (GR.preset) {
+    GR.preset = "";
+    lyGradePresetMark();
+  }
+  grSchedule();
+}
+function lyGradePresetMark() {
+  document.querySelectorAll("#lyGPresets .ly-pre").forEach(function(p) {
+    p.classList.toggle("on", p.dataset.id === GR.preset);
+  });
+}
+function lyGradeOpen() {
+  if (!GR) {
+    GR = grDefault();
+  }
+  lyGradeBuild();
+  lyGradeLoad();
+}
+function lyGradeLayerChanged() {
+  lyGradeLoad();
+}
+function lyGradeLeave() {
+  L.prev = null;
+  _gSrc = null;
+  _gSeq++;
+  lyRender();
+}
+function lyGradeReset() {
+  var ref = GR.ref;
+  GR = grDefault();
+  GR.ref = ref;
+  lyGradeBuild();
+  lyGradePresetMark();
+  grSchedule();
+}
+function grSmall(im, max) {
+  var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(im.naturalWidth * k));
+  cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+  var x = cv.getContext("2d", {
+    willReadFrequently: true
+  });
+  x.drawImage(im, 0, 0, cv.width, cv.height);
+  return {
+    w: cv.width,
+    h: cv.height,
+    data: x.getImageData(0, 0, cv.width, cv.height).data
+  };
+}
+function lyGradeLoad() {
+  var l = lySelLayer(), n = ++_gSeq;
+  if (!l) {
+    L.prev = null;
+    lyRender();
+    return;
+  }
+  lyImgOf(l).then(function(im) {
+    if (n !== _gSeq || L.open !== "grade") return;
+    _gSrc = grSmall(im, 720);
+    _gTh = grSmall(im, 110);
+    L.prev = {
+      id: l.id
+    };
+    lyRender();
+    lyGradeThumbs();
+    grSchedule();
+  }).catch(function() {});
+}
+function lyGradeThumbs() {
+  var box = $("lyGPresets"), keep = GR.preset;
+  box.innerHTML = "";
+  GR_PRESETS.forEach(function(p) {
+    var g = grDefault(), pr = p[2];
+    Object.keys(pr).forEach(function(k) {
+      Object.assign(g[k], pr[k]);
+    });
+    g.ref = null;
+    var cv = document.createElement("canvas");
+    cv.width = _gTh.w;
+    cv.height = _gTh.h;
+    var buf = new Uint8ClampedArray(_gTh.data);
+    grProcess(buf, _gTh.w, _gTh.h, g, null);
+    cv.getContext("2d").putImageData(new ImageData(buf, _gTh.w, _gTh.h), 0, 0);
+    var el = document.createElement("div");
+    el.className = "ly-pre" + (keep === p[0] ? " on" : "");
+    el.dataset.id = p[0];
+    el.innerHTML = '<div class="th"><span class="ck">' + LY_ICONS.check + "</span></div><span>" + p[1] + "</span>";
+    el.querySelector(".th").insertBefore(cv, el.querySelector(".ck"));
+    el.onclick = function() {
+      grApplyPreset(p[0]);
+      lyGradeBuild();
+      lyGradePresetMark();
+      grSchedule();
+    };
+    box.appendChild(el);
+  });
+}
+function grSchedule() {
+  if (_gRaf || !_gSrc) return;
+  _gRaf = requestAnimationFrame(function() {
+    _gRaf = 0;
+    if (!_gSrc || L.open !== "grade") return;
+    var buf = new Uint8ClampedArray(_gSrc.data);
+    grProcess(buf, _gSrc.w, _gSrc.h, GR, _gRef);
+    var cv = $("lyPrevCv");
+    if (cv.width !== _gSrc.w || cv.height !== _gSrc.h) {
+      cv.width = _gSrc.w;
+      cv.height = _gSrc.h;
+    }
+    cv.getContext("2d").putImageData(new ImageData(buf, _gSrc.w, _gSrc.h), 0, 0);
+  });
+}
+function grStats(d, step) {
+  var s = [ 0, 0, 0 ], q = [ 0, 0, 0 ], n = 0;
+  for (var i = 0; i < d.length; i += 4 * step) {
+    n++;
+    for (var c = 0; c < 3; c++) {
+      var v = d[i + c];
+      s[c] += v;
+      q[c] += v * v;
+    }
+  }
+  return {
+    m: s.map(function(v) {
+      return v / n;
+    }),
+    s: q.map(function(v, c) {
+      var m = s[c] / n;
+      return Math.sqrt(Math.max(1, v / n - m * m));
+    })
+  };
+}
+function lyGradePickRef() {
+  if (GR.ref) {
+    GR.ref = null;
+    _gRef = null;
+    lyGradeRef();
+    grSchedule();
+    return;
+  }
+  lyOpenPicker("gref");
+}
+function lyGradeSetRef(url) {
+  lyBlobOf(url).then(function(b) {
+    return lyImgSize(b).then(function() {
+      var im = new Image;
+      im.src = b;
+      return new Promise(function(res, rej) {
+        im.onload = function() {
+          res(im);
+        };
+        im.onerror = rej;
+      });
+    });
+  }).then(function(im) {
+    var s = grSmall(im, 128);
+    _gRef = grStats(s.data, 1);
+    GR.ref = url;
+    lyGradeRef();
+    grSchedule();
+  }).catch(function(e) {
+    lyErr(e.message || "Could not load this picture.");
+  });
+}
+function lyGradeRef() {
+  var b = $("lyGRef");
+  b.innerHTML = GR.ref ? "<img/>Reference image ✕" : "Choose a reference image";
+  if (GR.ref) {
+    var im = b.querySelector("img");
+    lyBlobOf(GR.ref).then(function(u) {
+      im.src = u;
+    });
+  }
+}
+function grSmooth(a, b, x) {
+  var t = Math.min(1, Math.max(0, (x - a) / (b - a || 1)));
+  return t * t * (3 - 2 * t);
+}
+function grBox(src, dst, w, h, r, vert) {
+  var div = 2 * r + 1, n = vert ? h : w, m = vert ? w : h, st = vert ? w * 4 : 4, ln = vert ? 4 : w * 4;
+  for (var j = 0; j < m; j++) {
+    var o = j * ln, sr = 0, sg = 0, sb = 0, i, p;
+    for (i = -r; i <= r; i++) {
+      p = o + (i < 0 ? 0 : i >= n ? n - 1 : i) * st;
+      sr += src[p];
+      sg += src[p + 1];
+      sb += src[p + 2];
+    }
+    for (i = 0; i < n; i++) {
+      p = o + i * st;
+      dst[p] = sr / div;
+      dst[p + 1] = sg / div;
+      dst[p + 2] = sb / div;
+      dst[p + 3] = src[p + 3];
+      var a = o + (i + r + 1 >= n ? n - 1 : i + r + 1) * st, b = o + (i - r < 0 ? 0 : i - r) * st;
+      sr += src[a] - src[b];
+      sg += src[a + 1] - src[b + 1];
+      sb += src[a + 2] - src[b + 2];
+    }
+  }
+}
+function grBlur(src, w, h, radius) {
+  var r = Math.max(1, Math.min(Math.round(radius / 2), Math.min(w, h) >> 2)), a = new Uint8ClampedArray(src), b = new Uint8ClampedArray(src.length);
+  for (var k = 0; k < 3; k++) {
+    grBox(a, b, w, h, r, false);
+    grBox(b, a, w, h, r, true);
+  }
+  return a;
+}
+function grHash(x, y) {
+  var h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263);
+  h = Math.imul(h ^ h >>> 13, 1274126177);
+  return ((h ^ h >>> 16) >>> 0) / 4294967296;
+}
+function grProcess(d, w, h, G, refStats) {
+  var n = w * h, ref = Math.max(w, h) / 1024, i, p;
+  var cc = G.cc, ex = G.exp, mt = null;
+  if (refStats) {
+    var st = grStats(d, Math.max(1, Math.floor(n / 6e3)));
+    mt = [ 0, 1, 2 ].map(function(c) {
+      return {
+        a: refStats.s[c] / st.s[c],
+        m: st.m[c],
+        r: refStats.m[c]
+      };
+    });
+  }
+  if (cc.on || ex.on || mt) {
+    var eg = ex.on ? Math.pow(2, ex.stops) : 1, t = cc.on ? (cc.temp - 6500) / 4500 : 0, rg = 1 + .22 * t, gg = 1 + .03 * t, bgn = 1 - .22 * t;
+    var ang = cc.on ? cc.hue * Math.PI / 180 : 0, ca = Math.cos(ang), sa = Math.sin(ang), sf = cc.on ? 1 + cc.sat / 100 : 1, cf = cc.on ? 1 + cc.con / 100 : 1, sp = cc.on ? cc.split : 0;
+    var rot = ang !== 0;
+    for (i = 0; i < n; i++) {
+      p = i * 4;
+      var r = d[p], g = d[p + 1], b = d[p + 2];
+      if (mt) {
+        r += ((r - mt[0].m) * mt[0].a + mt[0].r - r) * .85;
+        g += ((g - mt[1].m) * mt[1].a + mt[1].r - g) * .85;
+        b += ((b - mt[2].m) * mt[2].a + mt[2].r - b) * .85;
+      }
+      r *= eg * rg;
+      g *= eg * gg;
+      b *= eg * bgn;
+      if (rot) {
+        var y = .299 * r + .587 * g + .114 * b, ii = .596 * r - .274 * g - .322 * b, q = .211 * r - .523 * g + .312 * b, i2 = ii * ca - q * sa, q2 = ii * sa + q * ca;
+        r = y + .956 * i2 + .621 * q2;
+        g = y - .272 * i2 - .647 * q2;
+        b = y - 1.106 * i2 + 1.703 * q2;
+      }
+      if (sf !== 1) {
+        var yy = .299 * r + .587 * g + .114 * b;
+        r = yy + (r - yy) * sf;
+        g = yy + (g - yy) * sf;
+        b = yy + (b - yy) * sf;
+      }
+      if (cf !== 1) {
+        r = (r - 128) * cf + 128;
+        g = (g - 128) * cf + 128;
+        b = (b - 128) * cf + 128;
+      }
+      if (sp) {
+        var l = Math.min(1, Math.max(0, (.299 * r + .587 * g + .114 * b) / 255)), ws = 1 - l;
+        r += sp * 255 * (.1 * l - .06 * ws);
+        g += sp * 255 * (.02 * ws);
+        b += sp * 255 * (.12 * ws - .08 * l);
+      }
+      d[p] = r;
+      d[p + 1] = g;
+      d[p + 2] = b;
+    }
+  }
+  if (G.soft.on && G.soft.radius > 0 && G.soft.detail < 1) {
+    var bl = grBlur(d, w, h, G.soft.radius * ref), mix = 1 - G.soft.detail;
+    for (i = 0; i < n; i++) {
+      p = i * 4;
+      d[p] += (bl[p] - d[p]) * mix;
+      d[p + 1] += (bl[p + 1] - d[p + 1]) * mix;
+      d[p + 2] += (bl[p + 2] - d[p + 2]) * mix;
+    }
+  }
+  if (G.bloom.on && G.bloom.bright > 0 && G.bloom.radius > 0) {
+    var hl = new Uint8ClampedArray(d.length), bb = G.bloom;
+    for (i = 0; i < n; i++) {
+      p = i * 4;
+      var m = grSmooth(.55, 1, (.299 * d[p] + .587 * d[p + 1] + .114 * d[p + 2]) / 255);
+      hl[p] = d[p] * m;
+      hl[p + 1] = d[p + 1] * m;
+      hl[p + 2] = d[p + 2] * m;
+      hl[p + 3] = 255;
+    }
+    var wide = grBlur(hl, w, h, bb.radius * ref), tight = grBlur(hl, w, h, Math.max(2, bb.radius * ref / 4));
+    for (i = 0; i < n; i++) {
+      p = i * 4;
+      for (var c = 0; c < 3; c++) {
+        var a = d[p + c] / 255, lay = (wide[p + c] * bb.fade + tight[p + c] * (1 - bb.fade)) / 255, bv;
+        if (bb.blend === "screen") {
+          bv = Math.min(1, lay * bb.bright * 2);
+          d[p + c] = (1 - (1 - a) * (1 - bv)) * 255;
+        } else {
+          bv = Math.min(1, .5 + lay * bb.bright * 1.5);
+          d[p + c] = ((1 - 2 * bv) * a * a + 2 * bv * a) * 255;
+        }
+      }
+    }
+  }
+  if (G.hal.on && G.hal.strength > 0 && G.hal.radius > 0) {
+    var hh = new Uint8ClampedArray(d.length), H = G.hal;
+    for (i = 0; i < n; i++) {
+      p = i * 4;
+      var mm = grSmooth(H.thr, 1, (.299 * d[p] + .587 * d[p + 1] + .114 * d[p + 2]) / 255);
+      hh[p] = 255 * mm;
+      hh[p + 1] = 90 * mm;
+      hh[p + 2] = 25 * mm;
+      hh[p + 3] = 255;
+    }
+    var hb = grBlur(hh, w, h, H.radius * ref);
+    for (i = 0; i < n; i++) {
+      p = i * 4;
+      for (var c2 = 0; c2 < 3; c2++) {
+        var a2 = d[p + c2] / 255, b2 = Math.min(1, hb[p + c2] / 255 * H.strength * 1.6);
+        d[p + c2] = (1 - (1 - a2) * (1 - b2)) * 255;
+      }
+    }
+  }
+  var ln = G.lens, doLens = ln.on && (Math.abs(ln.dist) > .001 || ln.strength > .001);
+  if (doLens) {
+    var s0 = new Uint8ClampedArray(d), cx = (w - 1) / 2, cy = (h - 1) / 2, R = Math.hypot(cx, cy);
+    for (var y2 = 0; y2 < h; y2++) for (var x2 = 0; x2 < w; x2++) {
+      var u = (x2 - cx) / R, v = (y2 - cy) / R, rr = u * u + v * v, kk = 1 + ln.dist * rr, ab = ln.strength * .5 * (Math.sqrt(rr) * R / ref) / ln.radius;
+      var o = (y2 * w + x2) * 4;
+      for (var ch = 0; ch < 3; ch++) {
+        var sc = kk * (ch === 0 ? 1 + ab : ch === 2 ? 1 - ab : 1), sx = cx + (x2 - cx) * sc, sy = cy + (y2 - cy) * sc;
+        sx = sx < 0 ? 0 : sx > w - 1 ? w - 1 : sx;
+        sy = sy < 0 ? 0 : sy > h - 1 ? h - 1 : sy;
+        var x0 = sx | 0, y0 = sy | 0, x1 = x0 + 1 < w ? x0 + 1 : x0, y1 = y0 + 1 < h ? y0 + 1 : y0, fx = sx - x0, fy = sy - y0;
+        d[o + ch] = (s0[(y0 * w + x0) * 4 + ch] * (1 - fx) + s0[(y0 * w + x1) * 4 + ch] * fx) * (1 - fy) + (s0[(y1 * w + x0) * 4 + ch] * (1 - fx) + s0[(y1 * w + x1) * 4 + ch] * fx) * fy;
+      }
+    }
+  }
+  var vg = ln.on ? ln.vig : 0, gr = G.grain, doG = gr.on && gr.strength > 0;
+  if (vg > 0 || doG) {
+    var cell = Math.max(1, ({
+      35: 1,
+      16: 1.8,
+      8: 3
+    }[gr.size] || 1) * ref), vcx = (w - 1) / 2, vcy = (h - 1) / 2, vR = Math.hypot(vcx, vcy);
+    for (var y3 = 0; y3 < h; y3++) {
+      var gy = Math.floor(y3 / cell);
+      for (var x3 = 0; x3 < w; x3++) {
+        var q3 = (y3 * w + x3) * 4, f = 1;
+        if (vg > 0) {
+          var dd = Math.hypot(x3 - vcx, y3 - vcy) / vR;
+          f = 1 - vg * grSmooth(.35, 1.05, dd);
+        }
+        var rr3 = d[q3] * f, gg3 = d[q3 + 1] * f, bb3 = d[q3 + 2] * f;
+        if (doG) {
+          var gx = Math.floor(x3 / cell), nz = grHash(gx, gy) + grHash(gx + 7919, gy + 104729) - 1, lm = (.299 * rr3 + .587 * gg3 + .114 * bb3) / 255;
+          var add = nz * gr.strength * 80 * (1 - gr.bias * lm);
+          rr3 += add;
+          gg3 += add;
+          bb3 += add;
+        }
+        d[q3] = rr3;
+        d[q3 + 1] = gg3;
+        d[q3 + 2] = bb3;
+      }
+    }
+  }
+}
+function grFull(l) {
+  return lyImgOf(l).then(function(im) {
+    var k = Math.min(1, 4096 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement("canvas");
+    cv.width = Math.round(im.naturalWidth * k);
+    cv.height = Math.round(im.naturalHeight * k);
+    var x = cv.getContext("2d", {
+      willReadFrequently: true
+    });
+    x.drawImage(im, 0, 0, cv.width, cv.height);
+    var id = x.getImageData(0, 0, cv.width, cv.height);
+    grProcess(id.data, cv.width, cv.height, GR, _gRef);
+    x.putImageData(id, 0, 0);
+    return new Promise(function(res, rej) {
+      cv.toBlob(function(b) {
+        b ? res({
+          blob: b,
+          w: cv.width,
+          h: cv.height
+        }) : rej(new Error("Something went wrong. Try again."));
+      }, "image/png");
+    });
+  });
+}
+function lyGradeApply() {
+  var l = lySelLayer();
+  if (!l || L.busy) return;
+  lyRun("Applying the grade…", function() {
+    return new Promise(function(r) {
+      setTimeout(r, 30);
+    }).then(function() {
+      return grFull(l);
+    }).then(function(o) {
+      L.prev = null;
+      _gSrc = null;
+      _gSeq++;
+      l.blob = URL.createObjectURL(o.blob);
+      l.nw = o.w;
+      l.nh = o.h;
+      l.remote = null;
+      GR = grDefault();
+      lyCommit();
+      lyGradeBuild();
+      lyGradeLoad();
+    });
+  });
+}
+function lyGradeDownload() {
+  var l = lySelLayer();
+  if (!l || L.busy) return;
+  lyRun("Preparing download…", function() {
+    return new Promise(function(r) {
+      setTimeout(r, 30);
+    }).then(function() {
+      return grFull(l);
+    }).then(function(o) {
+      lySave(o.blob, "graded.png");
+    });
+  });
+}
+(function() {
+  var p = new URLSearchParams(location.search), q = p.get("image");
+  if (p.get("model") === "nano_banana_pro_inpaint") {
+    L.inpaint = true;
+    $("lyEditModel").value = "gemini-3-pro-image-preview";
+  }
+  if (p.get("tool") === "relight") L.startTool = "relight";
+  if (p.get("tool") === "upscale") {
+    L.focus = true;
+    L.startTool = "upscale";
+    $("ly").classList.add("focus");
+    $("lyLand").classList.add("up");
+    $("lyLandMain").hidden = true;
+    $("lyLandUp").hidden = false;
+  }
+  lyUpSet(p.get("upmodel") || "fal/topaz-upscale-image-precision");
+  if (q) lyFromRemote(q);
+})();
+</script></body></html>

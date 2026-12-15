@@ -58,6 +58,9 @@ def _quote_body(query: dict) -> dict:
         body = {"type": "lipsync", "model": model, "audio_secs": number("audio_secs"), "resolution": query.get("resolution")}
     elif query.get("kind") == "audio":   # per-second audio rows (Language Swap's dubbing)
         body = {"type": "speech", "model": model, "duration": number("audio_secs")}
+    elif query.get("kind") == "image" and yes("upscale"):   # an image upscaler is billed on the output pixels
+        body = {"type": "image", "model": model, "input_width": number("in_w"), "input_height": number("in_h"),
+                "scale_factor": number("scale")}
     elif query.get("kind") == "image":
         body = {"type": "image", "model": model, "n": number("n"), "aspect_ratio": query.get("aspect_ratio"),
                 "resolution": query.get("img_resolution"), "quality": query.get("img_quality"),

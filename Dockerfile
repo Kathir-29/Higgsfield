@@ -3,7 +3,7 @@
 # the one for your own computer: no sign-in, one library, your own key in Settings. See the README ("Run it with Docker").
 FROM python:3.12-slim AS local
 
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-wqy-microhei \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid 10001 oh
 WORKDIR /app
