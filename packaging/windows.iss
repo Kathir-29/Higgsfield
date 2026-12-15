@@ -1,5 +1,5 @@
 ; Inno Setup script for the Windows installer. The workflow builds it after packaging/build.sh:
-;   ISCC.exe /DVersion=0.1.0 packaging\windows.iss      (writes Open-Higgsfield-windows-setup.exe next to the repository root)
+;   ISCC.exe /DVersion=0.1.1 packaging\windows.iss      (writes Open-Higgsfield-windows-setup.exe next to the repository root)
 #ifndef Version
   #define Version "0.0.0"
 #endif
