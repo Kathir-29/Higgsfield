@@ -245,6 +245,9 @@ def _music_request(raw: dict, meta: dict) -> dict:
         if not bounds[0] <= duration <= bounds[1]:
             raise ProviderError(f"Length must be between {bounds[0]} and {bounds[1]} seconds for this model.", 400)
         body["duration"] = duration
+    quote_token = text("quote_token", 4096)
+    if quote_token:
+        body["quote_token"] = quote_token
     return body
 
 

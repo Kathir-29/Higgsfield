@@ -180,6 +180,7 @@ sent only to that provider.
 | [VideoRouter](https://videorouter.sh/api-keys) | yes | yes | yes | yes |
 | [OpenRouter](https://openrouter.ai/keys) | yes, with reference pictures | yes: text, first frame, references | yes | no |
 | [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/authentication-and-byok) | yes (edits with the 5 models Vercel lists for it) | yes: text, first and last frame, references (37 models, Seedance, Veo, Kling, Wan...). Vercel needs $10 of gateway credit for video, and some models take pictures only as web links | no | no |
+| [aiboom](https://aiboom.ai/#mcp) | yes (27 models: Nano Banana 3, Seedream 5.5, FLUX 3.1; reference pictures via HTTPS links) | yes (29 models: Vivix W1.2, Kling 4.5, HappyWan, MAGI-2, Seedance 2.5, Kling 4.0) | no | Suno V6 music |
 
 The model lists for OpenRouter and Vercel are read from their public model endpoints (cached for six hours), so new models
 appear without an update. Prices show where the provider gives a plain per-picture or per-second price; otherwise
