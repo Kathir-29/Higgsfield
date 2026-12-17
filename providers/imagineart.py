@@ -332,8 +332,13 @@ class ImagineArt(Provider):
         host = self._host(kind, body["model"])
         if not host:
             raise ProviderError(f"ImagineArt has no {kind} model called {body['model']}.", 400)
+        values = self._input(host, body, kind)
+        missing = [name for name, spec in (host.get("_inputs") or {}).items()
+                   if spec.get("required") and values.get(name) in (None, "", [])]
+        if missing:
+            raise ProviderError(f"This model needs {', '.join(missing)} before it can run.", 400)
         status, data = await self._call(key, "POST", f"/{kind}/generate",
-                                        json={"model": body["model"], "input": self._input(host, body, kind)})
+                                        json={"model": body["model"], "input": values})
         generation = data.get("data") or {}
         if status >= 400 or not generation.get("id"):
             raise ProviderError(_message(data, status if status >= 400 else 502), status if status >= 400 else 502)
@@ -356,7 +361,12 @@ class ImagineArt(Provider):
             job_id = await self._submit(key, "image", body)
             for _ in range(200):               # poll every 3 seconds, stop after about 10 minutes
                 await asyncio.sleep(3)
-                generation = await self._status(key, job_id)
+                try:
+                    generation = await self._status(key, job_id)
+                except ProviderError as exc:
+                    if exc.status == 429 or exc.status >= 500:
+                        continue          # transient; the job is still running upstream
+                    raise
                 if generation.get("status") == "completed":
                     outputs += self._outputs(generation, "images")
                     break
@@ -376,6 +386,8 @@ class ImagineArt(Provider):
         try:
             generation = await self._status(key, job_id)
         except ProviderError as exc:
+            if exc.status == 429 or exc.status >= 500:
+                return VideoStatus("pending")   # transient; ask again on the next poll
             return VideoStatus("failed", error=exc.message)
         state = generation.get("status")
         if state == "failed":
