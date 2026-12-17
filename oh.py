@@ -31,7 +31,7 @@ Settings (all optional):
                       https://videorouter.sh/open-higgsfield)
     OH_API_KEY        a key to send with each request (the app on your computer uses its own key when this is empty;
                       the hosted app always needs it, and it names your library there)
-    OH_PROVIDER       videorouter, openrouter or vercel (default: the app's)
+    OH_PROVIDER       videorouter, openrouter, vercel or imagineart (default: the app's)
     OH_MAX_COST_USD   refuse a job that is quoted above this price (default 5; the MCP server always applies it)
 """
 
